@@ -2367,3 +2367,19 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   run.
 - Version: `3.16.0` â `3.16.1` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-28 — Rule: sync check at the start or resumption of every session (3.16.2)
+
+- At Dave's request after the 3.16.1 merge, recorded a rule in
+  `WORKING_AGREEMENT.md` §5 and the `AGENTS.md` git workflow: at the start of a
+  session and whenever one resumes (after a break, a date change, or work on the
+  other machine), Claude runs `git fetch`, `git status -sb`, `git log @{u}..` and
+  `git log ..@{u}` before anything else, reports the result even when clean, and
+  flags and waits if the branch is ahead, behind, diverged or dirty.
+  `AGENTS.md` previously described the check only as something to do, without
+  saying who runs it or that the result must be reported.
+- Not done: a `SessionStart` hook in `.claude/settings.json` that would run the
+  check automatically. Changing Claude settings needs Dave's "yes" (§3); offered
+  as an option.
+- Docs-only; no code change. Version bumped `3.16.1` → `3.16.2` (`docs`), kept in
+  sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.

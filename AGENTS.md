@@ -19,8 +19,13 @@ lineage-tracking).
   pushes are Dave's unless he asks Claude to make them (see
   `WORKING_AGREEMENT.md`), so Claude's part is to flag anything uncommitted or
   unpushed before the session ends.
-- At the start of a session, `git fetch` then check `git status` and
-  `git log @{u}..` to see whether `origin/development` has moved ahead.
+- At the start of a session **and whenever one resumes** (after a break, a date
+  change, or work on another machine), Claude runs `git fetch`, `git status -sb`,
+  `git log @{u}..` and `git log ..@{u}` *before anything else*, reports the result
+  to Dave even when it is clean, and stops to flag it if the branch is ahead,
+  behind, diverged or has uncommitted changes (see `WORKING_AGREEMENT.md` §5).
+  GIANI is worked on from more than one machine; the 2026-11-28 merge conflict
+  came from a commit made on one machine but not pushed before the other pushed.
 - Push before pulling, or rebase onto the latest `origin/development`
   frequently, so divergences stay small and conflicts are rare.
 
@@ -29,7 +34,7 @@ lineage-tracking).
 GIANI (General Image Analysis of Nuclei-containing Images) is a [FIJI/ImageJ](https://imagej.net/software/fiji/) plugin for batch analysis of 3D (and 4D) microscopy images: it reads proprietary image formats, segments nuclei and cells, measures morphology/fluorescence intensity, and optionally tracks lineages across time.
 
 - **Language/toolchain:** Java 21, Maven, Swing (hand-maintained; originally NetBeans-designed), built as an ImageJ/Fiji plugin.
-- **Group/artifact:** `net.calm:giani`, version `3.16.1`.
+- **Group/artifact:** `net.calm:giani`, version `3.16.2`.
 - **Parent POM:** `org.scijava:pom-scijava:45.1.0` (SciJava build conventions).
 - **Core library dependency:** `com.github.djpbarry:IAClassLibrary:v2.5.0` (JitPack) provides the actual image-processing primitives (`MultiThreaded*` process classes, `BioFormatsImg`, `ProcessPipeline`, `PropertyWriter`, etc.). GIANI is mostly glue that wires these primitives into a pipeline and exposes UI/CLI/macro entry points.
 - **Transitive dependency:** `mcib3d-core` (via `IAClassLibrary`) provides `mcib3d.geom.Objects3DPopulation`/`Object3D`, the segmentation-result container threaded through the pipeline.
