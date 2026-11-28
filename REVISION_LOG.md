@@ -1,9 +1,9 @@
 # REVISION_LOG
 
 Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
-`DEVELOPMENT_PLAN.md` â after any repo change, update both in the same pass.
+`DEVELOPMENT_PLAN.md` — after any repo change, update both in the same pass.
 
-## 2026-10-10 â Initial plan
+## 2026-10-10 — Initial plan
 
 - Authored `DEVELOPMENT_PLAN.md` (mirroring the sibling `IAClassLibrary` and
   `ADAPT` plans) and `AGENTS.md`.
@@ -11,20 +11,20 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   Maven wrapper, stale untagged `IAClassLibrary:fe92f24c6e` pin, BSD-vs-GPL
   license mismatch, hard-coded developer paths, no `plugins.config`.
 
-## 2026-10-10 â Dependency modernisation & versioning convention
+## 2026-10-10 — Dependency modernisation & versioning convention
 
-- Bumped parent `pom-scijava` `40.0.0` â `45.1.0` and added the explicit
-  `central` repository (pom-scijava â¥ 45 drops the implicit Maven Central).
-- Set `scijava.jvm.version=21` (required: `IAClassLibrary` â¥ 2.0.x is Java 21).
+- Bumped parent `pom-scijava` `40.0.0` → `45.1.0` and added the explicit
+  `central` repository (pom-scijava ≥ 45 drops the implicit Maven Central).
+- Set `scijava.jvm.version=21` (required: `IAClassLibrary` ≥ 2.0.x is Java 21).
 - Re-pinned `IAClassLibrary` from untagged commit `fe92f24c6e` to tagged release
   `v2.0.23` (still `net.calm.iaclasslibrary`; no package rename yet).
-- Updated CI (`maven.yml`) from JDK 11 â JDK 21.
+- Updated CI (`maven.yml`) from JDK 11 → JDK 21.
 - Adopted the sibling versioning convention (plain `X.Y.Z`, no `-SNAPSHOT`; bump
   on every change; Conventional Commits; tag `vX.Y.Z`). Version bumped
-  `3.4.9` â `3.4.10` for this `chore`.
+  `3.4.9` → `3.4.10` for this `chore`.
 - Not built locally (no Maven on PATH and no wrapper yet); verify via CI.
 
-## 2026-10-10 â Timelapse (4D) & tracking planned
+## 2026-10-10 — Timelapse (4D) & tracking planned
 
 - Added `DEVELOPMENT_PLAN.md` **Phase H** to extend GIANI from per-series 3D
   stacks to 4D (3D + time): treat each timepoint as an independent 3D stack
@@ -33,7 +33,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - **Decision (recorded as Proposed decision 8):** use the TrackMate API *inside*
   GIANI (option b) rather than exporting to TrackMate (option a). TrackMate
   tracks a single flat object type, whereas GIANI objects are hierarchical
-  (cell â nucleus â punctae); exporting would flatten and lose the parentâchild
+  (cell → nucleus → punctae); exporting would flatten and lose the parent–child
   links, while tracking in-process keeps the hierarchy and only delegates the
   lineage to TrackMate. TrackMate is already a GIANI dependency.
 - Tracking design: one TrackMate `Spot` per cell per timepoint (represented by
@@ -44,7 +44,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   penalties, and whether `BioFormatsImg` already exposes `getSizeT`/time indexing
   or needs an `IAClassLibrary` change.
 
-## 2026-10-10 â inTRACKtive result viewing planned
+## 2026-10-10 — inTRACKtive result viewing planned
 
 - Added `DEVELOPMENT_PLAN.md` **H4** to export the Phase H cell lineage for
   `inTRACKtive` (royerlab/inTRACKtive), a **browser-based** cell-tracking viewer
@@ -53,7 +53,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   columns), converted to Zarr via `intracktive convert`/`open`.
 - GIANI's role is limited to emitting `GIANI_tracks.csv` (track ID = TrackMate
   track ID, `t`/`z`/`y`/`x` = cell centroid in calibrated units, `parent_track_id`
-  from division events); the user runs `intracktive open` themselves â no
+  from division events); the user runs `intracktive open` themselves — no
   inTRACKtive/Python dependency inside GIANI.
 - Recorded a model-mapping gotcha: Ultrack uses a tree/forest model
   (`parent_track_id` encodes division), whereas TrackMate uses a graph (division =
@@ -63,7 +63,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Noted that inTRACKtive shows one track type (the cell lineage); nuclei/punctae
   stay in `GIANI_Output.csv`/`Spot_Data.csv` and `ResultsBrowser`, not inTRACKtive.
 
-## 2026-10-10 â Citation metadata added
+## 2026-10-10 — Citation metadata added
 
 - Added `CITATION.cff` (Citation File Format 1.2.0) at the repo root, and
   documented it as **B3** in `DEVELOPMENT_PLAN.md`.
@@ -77,7 +77,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Not validated locally (no `pyyaml`; installing packages was declined); the CFF
   was hand-checked against the CFF 1.2.0 schema.
 
-## 2026-10-10 â Positioning vs MIA: finish the plan, then feature-freeze
+## 2026-10-10 — Positioning vs MIA: finish the plan, then feature-freeze
 
 - Reviewed **MIA** (`mianalysis/mia`): a GPL-3, actively-maintained Fiji/ImageJ
   modular workflow framework (200+ modules, native 5D, built-in tracking +
@@ -86,10 +86,10 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Context recovered from the maintainer: GIANI was originally an alternative to
   **Imaris' cell detection and tracking** (weak for 3D). Its niche is the user
   who just wants to detect cells.
-- **Decision (Proposed decision 9):** complete Phases AâH, then treat GIANI as
-  **feature-complete** â no significant new features after that. MIA is the
+- **Decision (Proposed decision 9):** complete Phases A–H, then treat GIANI as
+  **feature-complete** — no significant new features after that. MIA is the
   stronger general tool; GIANI competes on **interface**, not capability.
-- Added **Phase I â User-interface friendliness** and milestone **M7** (the final
+- Added **Phase I — User-interface friendliness** and milestone **M7** (the final
   planned milestone): friendlier wizard, sensible non-zero defaults (removes the
   hard-coded developer paths from D1), fewer required decisions, inline help, and
   a quick-start flow in `README.md`. The overall priority is to make the simple
@@ -100,15 +100,15 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   hierarchical, guided workflow retains a distinct use case, and archiving would
   strand existing users and the published citation.
 
-## 2026-10-10 â `.gitignore` expanded (Phase A3)
+## 2026-10-10 — `.gitignore` expanded (Phase A3)
 
 - Added `.idea/`, `*.iml`, `.DS_Store`, and `Thumbs.db` to `.gitignore`, closing
   out Phase A3 (the `.idea/` directory was previously untracked in the working
   tree).
-- Bumped version `3.4.10` â `3.4.11` for this `chore`, and kept `CITATION.cff`
+- Bumped version `3.4.10` → `3.4.11` for this `chore`, and kept `CITATION.cff`
   `version` in step.
 
-## 2026-10-10 â Maven wrapper added (Phase A1)
+## 2026-10-10 — Maven wrapper added (Phase A1)
 
 - Added `mvnw`, `mvnw.cmd`, and `.mvn/wrapper/maven-wrapper.properties`
   (script-only wrapper, pinned to Maven `3.9.16`, `wrapperVersion=3.3.4`),
@@ -117,10 +117,10 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - `mvnw` must be committed with the executable bit set (CI runs `./mvnw`); use
   `git add --chmod=+x mvnw` (the repo has `core.filemode=false`, so a plain
   `chmod +x` will not survive `git add`).
-- Bumped version `3.4.11` â `3.4.12` for this `chore`, and kept `CITATION.cff`
+- Bumped version `3.4.11` → `3.4.12` for this `chore`, and kept `CITATION.cff`
   `version` in step.
 
-## 2026-10-10 â CI hardened (Phase A2)
+## 2026-10-10 — CI hardened (Phase A2)
 
 - Updated `.github/workflows/maven.yml` to run `./mvnw` (the wrapper) instead of
   a system `mvn`, cache Maven deps via `setup-java`'s `cache: 'maven'`, and move
@@ -128,56 +128,56 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   'temurin'` (matching the `ADAPT` workflow).
 - Kept the `PAT` + `--settings mvn_settings.xml` wiring for now; it is removed
   separately in A4 once a clean CI run confirms it is vestigial.
-- Bumped version `3.4.12` â `3.4.13` for this `chore`, and kept `CITATION.cff`
+- Bumped version `3.4.12` → `3.4.13` for this `chore`, and kept `CITATION.cff`
   `version` in step.
 
-## 2026-10-10 â GitHub Packages wiring removed from CI (Phase A4)
+## 2026-10-10 — GitHub Packages wiring removed from CI (Phase A4)
 
 - Removed `--settings mvn_settings.xml`, `-Dinternal.repo.password="$PAT"`, and
   the `PAT` env from `.github/workflows/maven.yml`; the build is now just
   `./mvnw --batch-mode --update-snapshots verify`.
 - Confirmed no `pom.xml` dependency resolves from `maven.pkg.github.com` (deps
   are JitPack + SciJava + explicit Central), so the GitHub Packages profile is
-  vestigial for building â same finding as ADAPT.
+  vestigial for building — same finding as ADAPT.
 - `mvn_settings.xml` is retained (unreferenced) pending a clean CI run, then it
   can be deleted. The `distributionManagement` section in `pom.xml` is kept for
   any future GitHub Packages publishing.
 - Updated `AGENTS.md` build instructions to reflect the wrapper + no-settings
   build.
-- Bumped version `3.4.13` â `3.4.14` for this `chore`, and kept `CITATION.cff`
+- Bumped version `3.4.13` → `3.4.14` for this `chore`, and kept `CITATION.cff`
   `version` in step.
 
-## 2026-10-10 â License reconciled (Phase B1)
+## 2026-10-10 — License reconciled (Phase B1)
 
 - Confirmed **GPL-3.0-or-later** with the maintainer. `license.copyrightOwners`
   stays **"Francis Crick Institute"** (maintainer was there when development
   started; this deliberately differs from ADAPT's "David Barry").
-- `pom.xml`: `<licenses>` â "GNU General Public License v3.0 or later" + URL,
-  `license.licenseName` `bsd_2` â `gpl_v3`. `LICENSE` and `CITATION.cff` already
+- `pom.xml`: `<licenses>` → "GNU General Public License v3.0 or later" + URL,
+  `license.licenseName` `bsd_2` → `gpl_v3`. `LICENSE` and `CITATION.cff` already
   agreed.
 - Header tidy-up (B1.2): replaced the three NetBeans "change this header" stubs
   (`FilteringPanel`, `TopHatFilterPanel`, `SegmentationPanel`) and added the
   missing GPL header to `GIANIUI`, `GIANIParamInfos`, and `GIANIMacroExecutor`.
-- Bumped version `3.4.14` â `3.4.15` for this `chore`, and kept `CITATION.cff`
+- Bumped version `3.4.14` → `3.4.15` for this `chore`, and kept `CITATION.cff`
   `version` in step.
 
-## 2026-10-10 â JUnit 5 harness + tests (Phase C, M2)
+## 2026-10-10 — JUnit 5 harness + tests (Phase C, M2)
 
 - Added `junit-jupiter-api` + `junit-jupiter-engine` (test scope, parent-managed)
   to `pom.xml`; `pom-scijava` already wires surefire (JUnit Platform) + JaCoCo.
 - Added `GianiDefaultParamsTest` (4), `DeprecatedPropsTest` (3), and
-  `PipelineBuilderTest` (3) â 10 tests, all green via `./mvnw test`.
+  `PipelineBuilderTest` (3) — 10 tests, all green via `./mvnw test`.
 - `PipelineBuilderTest` pins the fixed, index-coupled stage ordering and asserts
   the maxima-finder `propLabels` reference real `GianiDefaultParams` constants.
 - Confirmed the local build works: `JAVA_HOME="<jdk21>" cmd /c mvnw.cmd test` on
   Windows. The Windows `JAVA_HOME` here defaults to JDK 11, which is too old for
   the Java 21 target, so JDK 21 must be set explicitly.
-- Deferred (item 3): executor-output CSV/properties golden tests â need a
+- Deferred (item 3): executor-output CSV/properties golden tests — need a
   headless fixture image under `src/test/resources`.
-- Bumped version `3.4.15` â `3.4.16` for this `test` change, and kept
+- Bumped version `3.4.15` → `3.4.16` for this `test` change, and kept
   `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Code hygiene: hard-coded paths & dead code removed (Phase D1)
+## 2026-10-16 — Code hygiene: hard-coded paths & dead code removed (Phase D1)
 
 - Replaced the `GianiDefaultParams` Dropbox/ilastik defaults with
   `System.getProperty("user.home")` (matches the sibling neutral-default pattern).
@@ -189,10 +189,10 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   parameter constants/setProperty lines in `GianiDefaultParams`, commented-out
   `map.put` lines in `DeprecatedProps`, and the NetBeans `// TODO` stub in
   `SelectInputPanel`.
-- `./mvnw test` still green (10/10). Bumped version `3.4.16` â `3.4.17` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.16` → `3.4.17` for this
   `refactor`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â De-duplicated per-channel propLabels wiring (Phase D2)
+## 2026-10-16 — De-duplicated per-channel propLabels wiring (Phase D2)
 
 - Extracted `PipelineBuilder.getFociPropLabels(int)` (builds the per-channel
   label array) and `PipelineBuilder.setDefaultFociParams(Properties, int)` (sets
@@ -202,55 +202,55 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   replacing ~48 lines of duplicated label-building/default-setting with two calls.
   Behaviour is preserved exactly (including the existing "THRESH_DETECT has no
   default" quirk).
-- `./mvnw test` still green (10/10). Bumped version `3.4.17` â `3.4.18` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.17` → `3.4.18` for this
   `refactor`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Eliminated mutable static state (Phase D3)
+## 2026-10-16 — Eliminated mutable static state (Phase D3)
 
-- `GIANIUI.props`: `private static Properties` â `private final Properties props =
+- `GIANIUI.props`: `private static Properties` → `private final Properties props =
   new GianiDefaultParams()` (inline initialisation); removed the `static { ... }`
   block and the now-unused `protected static getProps()` method.
-- `SelectInputPanel.inputDirectory`: `private static File` â `private File`.
-- `./mvnw test` still green (10/10). Bumped version `3.4.18` â `3.4.19` for this
+- `SelectInputPanel.inputDirectory`: `private static File` → `private File`.
+- `./mvnw test` still green (10/10). Bumped version `3.4.18` → `3.4.19` for this
   `refactor`, and kept `CITATION.cff` `version` in step.
 - **Follow-up flagged:** `GianiResultsBrowser` also has a `private static File
-  inputDirectory` (same shared-state pattern) â not in D3's scope, left for a
+  inputDirectory` (same shared-state pattern) — not in D3's scope, left for a
   later pass.
 
-## 2026-10-16 â Normalised CLI logging (Phase D4)
+## 2026-10-16 — Normalised CLI logging (Phase D4)
 
 - Replaced the four `System.out.println` calls in `GIANI.main` (the `-h` help
   text and the three validation/exit messages) with `IJ.log`, so all GIANI output
   now goes through `IJ.log`. The existing `GenUtils.logError` catch blocks were
   already actionable and were left unchanged.
-- `./mvnw test` still green (10/10). Bumped version `3.4.19` â `3.4.20` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.19` → `3.4.20` for this
   `refactor`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Fixed `-n` argument fall-through (bug)
+## 2026-10-16 — Fixed `-n` argument fall-through (bug)
 
 - Added the missing `break` after `case "-n"` in `GIANI.main`'s argument switch.
   Previously `-n <job>` fell through into `case "-s"` and also overwrote `series`
   with the job number.
-- `./mvnw test` still green (10/10). Bumped version `3.4.20` â `3.4.21` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.20` → `3.4.21` for this
   `fix`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Resolved plugin discovery (Phase D5)
+## 2026-10-16 — Resolved plugin discovery (Phase D5)
 
 - Added `src/main/resources/plugins.config` registering the macro extension:
   `Extensions, "GIANI", net.calm.giani.macro.GIANIMacroExecutor`.
 - Determined and documented (in `AGENTS.md`): the Swing GUI is launched via
   `GIANI.main()` (not a `PlugIn`, so no Fiji menu entry); the macro extension is
   now registered; and `GianiResultsBrowser` is orphaned (no `PlugIn`/`main`,
-  never instantiated in the codebase) â open question for a later pass.
-- Bumped version `3.4.21` â `3.4.22` for this `chore`, and kept `CITATION.cff`
+  never instantiated in the codebase) — open question for a later pass.
+- Bumped version `3.4.21` → `3.4.22` for this `chore`, and kept `CITATION.cff`
   `version` in step.
 
-## 2026-10-16 â mcib3d-plugins upgrade investigated, deferred (Phase F3)
+## 2026-10-16 — mcib3d-plugins upgrade investigated, deferred (Phase F3)
 
 - Investigated upgrading `mcib3d-plugins` from the stale GitHub-mirror coordinate
   (`com.github.mcib3d:mcib3d-plugins:3.96.3`) to the modern Framagit coordinate
   (`org.framagit.mcib3d:mcib3d-plugins`).
-- Findings: GIANI currently has a version split â `mcib3d-core:4.0.93` (via
+- Findings: GIANI currently has a version split — `mcib3d-core:4.0.93` (via
   `IAClassLibrary`) + `mcib3d-plugins:3.96.3`. The GitHub mirror is stale (last
   tag `3.96.3`); the Framagit repo has `4.0.93`/`4.1.0`/`4.1.7`.
 - `4.0.93` (the version matching the core) **fails to build on JitPack** ("Error";
@@ -259,18 +259,18 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `4.0.93` core. `RoiManager3D_2` still exists in 4.x (verified).
 - Decision: keep `3.96.3` for now; revisit if the core is bumped in lockstep or
   the results browser (the only `RoiManager3D_2` consumer) is retired. `pom.xml`
-  reverted â no version bump, working tree clean.
+  reverted — no version bump, working tree clean.
 
-## 2026-10-16 â Generics: diamond-parameterised raw collections (Phase G1)
+## 2026-10-16 — Generics: diamond-parameterised raw collections (Phase G1)
 
 - Replaced raw `new ArrayList()`, `new LinkedList()`, and `new LinkedHashMap()`
   instantiations with diamond (`<>`) across `GIANIUI`, `PipelineExecutor`,
   `SelectInputPanel`, `FilteringPanel`, `MaximaFinderPanel`, `GianiResultsBrowser`,
   and `GianiResultsTable` (14 sites). Behaviour-preserving.
-- `./mvnw test` still green (10/10). Bumped version `3.4.22` â `3.4.23` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.22` → `3.4.23` for this
   `refactor`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Try-with-resources for BioFormatsImg (Phase G2)
+## 2026-10-16 — Try-with-resources for BioFormatsImg (Phase G2)
 
 - `PipelineExecutor.run()`: wrapped the per-file `BioFormatsImg` in
   try-with-resources, so the Bio-Formats reader is closed after each file (was
@@ -279,31 +279,31 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   local try-with-resources (reader closed after loading; the `CompositeImage`
   holds the in-memory pixels, so display is unaffected); removed the now-unused
   `img` field.
-- `GianiResultsTable`: no change needed â `DataReader.readCSVFile` closes its own
+- `GianiResultsTable`: no change needed — `DataReader.readCSVFile` closes its own
   reader (IAClassLibrary's G4 already made it try-with-resources).
 - Flagged, not fixed (out of scope): `PipelineExecutor`'s `ExecutorService` is
   never shut down; `GIANI.getJobDetails` leaks a `BufferedReader`.
-- `./mvnw test` still green (10/10). Bumped version `3.4.23` â `3.4.24` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.23` → `3.4.24` for this
   `refactor`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Fixed executor & BufferedReader leaks (Phase G2 follow-up)
+## 2026-10-16 — Fixed executor & BufferedReader leaks (Phase G2 follow-up)
 
 - `PipelineExecutor.run()`: added `exec.shutdown()` after the file loop, so the
   single-thread executor's worker is no longer leaked.
 - `GIANI.getJobDetails()`: wrapped the `BufferedReader` in try-with-resources, so
   the job-list reader is closed on all exit paths.
-- `./mvnw test` still green (10/10). Bumped version `3.4.24` â `3.4.25` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.24` → `3.4.25` for this
   `fix`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Fix job-list EOF detection (robustness)
+## 2026-10-16 — Fix job-list EOF detection (robustness)
 
 - `GIANI.getJobDetails()`: replaced the unreliable `while (fileListReader.ready())`
   loop with the idiomatic `while ((line = fileListReader.readLine()) != null)`,
   so the job list is read to EOF regardless of `ready()`'s buffering heuristics.
-- `./mvnw test` still green (10/10). Bumped version `3.4.25` â `3.4.26` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.25` → `3.4.26` for this
   `fix`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Modern language features (Phase G3)
+## 2026-10-16 — Modern language features (Phase G3)
 
 - Converted the three `switch` statements to arrow `switch`: `GIANI`'s argument
   parser, `GIANIMacroExecutor.handleExtension`, and `MaximaFinderPanel`'s method
@@ -311,12 +311,12 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Replaced `instanceof` + cast with pattern matching in `GianiResultsBrowser`
   (`addListenerToRoiManager3DObjectList`, `enableRoiManagerLiveMode`) and
   `GIANIUI.updateLayer`.
-- No anonymous-inner-classâlambda candidates in hand-written code (all in
+- No anonymous-inner-class→lambda candidates in hand-written code (all in
   generated `initComponents()`, left untouched per the plan).
-- `./mvnw test` still green (10/10). Bumped version `3.4.26` â `3.4.27` for this
+- `./mvnw test` still green (10/10). Bumped version `3.4.26` → `3.4.27` for this
   `refactor`, and kept `CITATION.cff` `version` in step.
 
-## 2026-10-16 â Planned docs consolidation (Phase E1)
+## 2026-10-16 — Planned docs consolidation (Phase E1)
 
 - Investigated `djpbarry/giani-docs`: a separate Sphinx + ReadTheDocs repo
   (fork of `readthedocs/tutorial-template`) with `.rst` content + PNG screenshots,
@@ -327,12 +327,12 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `giani-docs`, update links). Open decision: keep `.rst` vs migrate to MyST
   (recommend keep-`.rst` for the move, migrate later).
 
-## 2026-10-16 â Docs consolidation complete (Phase E1, steps 1-2 & 4)
+## 2026-10-16 — Docs consolidation complete (Phase E1, steps 1-2 & 4)
 
 - Re-rooted the Sphinx project into `docs/` (`conf.py`, `index.rst`,
   `requirements.txt`, `Makefile`, `make.bat`, content subdirs + `images/`),
   added a root `.readthedocs.yaml` pointing at `docs/conf.py`, fixed `conf.py`
-  (`version` â `3.4.27`, `html_logo` â `overview/images/Icon.png`), and
+  (`version` → `3.4.27`, `html_logo` → `overview/images/Icon.png`), and
   corrected `docs/index.rst` toctree/figure paths. Dropped the unused
   `pyproject.toml` (flit boilerplate unrelated to the docs build).
 - Repointed ReadTheDocs to `djpbarry/Giani`; the `development` build succeeds at
@@ -340,7 +340,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `giani-docs`, so `README.md`/`CITATION.cff` links remain valid.
 - Archived `giani-docs`. Remaining: content review (defer until code settles).
 
-## 2026-10-16 â Corrected Phase F premise (IAClassLibrary re-pin)
+## 2026-10-16 — Corrected Phase F premise (IAClassLibrary re-pin)
 
 - Verified `djpbarry/IAClassLibrary`: `master` HEAD is the `v2.0.23` tag and the
   library has **not** been package-renamed (still `net.calm.iaclasslibrary`; pom
@@ -351,7 +351,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   version numbers) to reflect that GIANI already pins `v2.0.23`, so F1 is done
   and no import migration is required.
 
-## 2026-10-16 â Phase F2 verified (TrackMate 8.0.0)
+## 2026-10-16 — Phase F2 verified (TrackMate 8.0.0)
 
 - Confirmed `sc.fiji:TrackMate:8.0.0` resolves (managed by `pom-scijava:45.1.0`,
   pulled transitively via `IAClassLibrary:v2.0.23`; `dependency:tree`).
@@ -362,7 +362,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Marked F2 done in `DEVELOPMENT_PLAN.md` (pom-scijava/Java 21 already landed in
   M4).
 
-## 2026-10-16 â Retired results browser, dropped mcib3d-plugins (Phase F3)
+## 2026-10-16 — Retired results browser, dropped mcib3d-plugins (Phase F3)
 
 - Deleted the unwired `GianiResultsBrowser` and `GianiResultsTable` (dead code,
   never instantiated) and removed the `com.github.mcib3d:mcib3d-plugins:3.96.3`
@@ -371,10 +371,10 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `RoiManager3D_2` in that browser. `mcib3d-core:4.0.93` (transitive via
   `IAClassLibrary`) remains as the pipeline's `Objects3DPopulation` result type.
 - Also removed GIANI's only TrackMate import (dead `Spot` code). Updated
-  `README.md`, `AGENTS.md`, `CITATION.cff`, and bumped version `3.4.27` â
+  `README.md`, `AGENTS.md`, `CITATION.cff`, and bumped version `3.4.27` →
   `3.4.28`.
 
-## 2026-10-17 â Phase C3 executor integration test + Fiji live-test scripts
+## 2026-10-17 — Phase C3 executor integration test + Fiji live-test scripts
 
 - Added `PipelineExecutorIntegrationTest` (Phase C item 3), which runs the full
   pipeline headless over `test_data/18.06.10_Experiment.lif_7.ome.tiff` and
@@ -392,7 +392,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   live-tested in Fiji: all three entry classes load and a full
   segmentation/measurement run produced a 362 KB CSV.
 
-## 2026-10-17 â Phase H planned (timelapse 4D + lineage)
+## 2026-10-17 — Phase H planned (timelapse 4D + lineage)
 
 - Planned Phase H in detail. Key finding: `BioFormatsImg.getSizeT(series)` exists
   but `loadPixelData` does not select a timepoint (no `TBegin/TEnd`), so 4D data
@@ -406,11 +406,11 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Cross-repo consequence: H1 needs an `IAClassLibrary` release and a GIANI
   re-pin.
 
-## 2026-10-18 â Re-pinned to IAClassLibrary v2.0.30; reconciled time support
+## 2026-10-18 — Re-pinned to IAClassLibrary v2.0.30; reconciled time support
 
 - IAClassLibrary released its Phase H ("BioFormatsImg facade & time hardening"):
   the loader now has the 8-arg `loadPixelData` (explicit C/Z/T window),
-  `getSizeT`, and time metadata. GIANI re-pinned `v2.0.23` â `v2.0.30` (build
+  `getSizeT`, and time metadata. GIANI re-pinned `v2.0.23` → `v2.0.30` (build
   green, 10/10).
 - Gap found: IAClassLibrary Phase H covers only the loader. The process classes
   (`MultiThreadedMaximaFinder`, `MultiThreadedGaussianFilter`,
@@ -421,7 +421,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Updated GIANI `DEVELOPMENT_PLAN.md` H1 + decisions to reflect the split: loader
   done, process time selection remaining.
 
-## 2026-10-18 â Post-review cleanup
+## 2026-10-18 — Post-review cleanup
 
 - Removed the orphaned NetBeans `.form` files (`GianiResultsBrowser.form`,
   `GianiResultsTable.form`) left behind when the results browser was retired in
@@ -433,14 +433,14 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Plan corrections: H3's open item "does `BioFormatsImg` expose `getSizeT`" is
   marked resolved (v2.0.30 does); F3 notes the orphaned-form cleanup; the initial
   state section flags the `ResultsBrowser` package as retired.
-- Version bumped `3.4.29` â `3.4.30` (`chore`), kept in sync across `pom.xml`,
+- Version bumped `3.4.29` → `3.4.30` (`chore`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py` (the latter had drifted to `3.4.27`).
 - `./mvnw test` green (10/10).
 - Left untracked-but-tracked as-is: `test_data/18.06.10_Experiment.lif_7.ome.tiff`
   is a 33 MB LFS candidate but is currently a normal git blob; converting it is a
   separate decision (rewriting history), not done here.
 
-## 2026-10-18 â Responded to IAClassLibrary process-parameter note (R2)
+## 2026-10-18 — Responded to IAClassLibrary process-parameter note (R2)
 
 - Reviewed `GIANI-process-params-note.md` from the IAClassLibrary team (R2a typed
   `ProcessParams` facade; R2b canonical `Parameter` with stable key vs label).
@@ -457,7 +457,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Appended GIANI's reply to the end of `GIANI-process-params-note.md`.
 - Docs-only; no code or version change.
 
-## 2026-10-18 â Planned Phase I wizard simplification
+## 2026-10-18 — Planned Phase I wizard simplification
 
 - Reviewed `GIANIUI`: the wizard assembles the fixed pipeline inline in
   `initComponents()` and drives it with `addProcess()`/`removeProcess()` during
@@ -472,24 +472,24 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Updated the M7 milestone to include the wizard simplification. Docs-only; no
   code change.
 
-## 2026-10-19 â Re-pinned to IAClassLibrary v2.2.1; fixed missing MaximaFinder defaults
+## 2026-10-19 — Re-pinned to IAClassLibrary v2.2.1; fixed missing MaximaFinder defaults
 
 - Re-pinned `com.github.djpbarry:IAClassLibrary` from `v2.0.30` to `v2.2.1`
   (R2b typed params + R3 source/transform + R4a executor consolidation).
-- The re-pin surfaced a real gap via R2b's "bound-but-missing â fail loudly":
+- The re-pin surfaced a real gap via R2b's "bound-but-missing → fail loudly":
   `GianiDefaultParams.initialise()` never set `NUC_DETECT_MODE` (`METHOD` slot)
   or `NUC_MAXIMA_DETECT_THRESHOLD` (`THRESH_DETECT` slot), so the nuclear maxima
   finder threw `IllegalStateException: Missing value for bound parameter
   'thresh_detect'` in `PipelineExecutorIntegrationTest`.
-- Fixed by adding the two defaults: `NUC_DETECT_MODE` â the simple blob detector
+- Fixed by adding the two defaults: `NUC_DETECT_MODE` → the simple blob detector
   (consistent with `NUC_MAXIMA_DETECT_BLOBS = "true"`) and
-  `NUC_MAXIMA_DETECT_THRESHOLD` â `"false"`.
+  `NUC_MAXIMA_DETECT_THRESHOLD` → `"false"`.
 - `./mvnw test` green (10/10) and `./mvnw test -Pintegration` green (11/11;
   full pipeline end-to-end on the test image).
-- Version bumped `3.4.30` â `3.4.31` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.4.30` → `3.4.31` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-10-19 â Swept IAClassLibrary version references to `v2.2.1`
+## 2026-10-19 — Swept IAClassLibrary version references to `v2.2.1`
 
 - Corrected `DEVELOPMENT_PLAN.md` where the "current pin" still said `v2.0.30`
   (or Phase F's "then-latest" said `v2.0.23`): overarching aim, upstream-pin
@@ -497,7 +497,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   reference `v2.2.1`.
 - Docs-only; no code or version change.
 
-## 2026-10-19 â Planned H1 (headless timelapse loop) in detail
+## 2026-10-19 — Planned H1 (headless timelapse loop) in detail
 
 - Recorded a concrete H1 implementation plan in `DEVELOPMENT_PLAN.md`:
   - Library side is done in `v2.2.1` (`setTime(int)` + `SourceProcess.loadPixels`
@@ -506,14 +506,14 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
     range `t0..tEnd` from `TIME_SELECT` / `TRACK_TIMELAPSE` / default `t=0`),
     calling `process.setTime(t)` before each process.
   - New `GianiDefaultParams` keys `TRACK_TIMELAPSE` ("Track Timelapse", default
-    `"false"`) and `TIME_SELECT` ("Specific Timepoint", default `"-1"`) â GIANI-level
+    `"false"`) and `TIME_SELECT` ("Specific Timepoint", default `"-1"`) — GIANI-level
     params, no `propLabels` wiring.
   - Resolved decision 2: `TRACK_TIMELAPSE` is explicit opt-in, not auto-detect.
   - Flagged H2 coupling (`cells` reset + `Time` column) and the need for a 4D
-    (ZÃT) fixture to test the loop end-to-end.
+    (Z×T) fixture to test the loop end-to-end.
 - Docs-only; no code change.
 
-## 2026-10-19 â H1 implemented (headless timelapse time loop)
+## 2026-10-19 — H1 implemented (headless timelapse time loop)
 
 - Added `TRACK_TIMELAPSE` ("Track Timelapse", default `"false"`) and
   `TIME_SELECT` ("Specific Timepoint", default `"-1"`) to `GianiDefaultParams`
@@ -525,7 +525,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `get`.
 - `timeRange` semantics: a valid specific timepoint wins; otherwise timelapse
   spans `0..nTime`; otherwise a single `t = 0` frame.
-- Re-pinned `IAClassLibrary` `v2.2.1` â `v2.3.0` (process-level `setTime` plus
+- Re-pinned `IAClassLibrary` `v2.2.1` → `v2.3.0` (process-level `setTime` plus
   per-timepoint measurement output).
 - Tests added: `PipelineExecutorTest` (7 unit tests for `timeRange`),
   `TimelapseApiTest` (guards `MultiThreadedProcess.setTime(int)` and
@@ -539,14 +539,14 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - No version bump in this commit range (still `3.4.31`), flagged against the
   "bump on every change" convention.
 
-## 2026-10-20 â Decided to retire the CALM suite
+## 2026-10-20 — Decided to retire the CALM suite
 
 - Inspected the live Fiji: GIANI historically shipped inside CALM
   (`calm-3.0.6.jar`, package `net.calm.calm.GIANI_`), which also bundles BALM,
   FRAP, particle-analysis, tracking, and MicroManager tools via its
   `plugins.config` (`Plugins>CALM>GIANI` menu entries + `GIANI Macro Extensions`
   / `GIANI Results Browser`).
-- Decision (Proposed decision 11): retire CALM entirely â most of its tools are
+- Decision (Proposed decision 11): retire CALM entirely — most of its tools are
   redundant with GIANI, MIA, or other modern Fiji plugins. GIANI continues as a
   standalone plugin (`net.calm.giani`); no CALM dependency or coexistence is
   required.
@@ -555,32 +555,32 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   classpath clashes with the new `IAClassLibrary` pin.
 - Docs-only; no code or version change.
 
-## 2026-10-21 â Output review: drop ROI zips, consolidate masks (planned)
+## 2026-10-21 — Output review: drop ROI zips, consolidate masks (planned)
 
 - Reviewed the multi-timepoint output: per-object ROI-manager `*.zip` exports and
   per-timepoint `*_T{n}_masks/` folders are emitted alongside the CSV.
 - Recorded two output-format changes in `DEVELOPMENT_PLAN.md` (H2):
-  (a) the ROI-manager zips are now superfluous â their only consumer (the
-  results browser) was retired in F3 â and should be dropped;
+  (a) the ROI-manager zips are now superfluous — their only consumer (the
+  results browser) was retired in F3 — and should be dropped;
   (b) masks should be written into a single folder per object type with Z/T
   indices in the filenames, rather than one folder per timepoint, for easier
   importing.
 - Docs-only; no code or version change.
 
-## 2026-10-21 â Re-pinned to IAClassLibrary v2.4.0 (H2 output cleanup)
+## 2026-10-21 — Re-pinned to IAClassLibrary v2.4.0 (H2 output cleanup)
 
 - `IAClassLibrary` released the H2 output-cleanup changes requested in
   `IAClassLibrary-output-cleanup-note.md`: (a) dropped the per-object ROI-manager
   `*.zip` exports; (b) consolidated masks into one folder per object type with
   Z/T indices in the filenames; (c) switched `saveAllMasks` to idempotent
   `Files.createDirectories`.
-- GIANI re-pinned `v2.3.0` â `v2.4.0` (`pom.xml`). Build green; `./mvnw test`
+- GIANI re-pinned `v2.3.0` → `v2.4.0` (`pom.xml`). Build green; `./mvnw test`
   passes (20 run, 0 fail, 1 skipped fixture).
 - Marked Phase H2 done in `DEVELOPMENT_PLAN.md`.
-- Bumped GIANI version `3.4.32` â `3.4.33` (chore), kept in sync across
+- Bumped GIANI version `3.4.32` → `3.4.33` (chore), kept in sync across
   `pom.xml`, `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-10-21 â Swapped timelapse fixture to real CTC data; async previews
+## 2026-10-21 — Swapped timelapse fixture to real CTC data; async previews
 
 - Replaced the synthetic `18.06.10_Experiment.lif_7_time.ome.tiff` (a duplicated
   Z-stack, `T=2`) with the real Cell Tracking Challenge `Fluo-N3DH-CHO.ome.tiff`
@@ -593,16 +593,16 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
 - Recorded the earlier async preview refactor (5 wizard panels now run previews
   on a background thread and marshal results back via `SwingUtilities.invokeLater`,
   a first step toward R4's drop-`Thread` / I1 decoupled preview).
-- Version bumped `3.4.31` â `3.5.0` (`feat`: headless timelapse + measurement
+- Version bumped `3.4.31` → `3.5.0` (`feat`: headless timelapse + measurement
   `Time`/`Series` columns), kept in sync across `pom.xml`, `CITATION.cff`, and
   `docs/conf.py`.
 
-## 2026-10-21 â Planned H3 (TrackMate lineage) and resolved its decisions
+## 2026-10-21 — Planned H3 (TrackMate lineage) and resolved its decisions
 
 - Recorded the H3 implementation plan in `DEVELOPMENT_PLAN.md` and resolved the
   open decisions:
   - Lineage target = **cells**, tracked via the **nucleus centroid + equivalent
-    radius**. Cellsânuclei are 1:1, so a "cells vs nuclei" toggle is meaningless;
+    radius**. Cells↔nuclei are 1:1, so a "cells vs nuclei" toggle is meaningless;
     the only genuinely different object is punctae (`Track Spots`, deferred).
   - `TRACK_LINEAGE` (boolean, default `"false"`), headless-first; GUI checkbox in I1.
   - Spots extracted from the `cells` population inside the time loop (before reset);
@@ -615,7 +615,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   - New `CellLineageTracker` class; `PipelineExecutor` orchestrates.
 - Docs-only; no code or version change.
 
-## 2026-10-22 â Merge of H2 re-pin + H3 lineage; git-workflow note
+## 2026-10-22 — Merge of H2 re-pin + H3 lineage; git-workflow note
 
 - Merged two diverged lines on `development` (common ancestor `8904643`): the
   local H2 output-cleanup re-pin (`IAClassLibrary v2.4.0`, `3.4.33`) and the
@@ -627,16 +627,16 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   while `origin/development` advanced independently, so the next `pull`
   conflicted. Added a "Git workflow" note to `AGENTS.md` (push at the end of each
   session; `fetch` + check `@{u}` before working; push before pull).
-- Added **Phase H5** to `DEVELOPMENT_PLAN.md` â track-labelled masks (label each
+- Added **Phase H5** to `DEVELOPMENT_PLAN.md` — track-labelled masks (label each
   object by its TrackMate track ID rather than per-timepoint index, so tracked
   cells keep the same label across timepoints). Proposed as a post-tracking pass
   over the written PNGs, `TRACK_LINEAGE=true` only. Decided (2026-10-22) to use
   TrackMate's raw track ID for simplicity and defer true lineage IDs
   (post-division branch re-labelling) as a future enhancement in both H4 and H5.
-- Version bumped `3.5.0` â `3.5.1` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.5.0` → `3.5.1` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-10-22 â H4: Ultrack lineage CSV export
+## 2026-10-22 — H4: Ultrack lineage CSV export
 
 - Added `UltrackCsvWriter` (`exec/`) which writes `GIANI_tracks.csv` in
   inTRACKtive's Ultrack format (`track_id,t,z,y,x,parent_track_id,radius`).
@@ -645,19 +645,19 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `getVolumeUnit()`), so the CSV holds physical units.
 - `PipelineExecutor` now accumulates `CellTrack`s across series and writes
   `GIANI_tracks.csv` after the run when `TRACK_LINEAGE=true`.
-- Changed `TRACK_LINEAGE` default `"false"` â `"true"` so tracking output is
-  visible by default (harmless for single-timepoint runs: no edges â no CSV).
-- `parent_track_id` is `-1` for now (lineage/division re-labelling deferred â
+- Changed `TRACK_LINEAGE` default `"false"` → `"true"` so tracking output is
+  visible by default (harmless for single-timepoint runs: no edges → no CSV).
+- `parent_track_id` is `-1` for now (lineage/division re-labelling deferred —
   see H4/H5 in the plan).
 - Decided the `track_id` column uses the same public label as the H5 masks:
   `TRACK_LABEL_OFFSET (2) + TrackMate track ID` (0 = background, 1 = untracked),
   so the CSV and masks stay consistent.
 - `UltrackCsvWriterTest` added (2 tests: sorted output + empty-list skip).
   `./mvnw test` green (22/22).
-- Version bumped `3.5.1` â `3.6.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.5.1` → `3.6.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-10-22 â H5: track-labelled masks
+## 2026-10-22 — H5: track-labelled masks
 
 - Added `TrackMaskWriter` (`exec/`) which post-processes the Cell and Nucleus
   mask PNGs into parallel `<type>_track_masks/` folders, relabelling each pixel
@@ -668,10 +668,10 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   when `TRACK_LINEAGE=true`.
 - `TrackMaskWriterTest` added (2 tests: per-timepoint remap + in-place pixel
   remap). `./mvnw test` green (24/24).
-- Version bumped `3.6.0` â `3.7.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.6.0` → `3.7.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-10-22 â Planned a tracking parameters panel (Phase I1)
+## 2026-10-22 — Planned a tracking parameters panel (Phase I1)
 
 - Noted in `DEVELOPMENT_PLAN.md` (I1) that the wizard should gain a dedicated
   tracking parameters panel: surface `TRACK_TIMELAPSE` / `TRACK_LINEAGE` /
@@ -680,19 +680,19 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `Track Spots`).
 - Docs-only; no code change.
 
-## 2026-10-22 â Output review: CSV cross-referencing gap (planned)
+## 2026-10-22 — Output review: CSV cross-referencing gap (planned)
 
 - Reviewed the multi-timepoint `GIANI-3.7.0_Output/`: `GIANI_tracks.csv` and the
   `*_Cell_track_masks/` / `*_Nucleus_track_masks/` folders are correct.
 - Found the `Track ID` column is missing from `GIANI_Output.csv` (track IDs only
-  in `GIANI_tracks.csv`), and neither CSV carries a shared cell identifier â so
+  in `GIANI_tracks.csv`), and neither CSV carries a shared cell identifier — so
   they can only be cross-referenced by (time + centroid).
 - Recorded as a gap in `DEVELOPMENT_PLAN.md` (H3): add a `Track ID` column to
   `GIANI_Output.csv` (and/or a `Cell_Index`/label column to `GIANI_tracks.csv`)
   so the two CSVs are directly linkable.
 - Docs-only; no code change.
 
-## 2026-10-25 â Track ID cross-referencing: cytoplasm rows verified consistent
+## 2026-10-25 — Track ID cross-referencing: cytoplasm rows verified consistent
 
 - Verified that `annotateTrackIds` labels the cytoplasm measurement rows
   correctly, not just the nucleus and cell rows. The cell watershed is built
@@ -701,12 +701,12 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   segmenter's label space. `cyto.getValue()` therefore equals
   `nucleus.getValue()`, so the results-table `Cell_Index` is the same for all
   three object rows.
-- Clarified the `trackKey` third argument, renamed `cellIndex` â `cellLabel` to
+- Clarified the `trackKey` third argument, renamed `cellIndex` → `cellLabel` to
   match the value it carries (`CellTrack.label()` / the `Cell_Index` column),
   distinct from `CellTrack.cellIndex()` (the 0-based population position).
 - No behavioural change.
 
-## 2026-10-25 â Tracking parameters panel (Phase I1)
+## 2026-10-25 — Tracking parameters panel (Phase I1)
 
 - Added a dedicated `TrackingPanel` to the wizard, surfaced immediately after
   input selection, exposing `TRACK_TIMELAPSE`, `TRACK_LINEAGE`, and
@@ -716,7 +716,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   `PropertyExtractor` label/field mechanism.
 - No headless behaviour change; the parameters are unchanged.
 
-## 2026-10-31 â Tracking toggle semantics + toggle-persistence findings (Phase I1)
+## 2026-10-31 — Tracking toggle semantics + toggle-persistence findings (Phase I1)
 
 - **UX mismatch (logged, deferred to the GUI revamp).** `Track Timelapse` only
   means "analyse every timepoint" (it widens the `Time` loop via
@@ -725,7 +725,7 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   (`UltrackCsvWriter`) and the `*_track_masks` folders (`TrackMaskWriter`).
   Confirmed on a live run: with `Track Timelapse = true` and
   `Track Lineage = false`, per-timepoint masks/`Time`/`Series` columns appear
-  but there is no `Track ID` column, no `GIANI_tracks.csv`, and no track masks â
+  but there is no `Track ID` column, no `GIANI_tracks.csv`, and no track masks —
   both writers early-return on the empty track list. The label "Track Timelapse"
   is therefore misleading; a future pass should rename it (through
   `DeprecatedProps`) to something like "Process All Timepoints" and/or make
@@ -737,10 +737,10 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   - Preview handlers now persist *every* panel's state via the reentrancy-guarded
     `GIANIUI.collectPanelState()` before building a fresh preview pipeline, so a
     toggle changed on one panel is visible when previewing a different panel.
-- Both toggle issues were the same class of `JToggleButton` `selected`â`enabled`
+- Both toggle issues were the same class of `JToggleButton` `selected`↔`enabled`
   / per-panel-state persistence bug; fixed ahead of the general GUI revamp.
 
-## 2026-10-31 â Consolidated CLAUDE.md into AGENTS.md (docs)
+## 2026-10-31 — Consolidated CLAUDE.md into AGENTS.md (docs)
 
 - Deleted `CLAUDE.md` (two overlapping agent-guidance files). Merged its current,
   accurate content into `AGENTS.md`: version/dependency corrections (`3.7.5`,
@@ -749,10 +749,10 @@ Narrative record of decisions, changes, and lessons for GIANI. Keep in sync with
   distinction, the always-`clean` / silently-skipping-integration-test gotchas, and
   the three-file version-sync + plan/log-sync conventions.
 - Fixed the three integration-test fixture paths for the relocated fixtures
-  (`test_data/single_timepoint/â¦`, `test_data/multiple_timepoints/â¦`), which were
+  (`test_data/single_timepoint/…`, `test_data/multiple_timepoints/…`), which were
   silently skipping since the move.
 
-### Plan/log review â known drifts (recorded so they are not lost with CLAUDE.md)
+### Plan/log review — known drifts (recorded so they are not lost with CLAUDE.md)
 
 `DEVELOPMENT_PLAN.md` / `REVISION_LOG.md` still carry the following contradictions
 against source/output; left in place rather than rewritten:
@@ -760,15 +760,15 @@ against source/output; left in place rather than rewritten:
 - H2 marked done, but `spot_summary_data.csv` still discards 9 of 10 timepoints of
   punctae data (upstream `MultiThreadedColocalise`).
 - H3 names `SimpleFastLAPTracker`; the code uses `SparseLAPTrackerFactory`.
-- H3's calibration step is unimplemented â already-calibrated Âµm coordinates feed
-  TrackMate's unmodified defaults (15 Âµm linking/gap-closing/splitting limits).
+- H3's calibration step is unimplemented — already-calibrated µm coordinates feed
+  TrackMate's unmodified defaults (15 µm linking/gap-closing/splitting limits).
 - `allowTrackSplitting(true)` + `parent_track_id = -1` is structurally wrong: both
   daughters share one track label/ID, so divisions are invisible.
 - Punctae do not inherit track IDs (`spot_summary_data.csv` has no
   `Time`/`Series`/`Track ID`).
 - I1's problem statement describes deleted `addProcess`/`removeProcess`/
   `checkIfStarDist` code in the present tense.
-- B2's "no tags" is false â `v3.4.0`/`v3.4.29` exist; the real gap is ~45 bumps with
+- B2's "no tags" is false — `v3.4.0`/`v3.4.29` exist; the real gap is ~45 bumps with
   no release since `v3.4.29`.
 - `CITATION.cff` pairs a current version with a placeholder `date-released: 2019-01-01`.
 
@@ -776,17 +776,17 @@ against source/output; left in place rather than rewritten:
 
 1. Keep a short "Current state" block at the top of the plan, rewritten each pass;
    treat narrative as historical only.
-2. "Done" must mean tested â "verified by reading upstream source" is PARTIAL.
+2. "Done" must mean tested — "verified by reading upstream source" is PARTIAL.
 3. Integration tests that can skip must fail (or be run) in CI.
 4. Cross-check decisions made on different days against each other.
 5. Deferred items need a trigger + owner, or they silently expire.
 6. If you bump the version every commit, tag on a cadence (JitPack resolves tags).
 7. Don't describe code in the present tense in plan docs.
 
-- Version bumped `3.7.4` â `3.7.5` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.7.4` → `3.7.5` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-01 â Fixed GUI startup crash from eager preview build (Phase I1)
+## 2026-11-01 — Fixed GUI startup crash from eager preview build (Phase I1)
 
 - Launching `Plugins > CALM > GIANI` crashed with
   `NumberFormatException: For input string: "Item 1"` in
@@ -804,10 +804,10 @@ against source/output; left in place rather than rewritten:
   discarded process objects) per launch.
 - `./mvnw clean test` green (27/27); `TimelapseFixtureTest` now runs (not skipped)
   against the relocated fixture.
-- Version bumped `3.7.5` â `3.7.6` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.7.5` → `3.7.6` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-01 â Fixed foci (spot) parameters not loading from property files
+## 2026-11-01 — Fixed foci (spot) parameters not loading from property files
 
 - Loading a saved parameter file did not restore the sub-cellular spot
   (foci/`MaximaFinderPanel`) parameters. Root cause: `addAdditionalBlobDetectionPanels`
@@ -817,10 +817,10 @@ against source/output; left in place rather than rewritten:
 - Fix: `setDefaultFociParams` now uses `putIfAbsent(...)` so defaults only fill
   keys that were not already present (loaded or previously configured).
 - `./mvnw clean test` green (27/27).
-- Version bumped `3.7.6` â `3.7.7` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.7.6` → `3.7.7` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-01 â Lineage re-labelling: divisions now yield parent/child tracks (H4/H5)
+## 2026-11-01 — Lineage re-labelling: divisions now yield parent/child tracks (H4/H5)
 
 - `parent_track_id` was hard-coded `-1`, and with `allowTrackSplitting(true)` both
   daughters of a division stayed in the mother's TrackMate track, so divisions
@@ -835,22 +835,22 @@ against source/output; left in place rather than rewritten:
   everywhere.
 - `./mvnw clean test` green (27/27); `UltrackCsvWriterTest` updated to cover the
   parent-offset mapping.
-- Version bumped `3.7.7` â `3.8.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.7.7` → `3.8.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-01 â Derive tracking linking distance from the data (H3)
+## 2026-11-01 — Derive tracking linking distance from the data (H3)
 
 - TrackMate was run with `factory.getDefaultSettings()`, leaving the
   linking/gap-closing/splitting distance at the hard-coded 15 unit default even
   though the spot coordinates are already in physical units.
 - `CellLineageTracker` now derives the distance from the median observed nucleus
-  radius (3Ã), so it scales with the objects being tracked instead of being a
+  radius (3×), so it scales with the objects being tracked instead of being a
   fixed value; it falls back to TrackMate's default only when there are no spots.
 - Compile verified only; no Fiji reinstall (per user request).
-- Version bumped `3.8.0` â `3.8.1` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.8.0` → `3.8.1` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-01 â Punctae inherit track IDs (re-pin IAClassLibrary v2.5.0)
+## 2026-11-01 — Punctae inherit track IDs (re-pin IAClassLibrary v2.5.0)
 
 - `spot_summary_data.csv` previously had no `Time`/`Series` columns and was
   overwritten per timepoint, so per-cell punctae summaries were time-blind and
@@ -863,10 +863,10 @@ against source/output; left in place rather than rewritten:
   `annotateTrackIds` for the main results table).
 - `./mvnw clean test` green (28/28), including a new `annotateSpotSummary` unit
   test.
-- Version bumped `3.8.1` â `3.9.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.8.1` → `3.9.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-01 â Tracking panel: rename and surface tuning controls (Phase I1)
+## 2026-11-01 — Tracking panel: rename and surface tuning controls (Phase I1)
 
 - Renamed the misleading `Track Timelapse` parameter to
   `Process All Timepoints` (new `GianiDefaultParams.PROCESS_ALL_TIMEPOINTS`,
@@ -874,7 +874,7 @@ against source/output; left in place rather than rewritten:
   saved property files migrate transparently.
 - Added two tracking-tuning parameters, wired through `CellLineageTracker`:
   - `Linking Distance` (`TRACK_LINKING_DISTANCE`, default `-1` = auto) overrides
-    the auto-derived `3 Ã median nucleus radius` value and applies to the linking,
+    the auto-derived `3 × median nucleus radius` value and applies to the linking,
     gap-closing, and splitting max distances.
   - `Max Frame Gap` (`TRACK_MAX_FRAME_GAP`, default `2`) controls
     `KEY_GAP_CLOSING_MAX_FRAME_GAP` (how many frames a track may be missing).
@@ -886,20 +886,20 @@ against source/output; left in place rather than rewritten:
   explanatory tooltips. The motion-model and `Track Spots` tunings remain
   deferred.
 - `./mvnw test` green (28/28).
-- Version bumped `3.9.0` â `3.10.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.9.0` → `3.10.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-02 â Sensible non-zero defaults (Phase I2, step 1)
+## 2026-11-02 — Sensible non-zero defaults (Phase I2, step 1)
 
 - Replaced the degenerate `"0.0"` filter/detection radii in
   `GianiDefaultParams.initialise()` with biological starting values so a
   first run produces useful output without configuration:
-  - `NUC_FILT_RAD_LABEL` (nuclear Gaussian filter) `0.0` â `1.0`
-  - `CELL_FILT_RAD_LABEL` (cell Gaussian filter) `0.0` â `1.0`
-  - `NUC_TOP_HAT_FILT_RAD_LABEL` (top-hat background radius) `0.0` â `10.0`
-  - `BLOB_NUC_RAD_LABEL` (simple-detector nuclear radius) `0.0` â `5.0`
+  - `NUC_FILT_RAD_LABEL` (nuclear Gaussian filter) `0.0` → `1.0`
+  - `CELL_FILT_RAD_LABEL` (cell Gaussian filter) `0.0` → `1.0`
+  - `NUC_TOP_HAT_FILT_RAD_LABEL` (top-hat background radius) `0.0` → `10.0`
+  - `BLOB_NUC_RAD_LABEL` (simple-detector nuclear radius) `0.0` → `5.0`
   - `NUC_MAXIMA_DETECT_HESSIAN_START_SCALE` (advanced-detector min radius)
-    `0.0` â `5.0`
+    `0.0` → `5.0`
 - Left the `"0.0"` quality thresholds (noise tolerance, Hessian quality)
   unchanged: `0.0` means "detect all" and is a reasonable default.
 - `GianiDefaultParamsTest` updated to assert the new defaults.
@@ -907,11 +907,11 @@ against source/output; left in place rather than rewritten:
 - Version **not** bumped (left at `3.10.0`, contrary to the bump-every-change
   convention); the next commit (`3.11.0`) covers it. Noted retrospectively.
 
-## 2026-11-02 â "Advanced Options" toggle collapses the wizard (Phase I2, step 2)
+## 2026-11-02 — "Advanced Options" toggle collapses the wizard (Phase I2, step 2)
 
 - Added an `Advanced Options` button to the wizard's button bar. Off by default,
-  it reduces the wizard to the two essential panels â input selection and
-  channels-to-measure â giving a default path of *pick folder â pick channels â
+  it reduces the wizard to the two essential panels — input selection and
+  channels-to-measure — giving a default path of *pick folder → pick channels →
   run*. Toggling it reveals the full panel set (nuclear detection/filtering/
   top-hat/segmentation, cell filtering/segmentation, tracking).
 - `GIANIUI` now tracks `showAdvanced` and a `corePanels` subset
@@ -920,20 +920,20 @@ against source/output; left in place rather than rewritten:
   plain `JButton` (not a `JToggleButton`) so `PropertyExtractor` does not treat it
   as a pipeline property.
 - `./mvnw test` green (28/28).
-- Version bumped `3.10.0` â `3.11.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.10.0` → `3.11.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-02 â Validate input and surface errors in the UI (Phase I2, step 3)
+## 2026-11-02 — Validate input and surface errors in the UI (Phase I2, step 3)
 
 - Added `GIANIUI.validateInput()`, called at the start of the Run action: it
   rejects a blank input path, a non-existent path, and a directory containing no
   valid image files, showing a `GenUtils.error` dialog (beep + `IJ.error`) instead
   of continuing to fail silently in the executor.
 - `./mvnw test` green (28/28).
-- Version bumped `3.11.0` â `3.12.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.11.0` → `3.12.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-02 â Audit and fill tooltip coverage (Phase I2, step 4)
+## 2026-11-02 — Audit and fill tooltip coverage (Phase I2, step 4)
 
 - Audited the wizard panels' tooltip coverage and filled the gaps:
   - Added `GIANIParamInfos` entries for the tracking parameters
@@ -947,19 +947,19 @@ against source/output; left in place rather than rewritten:
 - `LocalisationPanel` has no parameter controls (a single "click Run" label), so
   its empty `setToolTips()` is left as-is.
 - `./mvnw test` green (28/28).
-- Version bumped `3.12.0` â `3.13.0` (`feat`), kept in sync across `pom.xml`,
+- Version bumped `3.12.0` → `3.13.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-02 â Quick-start flow in README (Phase I2, step 5)
+## 2026-11-02 — Quick-start flow in README (Phase I2, step 5)
 
-- Added a "Quick Start" section to `README.md`: launch â pick folder â pick
-  channels â run â open results, with a pointer to `Advanced Options` for
+- Added a "Quick Start" section to `README.md`: launch → pick folder → pick
+  channels → run → open results, with a pointer to `Advanced Options` for
   parameter control and to MIA for workflows beyond GIANI's focused scope.
 - Docs-only; no code change.
-- Version bumped `3.13.0` â `3.13.1` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.13.0` → `3.13.1` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, and `docs/conf.py`.
 
-## 2026-11-02 â Read the version from the JAR manifest (Decision 7)
+## 2026-11-02 — Read the version from the JAR manifest (Decision 7)
 
 - `GianiDefaultParams.TITLE` was built from the JAR's filename (upper-cased,
   required to start with `GIANI`), so a renamed JAR silently lost or misreported
@@ -972,24 +972,24 @@ against source/output; left in place rather than rewritten:
   output names plus a version/commit entry in `properties.xml` were proposed
   and deferred.
 - `./mvnw clean package` green (29/29), with a new `titleFor` unit test.
-- Version bumped `3.13.1` â `3.13.2` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.13.1` → `3.13.2` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-02 â Plan/log housekeeping (docs)
+## 2026-11-02 — Plan/log housekeeping (docs)
 
 - `DEVELOPMENT_PLAN.md`: updated the statements of the *current* IAClassLibrary
   pin from `v2.4.0` to `v2.5.0` (overarching aim, upstream-pin gotcha, F1
   coordinate note, decision 4). The library's own coordinate at `v2.5.0` is
   `net.calm:iaclasslibrary:2.5.0` (read from the JAR's `pom.properties`).
-  Historical references ("done in v2.3.0", "re-pinned to v2.4.0 to â¦") are left
+  Historical references ("done in v2.3.0", "re-pinned to v2.4.0 to …") are left
   as written.
 - `REVISION_LOG.md`: the "Sensible non-zero defaults" entry lacked a version
   line; `git` shows that commit (`8b3826b`) did not bump the version (stayed
   `3.10.0`), so this is recorded rather than back-filled with a fictitious bump.
-- Version bumped `3.13.2` â `3.13.3` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.13.2` → `3.13.3` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-02 â Skip unreadable input files instead of aborting the run
+## 2026-11-02 — Skip unreadable input files instead of aborting the run
 
 - When `BioFormatsImg.setId` failed, `PipelineExecutor.run()` logged the error
   but carried on with the uninitialised reader. Probing with a corrupt `.tif`
@@ -1002,21 +1002,21 @@ against source/output; left in place rather than rewritten:
 - Reachable via single-file input (`-f`, `-l` job lists, or a single file in
   the GUI), which bypasses `BioFormatsFileLister.obtainValidFileList`; the
   directory path is largely protected because the lister already rejects such
-  files (a header-valid but truncated file could plausibly still slip through â
+  files (a header-valid but truncated file could plausibly still slip through —
   untested).
-- Fix: on `setId` failure, log "â¦ - skipping.", remove the file from the work
+- Fix: on `setId` failure, log "… - skipping.", remove the file from the work
   list and `continue` to the next file.
 - New `PipelineExecutorUnreadableInputTest` (non-integration): runs the
   executor on a corrupt single file and asserts the run completes and saves
   `properties.xml`. Confirmed it fails without the fix (the
   `IllegalStateException` above) and passes with it.
 - `./mvnw clean test` green (30/30).
-- Version bumped `3.13.3` â `3.13.4` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.13.3` → `3.13.4` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 - Note: the `aaf94fa` commit omitted the new (untracked) test file; it was
   added in the following commit.
 
-## 2026-11-03 â Documented two deferred robustness issues (docs)
+## 2026-11-03 — Documented two deferred robustness issues (docs)
 
 - Added a "Known issues (deferred)" section to `DEVELOPMENT_PLAN.md` (Phase I)
   recording two problems found during the unreadable-input fix and deferred
@@ -1025,10 +1025,10 @@ against source/output; left in place rather than rewritten:
     run (unverified; needs a truncated-file reproduction);
   - the CLI always exits `0`, so failed HPC jobs report success.
 - Docs-only; no code change.
-- Version bumped `3.13.4` â `3.13.5` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.13.4` → `3.13.5` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-03 â User docs content review (E1 step 3, text)
+## 2026-11-03 — User docs content review (E1 step 3, text)
 
 - Reviewed every `docs/` page against the code and real 3.9.0/3.13.0 output
   folders; the content dated from ~v2.0. Rewrote/updated:
@@ -1048,7 +1048,7 @@ against source/output; left in place rather than rewritten:
     names, `Series`/`Time`/`Cell_Index` columns, `spot_summary_data.csv`.
   - **headless (`cluster/index`):** replaced `java -jar` with the Fiji launcher
     form `fiji-windows-x64.exe --headless --main-class=net.calm.giani.exec.GIANI
-    -- -f â¦ -p â¦ -o â¦`, **verified** against the portable Fiji (3.13.0; exit 0,
+    -- -f … -p … -o …`, **verified** against the portable Fiji (3.13.0; exit 0,
     full output). Earlier attempts without the `--` divider failed with exit
     code 3 (launcher rejects unrecognized args; `allow-unrecognized-args =
     false` in `config/jaunch/common.toml`). Removed `-h` (never parsed when
@@ -1059,7 +1059,7 @@ against source/output; left in place rather than rewritten:
     Thresholding); single filter radius (not x/y/z); current parameter names
     and defaults; *Enable Top Hat Filtering*; spot panels only appear with
     Advanced Options; wiki cross-links replaced with `:doc:` links.
-  - `conf.py` copyright â 2019-2026; test-data page notes its outputs are old.
+  - `conf.py` copyright → 2019-2026; test-data page notes its outputs are old.
 - Not built locally (no Sphinx); internal `:doc:` links checked by script.
   ReadTheDocs builds on push.
 - Outstanding (as `.. TODO(...)` comments in the sources): screenshot
@@ -1069,10 +1069,10 @@ against source/output; left in place rather than rewritten:
   (`getHelpURI`) still point at the GitHub wiki; `GIANI -h` alone is never
   parsed; spot-detection panels are hidden (defaults used) unless Advanced
   Options is on; macro-extension activation is unverified.
-- Version bumped `3.13.5` â `3.13.6` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.13.5` → `3.13.6` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-03 â Live 3.13.6 run reviewed; GUI label/control review planned (I3)
+## 2026-11-03 — Live 3.13.6 run reviewed; GUI label/control review planned (I3)
 
 - Installed 3.13.6 into the portable Fiji (removing `giani-3.13.0.jar` and a
   stale CALM-era `iaclasslibrary-1.0.37.jar` from `plugins/`). A live
@@ -1086,7 +1086,7 @@ against source/output; left in place rather than rewritten:
     (`:382`/`:393`), so collecting panel state writes each value under the
     other's key.
   - `TrackMaskWriter` remaps every `*_masks` folder, including spot masks,
-    using the cell label â track map, producing meaningless
+    using the cell label → track map, producing meaningless
     `*_Spot_track_masks`.
   - `GianiDefaultParams.initialise()` stores the per-channel prefix constants
     (e.g. `"Radius for Simple Spot Detection in Channel "`) as keys, leaving
@@ -1100,10 +1100,10 @@ against source/output; left in place rather than rewritten:
   channel/series numbering (needs IAClassLibrary), and two open output-format
   questions (spot rows in the main CSV; inconsistent Cell `Label` values).
 - Docs-only; no code change.
-- Version bumped `3.13.6` â `3.13.7` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.13.6` → `3.13.7` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-03 â Migrate deprecated parameter names on every loading path
+## 2026-11-03 — Migrate deprecated parameter names on every loading path
 
 - Only the GUI (`GIANIUI.loadParameters`) called
   `GianiDefaultParams.updateDeprecatedProps` after loading a parameter file.
@@ -1121,10 +1121,10 @@ against source/output; left in place rather than rewritten:
   `Process All Timepoints` becomes `true` after loading. (It covers the helper;
   the bug itself was the call sites bypassing it.)
 - `./mvnw clean test` green (31/31).
-- Version bumped `3.13.7` â `3.13.8` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.13.7` → `3.13.8` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-04 â AGENTS.md audit: fixed three defects; full suite verified green
+## 2026-11-04 — AGENTS.md audit: fixed three defects; full suite verified green
 
 - Audited `AGENTS.md` against the code (the "treat status markers as unverified"
   rule applied to `AGENTS.md` itself). Confirmed accurate: manifest-derived
@@ -1139,7 +1139,7 @@ against source/output; left in place rather than rewritten:
   writes `GIANI_Output.csv`. Corrected to `<TITLE>_Output.csv` with both cases
   spelled out.
 - **Fixed: a hard-coded machine-specific Fiji path.** The build section named
-  `C:\Users\barryd\fiji-latest-portable-nojava\Fiji` â the same class of
+  `C:\Users\barryd\fiji-latest-portable-nojava\Fiji` — the same class of
   developer-specific absolute path that Phase D1 removed from the code, this
   time in the docs; it does not exist on the current machine. Replaced with the
   `FIJI_DIR` / `bin\local-env.cmd` mechanism that already exists for exactly
@@ -1163,23 +1163,23 @@ against source/output; left in place rather than rewritten:
   now says to check the machine's existing value first (the local JDK has moved
   to `21.0.13.9` and `JAVA_HOME` is already correct) and to use PowerShell if it
   genuinely needs overriding.
-- **Full suite verified:** `./mvnw -o clean test -Pintegration` â **33/33, 0
+- **Full suite verified:** `./mvnw -o clean test -Pintegration` → **33/33, 0
   failures, 0 skipped**, `BUILD SUCCESS`. Both integration tests now *execute*
   (`PipelineExecutorIntegrationTest` 235 s, `PipelineExecutorTimelapseIntegrationTest`
-  63 s) rather than skipping â the fixture relocation under
+  63 s) rather than skipping — the fixture relocation under
   `test_data/{single,multiple}_timepoint*/` is fully resolved.
 - Still outstanding (unchanged by this pass, logged for visibility): CI never
   runs `-Pintegration` (`maven.yml` has no reference to it), so the two tests
   above only ever run locally; no release tag since `v3.4.29` against a current
   `3.13.9`; `CITATION.cff` `date-released` is still the `2019-01-01` placeholder;
   the "Suggested sequencing & milestones" section still calls M1/M2 "the
-  immediate next steps" with M1âM7 done; and `.gitignore`'s
+  immediate next steps" with M1–M7 done; and `.gitignore`'s
   `test_data/GIANI*_Output/` does not match the now-nested
   `test_data/<fixture>/GIANI-*_Output*/` directories, which show as untracked.
-- Docs-only; no code change. Version bumped `3.13.8` â `3.13.9` (`docs`), kept
+- Docs-only; no code change. Version bumped `3.13.8` → `3.13.9` (`docs`), kept
   in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-05 â Removed the stale NetBeans `.form` files and `//GEN` markers
+## 2026-11-05 — Removed the stale NetBeans `.form` files and `//GEN` markers
 
 - The eight NetBeans `.form` files under `ui/` had drifted from the Java
   sources (last edited 2026-10-25, vs 23 UI `.java` commits since October).
@@ -1194,24 +1194,24 @@ against source/output; left in place rather than rewritten:
 - Deleted all eight `.form` files and stripped the 104 NetBeans markers
   (`//GEN-BEGIN`/`END:initComponents`, `//GEN-BEGIN`/`END:variables`,
   `//GEN-FIRST`/`LAST:event_*`, the `<editor-fold>` wrappers) plus the
-  "WARNING: Do NOT modify â¦ regenerated by the Form Editor" Javadoc, via a
+  "WARNING: Do NOT modify … regenerated by the Form Editor" Javadoc, via a
   scripted `perl -pi` pass (not `sed -i`, which rewrote `pom.xml` line endings
   earlier). Code otherwise unchanged; `initComponents()` and its GridBag layout
   code are kept as plain Swing.
 - `AGENTS.md`: replaced the NetBeans-forms section with "plain hand-maintained
   Swing", explaining why the forms were removed and that label text doubles as
   the `properties.xml` key.
-- Version bumped `3.13.9` â `3.13.10` (`chore`), kept in sync across `pom.xml`,
+- Version bumped `3.13.9` → `3.13.10` (`chore`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-06 â Closed the CI integration gap (A2.4); three more AGENTS.md fixes
+## 2026-11-06 — Closed the CI integration gap (A2.4); three more AGENTS.md fixes
 
 **AGENTS.md fixes.**
 
 - **The version-bump rule contradicted itself, in the drift-causing direction.**
   "Versioning" correctly listed four files (`pom.xml`, `CITATION.cff`,
   `docs/conf.py`, `AGENTS.md`), but "Documentation conventions" and "What to
-  verify after changes" both said *three* and omitted `AGENTS.md` â the one file
+  verify after changes" both said *three* and omitted `AGENTS.md` — the one file
   whose staleness we keep having to fix. Both corrected to four.
 - **The `TrackingPanel` note was wrong after 3.13.10.** It said the panel "has no
   `initComponents()`-style generated layout", but `TrackingPanel.java:70` defines
@@ -1237,14 +1237,14 @@ against source/output; left in place rather than rewritten:
   `-Dgiani.requireFixtures=true` a missing fixture **fails**. Wired through
   surefire `<systemPropertyVariables>` with a `false` default in `<properties>`
   rather than relying on implicit command-line propagation.
-- `TestFixturesTest` (3 tests) guards the guard â a helper that silently failed
+- `TestFixturesTest` (3 tests) guards the guard — a helper that silently failed
   open is precisely what let the relocation go unnoticed.
 - **Both behaviours verified by experiment**, not by reading: with the CHO
   fixture temporarily moved aside, `-Dgiani.requireFixtures=true` gave
   `BUILD FAILURE` / "test fixture not present ... so this fails rather than
   skips" (exit 1), and the same run without the flag gave `BUILD SUCCESS` with
   `Skipped: 1` (exit 0). Fixture restored; `git status` clean.
-- `./mvnw -o clean test` â 34/34, 0 skipped. The CI-equivalent
+- `./mvnw -o clean test` → 34/34, 0 skipped. The CI-equivalent
   `-Pintegration -Dgiani.requireFixtures=true verify` was also run locally.
 - **Not yet proven on a real runner.** The job has never executed on
   GitHub-hosted hardware; the unknowns are the 4 GB surefire heap on a
@@ -1257,38 +1257,38 @@ against source/output; left in place rather than rewritten:
   wraps across a line, which is why greps keep missing it); `.gitignore`'s
   `test_data/GIANI*_Output/` still does not match the nested
   `test_data/<fixture>/GIANI-*_Output*/` dirs, five of which remain untracked.
-- Version bumped `3.13.10` â `3.13.11` (`chore`), kept in sync across `pom.xml`,
+- Version bumped `3.13.10` → `3.13.11` (`chore`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-06 â CI integration job verified on a real runner; job now self-evidencing
+## 2026-11-06 — CI integration job verified on a real runner; job now self-evidencing
 
 - **First real run (42213967190, 3.13.11) was green: 36 tests, 0 skipped**, both
   integration tests genuinely executed. `build` 1m 43s, `integration` 1m 59s.
 - **Correcting the previous entry's caveat.** That entry warned the 4 GB heap and
   the per-test `@Timeout`s might not survive a slower runner. The opposite is
-  true: the runner is **4â6Ã faster** than this local Windows checkout on the
-  segmentation-heavy tests â `PipelineExecutorIntegrationTest` 59.5 s on CI vs
-  229â389 s locally, `PipelineExecutorTimelapseIntegrationTest` 20.4 s vs
-  71â100 s. The 15- and 25-minute `@Timeout`s use ~7% of their budget; no change
+  true: the runner is **4–6× faster** than this local Windows checkout on the
+  segmentation-heavy tests — `PipelineExecutorIntegrationTest` 59.5 s on CI vs
+  229–389 s locally, `PipelineExecutorTimelapseIntegrationTest` 20.4 s vs
+  71–100 s. The 15- and 25-minute `@Timeout`s use ~7% of their budget; no change
   needed. Per-push cost is ~2 min, so there is no reason to narrow the trigger.
 - **Lesson worth keeping: the 1m 59s duration was initially misread as proof the
   tests had *not* run.** The reasoning calibrated runner speed off the `build`
-  job (1m 43s), but `build` is almost entirely fixed overhead â 38 MB fixture
-  checkout, JDK setup, dependency resolution, compile, package, jacoco â with
+  job (1m 43s), but `build` is almost entirely fixed overhead — 38 MB fixture
+  checkout, JDK setup, dependency resolution, compile, package, jacoco — with
   only ~3 s of unit tests inside it, so it says nothing about CPU throughput on
   the heavy tests. Settling it needed the downloaded surefire artifact. Do not
   infer what a CI job did from its wall-clock duration.
 - **Hardening that followed from it (the real gap).** `requireFixtures` protects
   against a missing *fixture*, but not against the tagged tests failing to be
   *selected*: if `-Pintegration` ever stopped activating, they would be excluded,
-  the job would stay green, and the uploaded reports would look much the same â
+  the job would stay green, and the uploaded reports would look much the same —
   which is exactly why the green tick was ambiguous. The job now has a
   "Verify the integration tests actually ran" step asserting both
   `net.calm.giani.exec.PipelineExecutor*IntegrationTest.txt` reports exist and
   match `Tests run: N, Failures: 0, Errors: 0, Skipped: 0`, emitting
   `::error::` annotations otherwise. Logic tested both ways against the real
   downloaded artifact (passes) and an empty directory (fails as intended).
-- Bumped `actions/upload-artifact` `v4` â `v5`; the run logged a deprecation
+- Bumped `actions/upload-artifact` `v4` → `v5`; the run logged a deprecation
   warning that v4 targets Node 20. (`actions/checkout` and `setup-java` were
   already on v5.)
 - Still outstanding, unchanged: no tag since `v3.4.29` (now against `3.13.12`);
@@ -1298,55 +1298,55 @@ against source/output; left in place rather than rewritten:
   `test_data/<fixture>/GIANI-*_Output*/` dirs. A downloaded
   `integration-surefire-reports/` folder is also sitting untracked in the repo
   root.
-- Version bumped `3.13.11` â `3.13.12` (`chore`), kept in sync across `pom.xml`,
+- Version bumped `3.13.11` → `3.13.12` (`chore`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-06 â Cleared four stale passages in DEVELOPMENT_PLAN.md
+## 2026-11-06 — Cleared four stale passages in DEVELOPMENT_PLAN.md
 
 Found while reading the plan to answer "what's next". All four were
-present-tense descriptions of work that had already landed â the drift mode this
+present-tense descriptions of work that had already landed — the drift mode this
 pairing is supposed to prevent, and which the "treat status markers as
 unverified" rule in `AGENTS.md` exists to catch.
 
-- **I1's `Track Timelapse` follow-up still said "a future pass should renameâ¦
+- **I1's `Track Timelapse` follow-up still said "a future pass should rename…
   to e.g. Process All Timepoints".** That shipped in `bcfa31a` (3.10.0), with
-  the `DeprecatedProps` mapping. Rewritten as done â but deliberately *keeping*
+  the `DeprecatedProps` mapping. Rewritten as done — but deliberately *keeping*
   the open half: the two flags are still independent, so at defaults tracking
   still silently produces nothing. That is what I3 Step 2 closes, and it should
   not disappear just because the rename happened.
 - **I1's problem statement still described `addProcess()`/`removeProcess()` and
   the `checkIfStarDist` hack as current code.** All deleted (`f63b97b`,
-  `78d61b6`). Recast as "Original problem statement (2026-10-18) â resolved;
-  kept for rationale", with the three refactor goals marked â and pointing at
+  `78d61b6`). Recast as "Original problem statement (2026-10-18) — resolved;
+  kept for rationale", with the three refactor goals marked ✔ and pointing at
   what actually implements each. Flagged on 2026-10-31 and survived two passes
   before this one.
 - **The "wizard help buttons" known issue told the reader to edit
-  `GIANIUI.form`** â impossible since 3.13.10 deleted the `.form` files. Now
+  `GIANIUI.form`** — impossible since 3.13.10 deleted the `.form` files. Now
   points at `getHelpURI(...)` in `GIANIUI.initComponents()`, and says why the
   old instruction is void.
 - **"Suggested sequencing & milestones" still ended "M1 and M2 are the immediate
-  next steps"** with M1âM6 long done. Replaced with a dated status: M7 (Phase I)
+  next steps"** with M1–M6 long done. Replaced with a dated status: M7 (Phase I)
   is the only milestone left, broken down by I1/I2/I3 with I3's step order, and
   noting the deferred "Known issues" sit outside the milestones. This phrase
-  wraps across a line, which is why repeated greps for it kept missing it â
+  wraps across a line, which is why repeated greps for it kept missing it —
   worth remembering when auditing.
-- Docs-only; no code change. Version bumped `3.13.12` â `3.13.13` (`docs`), kept
+- Docs-only; no code change. Version bumped `3.13.12` → `3.13.13` (`docs`), kept
   in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-06 â CLI now exits non-zero on failure (deferred known issue)
+## 2026-11-06 — CLI now exits non-zero on failure (deferred known issue)
 
 Every headless path previously exited `0`, so an HPC scheduler reported failed
-jobs as successful â the worst of the deferred known issues, because the
+jobs as successful — the worst of the deferred known issues, because the
 failure is invisible exactly where runs are unattended.
 
 - **Restructured for testability.** `main` now delegates to
   `GIANI.runHeadless(String[])`, which *returns* `EXIT_SUCCESS` (0) or
   `EXIT_FAILURE` (1) instead of calling `System.exit` internally; `main` makes
   the single exit call. `init` returns a boolean. This is what let the failure
-  paths be unit-tested at all â previously any test would have killed the JVM.
+  paths be unit-tested at all — previously any test would have killed the JVM.
 - **Pipeline failure is now detectable.** `PipelineExecutor` is a `Thread`, so
   an exception escaping its `run()` only reached the default handler and
-  `join()` returned normally â the caller could not tell the pipeline had died.
+  `join()` returned normally — the caller could not tell the pipeline had died.
   `GIANI.run(Properties)` now installs an uncaught-exception handler and returns
   `boolean`. (Signature changed from `void`; source-compatible for the existing
   statement-position callers in `GIANIMacroExecutor` and the tests.)
@@ -1355,19 +1355,19 @@ failure is invisible exactly where runs are unattended.
   `OutOfMemoryError` is a realistic escape for 3D segmentation at `-Xmx4g`, so
   a non-`Exception` is wrapped rather than narrowed. `AGENTS.md` corrected.
 - **Unreadable properties file is now fatal.** It was logged and the run
-  continued with *default* parameters â producing plausible-looking but wrong
+  continued with *default* parameters — producing plausible-looking but wrong
   output, which is worse than failing.
 - **Validation early-exits also return non-zero.** The plan left this open
-  ("keep `0` â¦ only if that is the documented contract"); there was no such
+  ("keep `0` … only if that is the documented contract"); there was no such
   documented contract, and a scheduler should see a bad invocation as a failed
   job. Documented in `AGENTS.md` instead.
 - `GianiExitCodeTest` (6 tests) pins each failure path: missing properties,
   missing input, job list without a job number, absent job list, job number not
-  present in the list (the `getJobDetails` â `null` â NPE path), and an
-  unparseable properties file. `./mvnw clean test` â **40/40, 0 skipped**.
+  present in the list (the `getJobDetails` → `null` → NPE path), and an
+  unparseable properties file. `./mvnw clean test` → **40/40, 0 skipped**.
 - Drive-by: the `-h` text and the `main` Javadoc pointed at the retired GitHub
   wiki; both now point at ReadTheDocs. This is part of the "help buttons point
-  at the retired wiki" known issue â **the wizard panel URIs are still
+  at the retired wiki" known issue — **the wizard panel URIs are still
   unfixed**, as is the separate bug that a lone `-h` is never parsed.
 - **Deliberately left open and recorded under Known issues:** errors that
   `PipelineExecutor` catches and logs internally (notably "Failed to save
@@ -1375,10 +1375,10 @@ failure is invisible exactly where runs are unattended.
   CSV can exit `0`. Per-file skips inside a directory batch *should* stay
   non-fatal; whether writing the primary output is a success condition is a
   separate decision.
-- Version bumped `3.13.13` â `3.13.14` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.13.13` → `3.13.14` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-06 â I3 Step 2: tracking panel redesigned
+## 2026-11-06 — I3 Step 2: tracking panel redesigned
 
 The panel exposed raw storage: `Specific Timepoint = -1` and
 `Linking Distance = -1` sentinels, a 0-based timepoint index, and two
@@ -1399,12 +1399,12 @@ tracking output.
   `DeprecatedProps` entry.
 - **Two mechanism findings drove the design** (both now in
   `DEVELOPMENT_PLAN.md` I3 Step 2):
-  - The new controls are deliberately **unbound** from `PropertyExtractor` â
+  - The new controls are deliberately **unbound** from `PropertyExtractor` —
     their labels do not call `setLabelFor`, so it ignores them. Binding them
     would not work anyway: `PropertyExtractor` recurses into a panel *after*
     calling its `update()`, so a raw read of a bound control always clobbers
     what `update()` just derived. Keeping them unbound also means none of the
-    friendlier vocabulary leaks into `properties.xml` â no new keys at all.
+    friendlier vocabulary leaks into `properties.xml` — no new keys at all.
   - **Disabling *Track Lineage* does not close the trap.** `PropertyExtractor`
     harvests disabled controls too (its `isEnabled()` guard is commented out in
     the library), so a disabled-but-selected toggle would still write
@@ -1416,14 +1416,14 @@ tracking output.
   them at run time, but flipping the stored default would silently disable
   tracking for headless/HPC users who set only `PROCESS_ALL_TIMEPOINTS`.
 - `TrackingPanelMappingTest` (19 tests) pins the mapping in both directions,
-  including the round trips, the sentinel handling, the 0â1-based conversion,
+  including the round trips, the sentinel handling, the 0↔1-based conversion,
   and that the legacy default combination can no longer request tracking. The
   mapping is pure static methods so it is testable without a GUI.
-- `./mvnw -o clean test` â **59/59, 0 skipped**.
-- Version bumped `3.13.14` â `3.14.0` (`feat`), kept in sync across `pom.xml`,
+- `./mvnw -o clean test` → **59/59, 0 skipped**.
+- Version bumped `3.13.14` → `3.14.0` (`feat`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-06 â 3.14.0 live test passed; deprecated-key migration bug logged
+## 2026-11-06 — 3.14.0 live test passed; deprecated-key migration bug logged
 
 Built and installed 3.14.0 with `bin\install-to-fiji.cmd`. It replaced
 `giani-3.9.0.jar` in `plugins/`, `IAClassLibrary-v2.5.0.jar` was already in
@@ -1432,8 +1432,8 @@ test loaded `GIANI`, `GIANIUI` and `GIANIMacroExecutor`. A live timelapse run on
 the CHO fixture (all timepoints, lineage tracking, manual linking distance 20)
 wrote `test_data/multiple_timepoints/GIANI-3.14.0_Output/`.
 
-- **The redesign held.** Time 0â9 across 225 rows; a `Track ID` column; 8
-  lineages (ids 2â9) in `GIANI_tracks.csv`; Cell, Cytoplasm and Nucleus track
+- **The redesign held.** Time 0–9 across 225 rows; a `Track ID` column; 8
+  lineages (ids 2–9) in `GIANI_tracks.csv`; Cell, Cytoplasm and Nucleus track
   masks; `Linking Distance=20` round-tripped; `Max Frame Gap` stored as the
   renamed `Max Missing Timepoints=2`. The check that mattered most passed:
   `properties.xml` contains none of the new UI vocabulary (`Timepoints to
@@ -1455,12 +1455,12 @@ wrote `test_data/multiple_timepoints/GIANI-3.14.0_Output/`.
 - **Log accuracy:** the 2026-11-03 entry says 3.13.6 was installed into this
   Fiji, but `giani-3.9.0.jar` was what was there. That install evidently went
   elsewhere or was rolled back; nothing depended on it. *(Corrected
-  2026-11-12: neither â the two installs were into different Fiji instances on
+  2026-11-12: neither — the two installs were into different Fiji instances on
   different machines. See that day's entry.)*
-- Docs-only; no code change. Version bumped `3.14.0` â `3.14.1` (`docs`), kept in
+- Docs-only; no code change. Version bumped `3.14.0` → `3.14.1` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-12 â Log housekeeping: two-machine install record; three bugs tracked
+## 2026-11-12 — Log housekeeping: two-machine install record; three bugs tracked
 
 - **Corrected the 2026-11-06 "log accuracy" note.** It concluded the 2026-11-03
   install of 3.13.6 "went elsewhere or was rolled back", because the 3.14.0
@@ -1474,21 +1474,21 @@ wrote `test_data/multiple_timepoints/GIANI-3.14.0_Output/`.
   on the machine used then). Both log entries were accurate about their own
   machine. Practical consequence: this machine's Fiji is still on 3.13.6, and
   each machine's `bin\local-env.cmd` decides which Fiji `install-to-fiji.cmd`
-  targets â always say which machine a live test ran on.
+  targets — always say which machine a live test ran on.
 - **Tracked three bugs in `DEVELOPMENT_PLAN.md` "Known issues".** Found on
   2026-11-03 but until now recorded only in that day's log entry, so they were
   invisible to anyone reading the plan for what's next. Each re-verified
   against current (3.14.1) source:
   - StarDist probability/overlap labels swapped in `MaximaFinderPanel`
     (`:379`/`:390`), so saving swaps the two values;
-  - `TrackMaskWriter` relabels spot masks with the cell â track map,
+  - `TrackMaskWriter` relabels spot masks with the cell → track map,
     producing meaningless `*_Spot_track_masks`;
   - `GianiDefaultParams.initialise()` stores three per-channel prefix
     constants as keys, leaving junk unsuffixed entries in `properties.xml`.
-- Docs-only; no code change. Version bumped `3.14.1` â `3.14.2` (`docs`), kept in
+- Docs-only; no code change. Version bumped `3.14.1` → `3.14.2` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-12 â Deprecated-name migration: remove the old key; current name wins
+## 2026-11-12 — Deprecated-name migration: remove the old key; current name wins
 
 Fixes the known issue logged on 2026-11-06 (3.14.0 live test).
 
@@ -1524,11 +1524,11 @@ Fixes the known issue logged on 2026-11-06 (3.14.0 live test).
     `PropertyWriter.loadProperties` when loading into a defaults-populated
     object. The new code loads into an empty `Properties` and behaves
     correctly; the test pins it against the real `PropertyWriter`.
-- `./mvnw clean test` â **62/62, 0 skipped**.
-- Version bumped `3.14.2` â `3.14.3` (`fix`), kept in sync across `pom.xml`,
+- `./mvnw clean test` → **62/62, 0 skipped**.
+- Version bumped `3.14.2` → `3.14.3` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-12 â StarDist probability/overlap labels un-crossed
+## 2026-11-12 — StarDist probability/overlap labels un-crossed
 
 Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
 
@@ -1552,7 +1552,7 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
   version holds the values the pipeline actually used, keyed correctly for the
   pipeline, so reloading one reproduces that older analysis (reasoning from the
   key semantics; not checked against a real StarDist run).
-- **Audited the sibling pairs.** Checked every label â key and field â key pairing
+- **Audited the sibling pairs.** Checked every label → key and field → key pairing
   in `MaximaFinderPanel` (all 15 text-field parameters). Only the StarDist pair was
   crossed. Other panels were not audited.
 - **Tests** (`MaximaFinderPanelStarDistTest`, 5): the two thresholds and the
@@ -1560,18 +1560,18 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
   a broad guard that gives every text-field parameter a distinct value and checks
   each survives a collect, so any future crossed pair is caught. Run first against
   the unfixed code: the three StarDist-specific tests failed with the values
-  trading places (`0.75` â `0.6`, `0.88` â `0.22`). The broad guard was added
+  trading places (`0.75` → `0.6`, `0.88` → `0.22`). The broad guard was added
   after the fix, so it was checked separately by temporarily reverting the fix;
   all 5 then failed, naming the crossed parameter.
-- `./mvnw clean test` â **67/67, 0 skipped**. The panel builds headless, so the
+- `./mvnw clean test` → **67/67, 0 skipped**. The panel builds headless, so the
   tests run on CI without a display.
 - Not verified live: no StarDist environment was run, only the panel's
   property round trip. A live check that both values survive a save/load in the
   real wizard is still worth doing.
-- Version bumped `3.14.3` â `3.14.4` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.3` → `3.14.4` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â AGENTS.md accuracy fixes (3.14.5)
+## 2026-11-26 — AGENTS.md accuracy fixes (3.14.5)
 
 - Reviewed `AGENTS.md` against source and fixed four stale or contradictory
   statements:
@@ -1583,27 +1583,27 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
   - Removed the pinned test counts ("36 tests" in the CI timings, "33/33" in
     the fixture bullet), which disagreed with each other and predated several
     test classes. The zero-skip rule is kept; counts are left to this log.
-  - `DebugTools.setRootLevel("WARN")` is called in three places, not two â
+  - `DebugTools.setRootLevel("WARN")` is called in three places, not two —
     added the `GIANIUI` constructor.
   - The integration job's "~5 min" is now "~2 min on CI, ~5 min locally",
     matching the measured 1m 59s.
 - No code change; `DEVELOPMENT_PLAN.md` has no item affected.
-- Version bumped `3.14.4` â `3.14.5` (`docs`), kept in sync across `pom.xml`,
+- Version bumped `3.14.4` → `3.14.5` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â Working agreement adapted to GIANI (3.14.6)
+## 2026-11-26 — Working agreement adapted to GIANI (3.14.6)
 
 - `WORKING_AGREEMENT.md` and `.claude/settings.json` had been copied from a
   Python/pixi project. Replaced the pixi and `.py` specifics with GIANI's:
   - Agreed with Dave: Claude may edit Java under `src/`, edit `pom.xml` (the
     version bump; dependency changes still need a "yes"), and run the unit
-    tests (`./mvnw clean test`, `-Dtest=â¦`) without asking.
+    tests (`./mvnw clean test`, `-Dtest=…`) without asking.
   - Ask first: `-Pintegration` runs, `bin\install-to-fiji.cmd` /
     `bin\run-fiji.cmd`, `.mvn/`, `bin/local-env.cmd`, dependency changes.
   - Never hand-edit `assets/` (LFS) or `test_data/` fixtures (also `deny` rules).
   - WebFetch allow-list switched from PyPI to Maven Central, JitPack, SciJava
     javadoc, imagej.net and giani-docs.
-  - Generic sections 1â4 now point to Â§5 for project specifics, so they stay
+  - Generic sections 1–4 now point to §5 for project specifics, so they stay
     copyable.
 - `AGENTS.md` now points to `WORKING_AGREEMENT.md` (nothing loaded it before),
   and its "push at the end of each session" rule is reconciled with "Dave commits
@@ -1611,10 +1611,10 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
 - `.gitignore`: added `.claude/settings.local.json`.
 - No code change; `DEVELOPMENT_PLAN.md` has no item affected. Not run: the new
   permission patterns were checked by reading only, not by triggering each one.
-- Version bumped `3.14.5` â `3.14.6` (`chore`), kept in sync across `pom.xml`,
+- Version bumped `3.14.5` → `3.14.6` (`chore`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â Wizard help links repointed to ReadTheDocs (3.14.7)
+## 2026-11-26 — Wizard help links repointed to ReadTheDocs (3.14.7)
 
 - The nine wizard help buttons linked to the retired GitHub wiki. They now open
   the matching `docs/` page on `giani-docs.readthedocs.io/en/development/`.
@@ -1628,14 +1628,14 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
 - **Tests** (`GIANIUIHelpPagesTest`, 3): every `HELP_*` page has a
   `docs/<page>.rst` source; each URI is `DOCS_BASE_URL + page + ".html"`; and
   `GIANIUI.java` contains no wiki link.
-- `./mvnw clean test` â **70/70, 0 skipped**. Not checked in the running GUI
+- `./mvnw clean test` → **70/70, 0 skipped**. Not checked in the running GUI
   (the help buttons were not clicked in Fiji).
 - Still open (recorded in the plan): the stale `latest` default on RTD, and no
   help link on `TrackingPanel`.
-- Version bumped `3.14.6` â `3.14.7` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.6` → `3.14.7` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â `GIANI -h` prints usage (3.14.8)
+## 2026-11-26 — `GIANI -h` prints usage (3.14.8)
 
 - A lone `-h` was never parsed: the flag loop stops at `args.length - 1`
   because it reads each value from `args[i + 1]`, so the run fell through to
@@ -1651,12 +1651,12 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
 - **Tests** (`GianiExitCodeTest`, +4): lone `-h` and `--help` exit `0`; `-h`
   with an otherwise-failing invocation still exits `0`; `USAGE` mentions every
   flag. The lone-`-h` test fails against the old code (it returned `1`).
-- `./mvnw clean test` â **74/74, 0 skipped**. Not run through the real Fiji
+- `./mvnw clean test` → **74/74, 0 skipped**. Not run through the real Fiji
   launcher.
-- Version bumped `3.14.7` â `3.14.8` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.7` → `3.14.8` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â Plan: Phase J, release & discoverability
+## 2026-11-26 — Plan: Phase J, release & discoverability
 
 - Added **Phase J** and milestone **M8** to `DEVELOPMENT_PLAN.md`, at Dave's
   request: once the release is ready, make GIANI easy to find when people ask
@@ -1670,7 +1670,7 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
   decision in J3.
 - Plan only, no code change, so no version bump.
 
-## 2026-11-26 â No more bare per-channel keys in `properties.xml` (3.14.9)
+## 2026-11-26 — No more bare per-channel keys in `properties.xml` (3.14.9)
 
 - `GianiDefaultParams.initialise()` set `BLOB_CHAN_SELECT_LABEL`,
   `BLOB_CHAN_NOISE_TOL_LABEL` and `BLOB_CHAN_RAD_LABEL`, which are per-channel
@@ -1691,19 +1691,19 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
 - **Tests** (`GianiDefaultParamsTest`, +2): fresh defaults plus all ten
   channels' spot defaults hold no bare key; a file holding the three bare keys
   plus a deprecated bare key loses them all on load, while a numbered value
-  (`â¦ in Channel 1` = `2.5`) survives. Both fail against the old code by
+  (`… in Channel 1` = `2.5`) survives. Both fail against the old code by
   construction (not re-run against it).
-- `./mvnw clean test` â **76/76, 0 skipped**. Integration tests not run: they
+- `./mvnw clean test` → **76/76, 0 skipped**. Integration tests not run: they
   only check that `properties.xml` exists, and no numbered key or value changed.
 - `AGENTS.md`: per-channel section now says never to store a bare prefix, and
   that a new non-per-channel key must not end in `"Channel "`.
-- Version bumped `3.14.8` â `3.14.9` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.8` → `3.14.9` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â Track masks no longer made from spot masks (3.14.10)
+## 2026-11-26 — Track masks no longer made from spot masks (3.14.10)
 
 - `TrackMaskWriter.write` relabelled every `*_masks` folder with the cell label
-  â track map, including `*_Channel_N_Spot_masks`. Spot masks are labelled by
+  → track map, including `*_Channel_N_Spot_masks`. Spot masks are labelled by
   spot index, so the resulting `*_Spot_track_masks` were meaningless (seen in
   the 3.13.6 run).
 - The writer now only processes folders ending `_Nucleus_masks`, `_Cell_masks`
@@ -1715,22 +1715,22 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
 - **Tests** (`TrackMaskWriterTest`, +2): folder classification (the three
   object types are trackable, spot and track-mask folders are not); and an
   end-to-end `write` over a temp dir with real PNGs, checking the cell mask is
-  relabelled (`10` â `TRACK_LABEL_OFFSET + trackId`) and no spot track folder
+  relabelled (`10` → `TRACK_LABEL_OFFSET + trackId`) and no spot track folder
   is created. My first version of that test expected the wrong label (it took
   the wrong constructor argument as the track ID); corrected to match the
   existing `buildRemap` test.
-- `./mvnw clean test` â **78/78, 0 skipped**. Then
-  `-Pintegration -Dgiani.requireFixtures=true` â **80/80, 0 skipped**
-  (`PipelineExecutorIntegrationTest` 268 s, `â¦TimelapseIntegrationTest` 38 s,
+- `./mvnw clean test` → **78/78, 0 skipped**. Then
+  `-Pintegration -Dgiani.requireFixtures=true` → **80/80, 0 skipped**
+  (`PipelineExecutorIntegrationTest` 268 s, `…TimelapseIntegrationTest` 38 s,
   which runs this writer; neither asserts on mask folders). The first attempt
   never ran: unquoted in PowerShell, `-Dgiani.requireFixtures=true` was split at
   the dot (noted in `AGENTS.md`).
 - Docs: `docs/start/tracking.rst` now says track masks cover nucleus, cell and
   cytoplasm, not spots; `AGENTS.md` notes the same.
-- Version bumped `3.14.9` â `3.14.10` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.9` → `3.14.10` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â A results or tracks CSV that cannot be saved fails the run (3.14.11)
+## 2026-11-26 — A results or tracks CSV that cannot be saved fails the run (3.14.11)
 
 - **Decision (Dave):** failing to write either CSV, the results CSV or
   `GIANI_tracks.csv`, fails the run. Rationale: on HPC the realistic cause is a
@@ -1743,7 +1743,7 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
   and returns whether both succeeded. The tracks CSV is only required when
   tracking produced tracks. The run still writes the remaining outputs (track
   masks, spot-summary annotation, `properties.xml`); those stay log-only. The
-  final log line reads `FAILED â¦` instead of `Done â¦`. `GIANI.run` returns
+  final log line reads `FAILED …` instead of `Done …`. `GIANI.run` returns
   `exec.csvOutputsSaved()`, so headless exits `1`. GUI behaviour is unchanged
   apart from the clearer log messages; the macro path ignores the return value
   as before.
@@ -1753,37 +1753,37 @@ Fixes the first of the three bugs tracked on 2026-11-12 (3.14.2).
   an end-to-end failure test via an unreadable input could not work (nothing is
   written, so a blocked path is never touched). Recorded as an open question in
   the plan; a test pins today's behaviour.
-- **Tests** (`PipelineExecutorCsvOutputTest`, 5): both saved â true; results
-  path blocked by a directory â false, tracks still written; tracks path
-  blocked â false, results still written; no tracks â tracks CSV not required;
+- **Tests** (`PipelineExecutorCsvOutputTest`, 5): both saved → true; results
+  path blocked by a directory → false, tracks still written; tracks path
+  blocked → false, results still written; no tracks → tracks CSV not required;
   the empty-run behaviour above. Both integration tests now assert
   `GIANI.run(...)` returns `true`, covering the success path on real data.
 - Docs: new "Exit status" section in `docs/cluster/index.rst`; `AGENTS.md`
   exit-code note updated.
-- `./mvnw clean test` â **83/83, 0 skipped**. Then
-  `-Pintegration -Dgiani.requireFixtures=true` â **85/85, 0 skipped**: both
+- `./mvnw clean test` → **83/83, 0 skipped**. Then
+  `-Pintegration -Dgiani.requireFixtures=true` → **85/85, 0 skipped**: both
   real-data runs report success through the new check
-  (`PipelineExecutorIntegrationTest` 257 s, `â¦TimelapseIntegrationTest` 38 s,
+  (`PipelineExecutorIntegrationTest` 257 s, `…TimelapseIntegrationTest` 38 s,
   the latter writing `GIANI_tracks.csv`).
-- Version bumped `3.14.10` â `3.14.11` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.10` → `3.14.11` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-26 â Plan: spot detection on the default path (decided, not implemented)
+## 2026-11-26 — Plan: spot detection on the default path (decided, not implemented)
 
 - Investigated the known issue that the spot panels are hidden unless Advanced
   Options is on, so *Localise Spots* runs with spot radius and threshold `0.0`.
 - Probe (scratch program, not in the repo): TrackMate 8 `LogDetector`, called as
-  `MultiThreadedMaximaFinder.run` calls it, on a synthetic 64Ã64Ã16 stack with
-  0.2 Âµm pixels, Gaussian noise and three ~0.5 Âµm spots. Radius `0` returned
+  `MultiThreadedMaximaFinder.run` calls it, on a synthetic 64×64×16 stack with
+  0.2 µm pixels, Gaussian noise and three ~0.5 µm spots. Radius `0` returned
   **65,536 spots, i.e. every voxel**, at threshold 0 and 50 alike; radius
-  0.5 Âµm returned 626 at threshold 0 and exactly 3 at threshold 50. So the
+  0.5 µm returned 626 at threshold 0 and exactly 3 at threshold 50. So the
   default path produces meaningless spot data today. Not checked on real data.
 - Decided with Dave (recorded in `DEVELOPMENT_PLAN.md`, Known issues): show the
-  spot panels whenever *Localise Spots* is ticked; default radius 0.5 Âµm; refuse
-  to run with a LoG spot radius â¤ 0 (GUI dialog / headless exit `1`). Deferred
+  spot panels whenever *Localise Spots* is ticked; default radius 0.5 µm; refuse
+  to run with a LoG spot radius ≤ 0 (GUI dialog / headless exit `1`). Deferred
   for implementation; plan only, so no version bump.
 
-## 2026-11-27 â Rebuilt the missing `PipelineExecutorCsvOutputTest` (3.14.12)
+## 2026-11-27 — Rebuilt the missing `PipelineExecutorCsvOutputTest` (3.14.12)
 
 Found while reviewing the 3.14.x commits: the 3.14.11 entry says it added
 `PipelineExecutorCsvOutputTest` (5 tests) and records `clean test` at **83/83**,
@@ -1796,9 +1796,9 @@ path was covered, by the integration tests' new assertions. The same slip as
 was gone entirely.
 
 - **Rebuilt from the 3.14.11 entry's description of the five cases:** both CSVs
-  saved â `true`; results path blocked â `false` with the tracks CSV still
-  written; tracks path blocked â `false` with the results CSV still written; no
-  tracks â tracks CSV not required; and the empty-table behaviour, under the plan's
+  saved → `true`; results path blocked → `false` with the tracks CSV still
+  written; tracks path blocked → `false` with the results CSV still written; no
+  tracks → tracks CSV not required; and the empty-table behaviour, under the plan's
   name for it, `runThatMeasuredNothingWritesNoCsvAndStillSucceeds`. These are
   re-creations from a description, not the lost file, so the originals' exact
   assertions are unknown.
@@ -1820,12 +1820,12 @@ was gone entirely.
   integration tests) was too, since the integration suite adds 2 to whatever the
   unit count is. At 3.14.11 the unit suite was 78. The two real-data integration
   runs themselves (257 s and 38 s) are not in question and were not re-run now.
-- `./mvnw clean test` â **83/83, 0 skipped** (78 + the 5 rebuilt tests). The
+- `./mvnw clean test` → **83/83, 0 skipped** (78 + the 5 rebuilt tests). The
   integration suite was not run.
-- Version bumped `3.14.11` â `3.14.12` (`test`), kept in sync across `pom.xml`,
+- Version bumped `3.14.11` → `3.14.12` (`test`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-27 â Spot detection: visible panels, a positive default radius, and refusing a zero radius (3.14.13)
+## 2026-11-27 — Spot detection: visible panels, a positive default radius, and refusing a zero radius (3.14.13)
 
 Implements the three decisions Dave recorded on 2026-11-26 (see "Known issues" in
 `DEVELOPMENT_PLAN.md`). Background: with a radius of 0, TrackMate's `LogDetector`
@@ -1838,7 +1838,7 @@ hidden `0.0` radius and produced meaningless spot data.
   ordering is testable without a `JFrame`. They are removed again when the
   channels change or *Localise Spots* is unticked. The colocalisation panel was
   not part of the decision and stays advanced-only.
-- **Default radius 0.5 Âµm** (`PipelineBuilder.DEFAULT_SPOT_RADIUS`), applied with
+- **Default radius 0.5 µm** (`PipelineBuilder.DEFAULT_SPOT_RADIUS`), applied with
   `putIfAbsent`, so a saved file keeps its own value and old analyses stay
   reproducible. The threshold default is unchanged. The tooltip now says the
   radius must be greater than 0.
@@ -1854,7 +1854,7 @@ hidden `0.0` radius and produced meaningless spot data.
   `usesSimpleSpotDetector` mirrors the flags. It must be revisited when the
   IAClassLibrary pin changes.
 - **Interpretation to confirm:** a missing, blank, non-numeric or non-finite
-  radius is also refused, not only one â¤ 0. The decision said "â¤ 0"; a
+  radius is also refused, not only one ≤ 0. The decision said "≤ 0"; a
   hand-written file lacking the key would otherwise fail later with the
   library's "Missing value" error, which is a worse message for the same
   outcome. Easy to narrow if you disagree.
@@ -1880,18 +1880,18 @@ hidden `0.0` radius and produced meaningless spot data.
   or that defaults are used; it gains a "Spot radius" section. The exit-status
   paragraph in `cluster/index.rst` and the exit-code note and a new gotcha in
   `AGENTS.md` are updated.
-- `./mvnw clean test` â **105/105, 0 skipped** (83 + 22). The integration suite
+- `./mvnw clean test` → **105/105, 0 skipped** (83 + 22). The integration suite
   was not run.
 - **Not verified:** the on-screen flow (panels appearing on the default path, the
   dialog) has not been seen in Fiji, and nothing was run on real spot data, so
-  how 0.5 Âµm behaves on real images is untested. Panel ordering is covered only
+  how 0.5 µm behaves on real images is untested. Panel ordering is covered only
   through the static helper.
-- Version bumped `3.14.12` â `3.14.13` (`fix`; I judged this a fix for silently
+- Version bumped `3.14.12` → `3.14.13` (`fix`; I judged this a fix for silently
   meaningless output rather than a feature, so say if you would rather call it
   `feat`), kept in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and
   `AGENTS.md`.
 
-## 2026-11-27 â 3.14.13 installed and live-tested in Fiji; the output read against its source file
+## 2026-11-27 — 3.14.13 installed and live-tested in Fiji; the output read against its source file
 
 Installed with `bin\install-to-fiji.cmd` (with Dave's go-ahead): `giani-3.14.13.jar`
 replaced 3.14.0 in `plugins/`, `IAClassLibrary-v2.5.0.jar` unchanged in `jars/`,
@@ -1920,7 +1920,7 @@ launched by Claude.
   3.14.9 drops on load, so this confirms that healing on a real file. The
   3.7.6 run also found **no spots** (its output has no spot folders and a
   `spot_summary_data.csv` with only a `Cell_Index` column), and so did this one
-  (69 main-CSV rows = 23 cells Ã 3 object types, against 22,893 for the 3.7.4
+  (69 main-CSV rows = 23 cells × 3 object types, against 22,893 for the 3.7.4
   run). So the empty spot output reproduces the original run and is not a
   regression.
 - **Why no spots (not established):** the loaded Hessian settings are minimum
@@ -1937,7 +1937,7 @@ launched by Claude.
   loads a saved file: `putIfAbsent` deliberately keeps the stored value, so this
   output correctly shows `0.0`. The `0.5` default only appears when no value is
   stored, i.e. a fresh session.
-- **Was untested on real data at this point:** detection results at the 0.5 Âµm
+- **Was untested on real data at this point:** detection results at the 0.5 µm
   default, since nothing yet had been run from a fresh session with the simple
   detector. (Done later the same day; see the next entry.) The default threshold
   is `0`, which the synthetic probe suggests returns many noise spots, hence the
@@ -1945,17 +1945,17 @@ launched by Claude.
 - **Observation, not acted on:** a run in which spot detection finds nothing in
   every channel completes silently with exit `0`, as this one did. Whether that
   deserves a warning is a separate question; it is not in the plan.
-- Docs-only; no code change. Version bumped `3.14.13` â `3.14.14` (`docs`), kept in
+- Docs-only; no code change. Version bumped `3.14.13` → `3.14.14` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-27 â Fresh-session run on real data: the 0.5 default checked, and a 3.14.0 regression found
+## 2026-11-27 — Fresh-session run on real data: the 0.5 default checked, and a 3.14.0 regression found
 
 Dave ran 3.14.13 from a fresh session (no parameters file loaded) on
 `test_data/single_timepoint`, with the simple spot detector, and supplied the log
 and `GIANI-3.14.13_Output_(1)`. This closes the gap left by the previous entry.
 
-**The 0.5 Âµm default works on real data.**
-- The log reports blobs "5.2 pixels in diameter", i.e. the 0.5 Âµm radius, and the
+**The 0.5 µm default works on real data.**
+- The log reports blobs "5.2 pixels in diameter", i.e. the 0.5 µm radius, and the
   output's `properties.xml` stores `Radius for Simple Spot Detection in Channel N
   = 0.5` for all three channels. The Preview and the full run both found the same
   2,965 blobs in channel 0.
@@ -1981,8 +1981,8 @@ and `GIANI-3.14.13_Output_(1)`. This closes the gap left by the previous entry.
 3.14.0, by Claude).** The log opens with `Max frame gap not a parsable integer -
 using default.`, and both 3.14.13 outputs store the parameter as an empty value
 where the 3.14.0 test stored `2`.
-- **Cause:** the 3.14.0 `TrackingPanel` rewrite replaced `addLabelField(â¦, value)`
-  with `addRow(â¦)`, which does not set the field's text, and `readFromProps()`
+- **Cause:** the 3.14.0 `TrackingPanel` rewrite replaced `addLabelField(…, value)`
+  with `addRow(…)`, which does not set the field's text, and `readFromProps()`
   initialises the timepoint and linking fields but not `maxMissingField`. So the
   field starts empty, and the first collect of panel state (which
   `addAdditionalBlobDetectionPanels` does before anything reads the parameters
@@ -2003,15 +2003,15 @@ where the 3.14.0 test stored `2`.
 - **Not fixed here.** The fix is one line plus a round-trip test; recorded under
   "Known issues" in `DEVELOPMENT_PLAN.md` pending Dave's go-ahead.
 
-- Docs-only; no code change. Version bumped `3.14.14` â `3.14.15` (`docs`), kept in
+- Docs-only; no code change. Version bumped `3.14.14` → `3.14.15` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-27 â `Max Missing Timepoints` no longer stored blank (3.14.16)
+## 2026-11-27 — `Max Missing Timepoints` no longer stored blank (3.14.16)
 
 Fixes the regression recorded in the previous entry (introduced in 3.14.0).
 
 - **Fix.** `TrackingPanel.initComponents()` now sets `maxMissingField`'s text from
-  `props`, as the pre-3.14.0 `addLabelField(â¦, value)` did. Without it
+  `props`, as the pre-3.14.0 `addLabelField(…, value)` did. Without it
   `PropertyExtractor` only ever read the field (after a load), so the first collect
   of a fresh session wrote `""` over the stored value.
 - **Set once at construction, not in `readFromProps()`, on purpose.** `update()`
@@ -2021,7 +2021,7 @@ Fixes the regression recorded in the previous entry (introduced in 3.14.0).
   panel, places it in a parent container and collects it with `PropertyExtractor`,
   the way the wizard does. Against the unfixed code all 5 failed with `expected:
   <X> but was: <>`. That included a saved `5` and `3`, so the field lost any value
-  it was built from, not only the default. With the fix: `./mvnw clean test` â
+  it was built from, not only the default. With the fix: `./mvnw clean test` →
   **110/110, 0 skipped** (105 + 5). Red then green is the check that the tests
   detect the bug; no separate mutation run was needed.
 - **Not re-run in Fiji.** The fix is covered by the unit tests and by the earlier
@@ -2040,10 +2040,10 @@ Fixes the regression recorded in the previous entry (introduced in 3.14.0).
   `jars/` folder instead (read-only, same IAClassLibrary v2.5.0).
 - **`AGENTS.md`** gains the corollary: a text field must be given its initial
   value when the panel is built, or it writes `""` on the first collect.
-- Version bumped `3.14.15` â `3.14.16` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.15` → `3.14.16` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-27 â Tracking panel edits no longer lost on re-entry (3.14.17)
+## 2026-11-27 — Tracking panel edits no longer lost on re-entry (3.14.17)
 
 Fixes the second finding from the previous entry, with the approach Dave chose
 (collect on leave).
@@ -2065,7 +2065,7 @@ Fixes the second finding from the previous entry, with the approach Dave chose
   special-casing of one panel in the frame.
 - **Tests first, then the fix.** `TrackingPanelNavigationTest` (3). Before the
   fix the main test failed with `expected: <All timepoints> but was: <First
-  timepoint only>` and the two guards passed. After: `./mvnw clean test` â
+  timepoint only>` and the two guards passed. After: `./mvnw clean test` →
   **113/113, 0 skipped** (110 + 3).
 - **The guards were then checked by mutation**, because they passed before the fix
   and so proved nothing on their own. With the "only when leaving" check removed,
@@ -2080,10 +2080,10 @@ Fixes the second finding from the previous entry, with the approach Dave chose
   (`Track Lineage` becomes `false` at startup instead of at the first collect; the
   toggle was already deselected at construction). Not seen in the wizard.
 - **Other panels:** audited later the same day (next entry). Not re-run in Fiji.
-- Version bumped `3.14.16` â `3.14.17` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.16` → `3.14.17` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-27 â Audit: which other panels lose uncollected edits on re-entry
+## 2026-11-27 — Audit: which other panels lose uncollected edits on re-entry
 
 Dave asked for the audit after the Tracking panel fix. It was read-only: no code
 and no tests changed, and the findings are recorded here for his decision.
@@ -2097,8 +2097,8 @@ and no tests changed, and the findings are recorded here for his decision.
   Fiji's `jars/` as the classpath; it was not run in the wizard.
 - **Result.** Three controls lose an uncollected edit: the channel combo on
   `FilteringPanel` (nuclear and cell instances) and on the nuclear
-  `MaximaFinderPanel` (`2` â `0` in each), and `MeasurementPanel`'s channel list
-  (`[1, 2]` â none) in isolation. Every other control probed kept its edit: the
+  `MaximaFinderPanel` (`2` → `0` in each), and `MeasurementPanel`'s channel list
+  (`[1, 2]` → none) in isolation. Every other control probed kept its edit: the
   text fields on those panels, the per-channel spot panel (its combo is hidden),
   `TopHatFilterPanel`, and `SegmentationPanel` (threshold combo, weighting field and
   the volume/membrane toggles). The full table is in the plan.
@@ -2126,11 +2126,11 @@ and no tests changed, and the findings are recorded here for his decision.
   not probed, and `SelectInputPanel` and `LocalisationPanel` are not `Updateable`,
   so they were out of scope.
 - Docs-only; no code change. `AGENTS.md` gains a gotcha recording the audit and
-  warning against `setVariables()` as a collect. Version bumped `3.14.17` â
+  warning against `setVariables()` as a collect. Version bumped `3.14.17` →
   `3.14.18` (`docs`), kept in sync across `pom.xml`, `CITATION.cff`,
   `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-27 â Collect the panel being left on every navigation; top-hat fields stay disabled (3.14.19)
+## 2026-11-27 — Collect the panel being left on every navigation; top-hat fields stay disabled (3.14.19)
 
 Implements the audit's option A, as Dave chose, and fixes the `TopHatFilterPanel`
 display bug the audit also found.
@@ -2166,7 +2166,7 @@ display bug the audit also found.
   (`collect A, collect B` where neither should be collected); dropping the
   `Updateable`-only check failed the non-updateable test (`collect P`); and
   disabling the collect entirely failed five tests including the Measurement one
-  (`[1, 2]` â `[]`), which I added after the fix and so checked this way. All were
+  (`[1, 2]` → `[]`), which I added after the fix and so checked this way. All were
   reverted; `grep MUTATION src/` is empty.
 - **One test has no mutant that fails it:** the parameters-load test passes before
   and after, because `PropertyExtractor`'s own READ refreshes the controls
@@ -2183,7 +2183,7 @@ display bug the audit also found.
   top-hat off failed (`expected: <false> but was: <true>`). Removing the
   `isEnabled() &&` made the StarDist test fail, so that guard is checked.
 
-**Results.** `./mvnw clean test` â **125/125, 0 skipped** (113 + 12). The
+**Results.** `./mvnw clean test` → **125/125, 0 skipped** (113 + 12). The
 fixture-backed tests ran rather than skipping.
 - **Not seen in the wizard.** The navigation wiring (that `updateLayer` really calls
   `navigate`) is a one-line delegation not covered by a test of its own; only
@@ -2191,10 +2191,10 @@ fixture-backed tests ran rather than skipping.
 - **Not covered:** `SegmentationPanel`'s `setComponentsEnabled()` side effects were
   never probed, and `SelectInputPanel` and `LocalisationPanel` are not `Updateable`,
   so they are not collected on leave (they are collected at Run as before).
-- Version bumped `3.14.18` â `3.14.19` (`fix`), kept in sync across `pom.xml`,
+- Version bumped `3.14.18` → `3.14.19` (`fix`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-28 â I3 Step 3: shorter panel titles and clearer button text (3.15.0)
+## 2026-11-28 — I3 Step 3: shorter panel titles and clearer button text (3.15.0)
 
 - **Panel titles** (`GianiDefaultParams.*_TITLE`; display-only, never stored in
   `properties.xml`, which was checked):
@@ -2210,7 +2210,7 @@ fixture-backed tests ran rather than skipping.
   | Blob Detection to Approximate Locations of Spots in Channel N | Find Spots in Channel N |
 
 - **Buttons:** the four StarDist/ilastik "Specify Location" buttons now read
-  "Browseâ¦", and "Measure Preview" reads "Preview Measurements". All five are
+  "Browse…", and "Measure Preview" reads "Preview Measurements". All five are
   plain `JButton`s, which `PropertyExtractor` does not harvest, so no stored
   keys change. `docs/measure/specifying_channels.rst` updated to match.
 - **Latent bug avoided.** `FilteringPanel`, `SegmentationPanel` and
@@ -2233,13 +2233,13 @@ fixture-backed tests ran rather than skipping.
 - Not checked in the wizard: the new titles' fit in the panel layout (all are
   shorter, so no truncation is expected). The user-doc screenshots still show
   v2.0-era titles (already a TODO).
-- `./mvnw clean test` â **125/125, 0 skipped**. No new test: the existing StarDist
+- `./mvnw clean test` → **125/125, 0 skipped**. No new test: the existing StarDist
   case covers the comparison change, as shown above.
-- Version bumped `3.14.19` â `3.15.0` (`feat`: user-visible wording, following
+- Version bumped `3.14.19` → `3.15.0` (`feat`: user-visible wording, following
   the precedent of the 3.13.0 tooltip change), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-28 â `install-to-fiji.cmd`: finds the wrapper in tool shells; clears stale jars from both folders (3.15.1)
+## 2026-11-28 — `install-to-fiji.cmd`: finds the wrapper in tool shells; clears stale jars from both folders (3.15.1)
 
 Found while installing 3.15.0 for a live GUI test.
 
@@ -2273,14 +2273,14 @@ Found while installing 3.15.0 for a live GUI test.
 - Fiji now holds exactly `plugins/giani-3.15.0.jar` and
   `jars/IAClassLibrary-v2.5.0.jar`. The live GUI test of 3.15.0 has not been run
   yet.
-- No Java change; the unit tests were not re-run. Version bumped `3.15.0` â
+- No Java change; the unit tests were not re-run. Version bumped `3.15.0` →
   `3.15.1` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`,
   `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-28 â 3.15.0 live GUI test; untitled panels and parameter renames planned (3.15.2)
+## 2026-11-28 — 3.15.0 live GUI test; untitled panels and parameter renames planned (3.15.2)
 
 - **Live test (this machine's Fiji, 3.15.0):** Dave reports everything looks
-  right: the new panel titles, the "Browseâ¦" and "Preview Measurements" buttons,
+  right: the new panel titles, the "Browse…" and "Preview Measurements" buttons,
   and the StarDist panel-disabling. Installed with the fixed
   `install-to-fiji.cmd` (3.15.1); the wizard title reads `GIANI-3.15.0`, as the
   jar was built before the version bump.
@@ -2295,10 +2295,10 @@ Found while installing 3.15.0 for a live GUI test.
   "blob"/"spot" wording in per-channel labels) and a suggested split into
   **4a** (plain renames with `DeprecatedProps` entries) and **4b** (the two
   control redesigns, done separately and last). Scope left for Dave to decide.
-- Docs-only; no code change. Version bumped `3.15.1` â `3.15.2` (`docs`), kept in
+- Docs-only; no code change. Version bumped `3.15.1` → `3.15.2` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
-## 2026-11-28 â I3 Step 4, group 1: plain parameter renames (3.16.0)
+## 2026-11-28 — I3 Step 4, group 1: plain parameter renames (3.16.0)
 
 Dave chose to do only the plain label renames now and leave the rest of Step 4
 (separation dropdown, detection-method option strings, per-channel spot labels)
@@ -2313,7 +2313,7 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
 | Minimum Nuclear Radius for Advanced Centroid Detection | Minimum Nuclear Radius |
 | Downsizing Factor for Top Hat Filter for Nuclear Channel | Downsampling Factor (speed-up) |
 | Localise Spots | Detect Spots |
-| ilastik: installation / channel / threshold / smoothing labels | Title Case (`ilastik` stays lower case); per-channel `â¦ for Channel N` keys follow because they are built from the base label |
+| ilastik: installation / channel / threshold / smoothing labels | Title Case (`ilastik` stays lower case); per-channel `… for Channel N` keys follow because they are built from the base label |
 
 - **Departure from the plan: two thresholds, not one.** The plan proposed
   "Detection Threshold" for both the simple and advanced nuclear detectors. They
@@ -2323,15 +2323,15 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   Detection Threshold*. The spot thresholds (per-channel) are untouched.
 - **Latent migration bug fixed.** `updateDeprecatedProps` took the first
   deprecated name that was a prefix of a key, in `HashMap` order. A name and its
-  older `(Âµm)` form are prefixes of one another, so once the short form became
-  deprecated, `Nuclear Radius for Simple Centroid Detection (Âµm)` could have
-  become `Approximate Nuclear Radius (Âµm)`. It now takes the longest match.
+  older `(µm)` form are prefixes of one another, so once the short form became
+  deprecated, `Nuclear Radius for Simple Centroid Detection (µm)` could have
+  become `Approximate Nuclear Radius (µm)`. It now takes the longest match.
   Mutation check: taking the shortest instead fails
   `migratesEarlierGenerationNamesStraightToTheCurrentOnes`; reverted.
 - `Detect Spots` is a prefix of the per-channel `Detect Spots in Channel N` keys;
   migration only looks at deprecated prefixes so they do not interfere, and a test
   pins that.
-- Not renamed: `Maximum Nuclear Radiusâ¦` has no current key (nothing labels it),
+- Not renamed: `Maximum Nuclear Radius…` has no current key (nothing labels it),
   `Location of ilastik Project File` was already in the intended case. The
   per-channel defaults still use the `ILASTIK_PROJECT_FILE`/`ILASTIK_DIRECTORY`
   label text as a default *value* (`PipelineBuilder.setDefaultFociParams`); that
@@ -2339,9 +2339,9 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
 - Docs updated: `estimate_centroids.rst`, `background_subtraction.rst`,
   `localising_spots.rst`, `specifying_channels.rst`. The screenshots still show the
   old labels and were not recaptured.
-- Tests: `ParameterRenameMigrationTest` (7). Version `3.15.1` â `3.16.0`.
+- Tests: `ParameterRenameMigrationTest` (7). Version `3.15.1` → `3.16.0`.
 
-## 2026-11-28 â Merge of the 3.15.2 docs and 3.16.0 renames (3.16.1)
+## 2026-11-28 — Merge of the 3.15.2 docs and 3.16.0 renames (3.16.1)
 
 - **What happened.** 3.15.2 (the Step 3b and Step 4 write-up) was committed on
   this machine but not pushed before 3.16.0 (Step 4 group 1 renames) and a
@@ -2365,7 +2365,7 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   0 skipped** (125 + the 7 in 3.16.0's `ParameterRenameMigrationTest`), so
   3.16.0's renames and the 3.15.x changes work together. Integration tests not
   run.
-- Version: `3.16.0` â `3.16.1` (`docs`), kept in sync across `pom.xml`,
+- Version: `3.16.0` → `3.16.1` (`docs`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
 
 ## 2026-11-28 — Rule: sync check at the start or resumption of every session (3.16.2)
