@@ -85,6 +85,15 @@ public class TrackingPanel extends LayerPanel implements Updateable {
     private final GIANIParamInfos info;
 
     /**
+     * Whether lineage tracking is wanted, kept apart from what the toggle shows.
+     * The toggle can only be on when the mode allows tracking, so it cannot also
+     * be the memory of a wish to track: forcing it off in a mode that cannot track
+     * used to lose that wish for good. Starts as the shipped default
+     * ({@code Track Lineage = true}); see {@link #lineageWantedFor}.
+     */
+    private boolean lineageWanted = true;
+
+    /**
      * Constructs a TrackingPanel bound to the supplied properties.
      *
      * @param props the parameters governing how the pipeline will run
@@ -121,7 +130,13 @@ public class TrackingPanel extends LayerPanel implements Updateable {
         addRow(0, timepointsModeLabel, timepointsModeCombo, null);
         addRow(1, timepointLabel, timepointField, null);
 
-        trackLineageToggleButton.setSelected(Boolean.parseBoolean(props.getProperty(GianiDefaultParams.TRACK_LINEAGE)));
+        // The toggle's state is set by syncEnabledState() from lineageWanted, which
+        // readFromProps() derives from the stored value. A click is the user
+        // stating a wish, and must refresh the controls that depend on it.
+        trackLineageToggleButton.addActionListener(e -> {
+            lineageWanted = trackLineageToggleButton.isSelected();
+            syncEnabledState();
+        });
         add(trackLineageToggleButton, toggleConstraints(2));
 
         addRow(3, linkingModeLabel, linkingModeCombo, null);
@@ -187,9 +202,9 @@ public class TrackingPanel extends LayerPanel implements Updateable {
         timepointField.setEnabled(MODE_SINGLE.equals(mode));
 
         boolean lineagePossible = lineageAllowed(mode);
-        if (!lineagePossible) {
-            trackLineageToggleButton.setSelected(false);
-        }
+        // Shown ticked only when tracking is both possible and wanted; the wish
+        // itself is left alone, so choosing "All timepoints" brings it back.
+        trackLineageToggleButton.setSelected(lineagePossible && lineageWanted);
         trackLineageToggleButton.setEnabled(lineagePossible);
 
         boolean manual = LINK_MANUAL.equals(selected(linkingModeCombo, LINK_AUTO));
@@ -218,6 +233,8 @@ public class TrackingPanel extends LayerPanel implements Updateable {
         linkingModeCombo.setSelectedItem(linkingModeFor(linkingDistance));
         linkingDistanceField.setText(linkingDistanceTextFor(linkingDistance));
         linkingUnitsLabel.setText(unitsText(props));
+        lineageWanted = lineageWantedFor(props.getProperty(GianiDefaultParams.TRACK_LINEAGE),
+                selected(timepointsModeCombo, MODE_FIRST), lineageWanted);
         syncEnabledState();
     }
 
@@ -232,8 +249,13 @@ public class TrackingPanel extends LayerPanel implements Updateable {
 
     @Override
     public boolean setVariables() {
-        // Force lineage off first, so super.setVariables() harvests the corrected
-        // toggle rather than a stale selection.
+        // A live toggle holds the user's latest wish, even if it was set in code
+        // rather than clicked. Then force lineage off where it cannot run, so
+        // super.setVariables() harvests the corrected toggle rather than a stale
+        // selection.
+        if (trackLineageToggleButton.isEnabled()) {
+            lineageWanted = trackLineageToggleButton.isSelected();
+        }
         syncEnabledState();
         boolean result = super.setVariables();
         writeToProps();
@@ -339,6 +361,28 @@ public class TrackingPanel extends LayerPanel implements Updateable {
     /** Lineage tracking needs every timepoint; any other mode yields no output. */
     static boolean lineageAllowed(String mode) {
         return MODE_ALL.equals(mode);
+    }
+
+    /**
+     * Whether the user wants lineage tracking, given the stored value.
+     *
+     * <p>The stored {@code Track Lineage} is the <em>effective</em> value: the
+     * panel writes {@code false} whenever the chosen mode cannot track. So a
+     * stored {@code true} is always a wish, but a stored {@code false} is a
+     * decision only where tracking is possible. Anywhere else it is just what the
+     * panel forced, and the current wish stands: reading it as a decision wiped
+     * the shipped default of {@code true} the moment the panel opened in the
+     * default first-timepoint mode (found in the 3.16.4 live test).
+     *
+     * @param stored  the stored {@code Track Lineage} value, possibly {@code null}
+     * @param mode    the timepoint mode the stored parameters select
+     * @param current the wish the panel holds now
+     */
+    static boolean lineageWantedFor(String stored, String mode, boolean current) {
+        if (Boolean.parseBoolean(stored)) {
+            return true;
+        }
+        return lineageAllowed(mode) ? false : current;
     }
 
     private static int parseInt(String value, int fallback) {

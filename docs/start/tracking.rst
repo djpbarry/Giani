@@ -17,7 +17,8 @@ input selection when *Show Advanced Options* is enabled (see
 
 .. important:: By default, GIANI analyses only the **first** timepoint of each
    series, so no tracking output is produced. To track cells, set *Timepoints
-   to Analyse* to **All timepoints** and switch on *Track Lineage*.
+   to Analyse* to **All timepoints**; *Track Lineage* is then switched on for
+   you (untick it if you only want every timepoint analysed).
 
 Parameters
 ==========
@@ -30,7 +31,10 @@ Parameters
 -  **Track Lineage:** link the segmented cells across timepoints into
    lineages. Each cell is represented by the centre of its nucleus. Because
    tracking needs more than one timepoint, this is **only available when
-   analysing all timepoints** - selecting any other mode switches it off.
+   analysing all timepoints**. In any other mode it is greyed out and off, and
+   so are the *Linking Distance*, *Max Linking Distance* and *Max Missing
+   Timepoints* settings that depend on it. Returning to *All timepoints* turns
+   it back on, unless you had switched it off yourself.
 -  **Linking Distance:** *Automatic* (the default) sets the maximum distance a
    cell may move between consecutive timepoints to three times the median
    nuclear radius, which suits most data. Choose *Specify below* to set it

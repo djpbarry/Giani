@@ -2452,3 +2452,54 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
 - Tests: `./mvnw clean test` — **138/138, 0 skipped** (132 + 6). Version
   bumped `3.16.3` → `3.16.4` (`chore`), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-28 — 3.16.4 live test; Tracking panel stays greyed, blank max-missing reloads (3.16.5)
+
+- **Live test (this machine's Fiji, 3.16.4):** Dave reports the renamed labels
+  all look right. The saved `properties.xml` confirms it: only new names, with the
+  values of the 3.14.13 file he loaded carried across (Approximate Nuclear Radius,
+  Minimum Nuclear Radius, Detect Spots, Simple/Advanced Detection Threshold). The
+  remaining `Quality of … Spot Detections` keys are the per-channel labels, not yet
+  renamed. The saved radii of `0.0` are not a discrepancy: that run used the
+  advanced detectors (log: 26 px and 2.6 px = 5 µm and 0.5 µm at 0.1924 µm/px).
+  Only the log and `properties.xml` were inspected, not the CSVs.
+- **Found: on the Tracking panel most controls stay greyed after choosing "All
+  timepoints".** Reproduced in a headless probe, from a *fresh* session too. Cause
+  (mine, from the 3.14.0 redesign): `syncEnabledState()` forced the Track Lineage
+  toggle off whenever the mode could not track, which is the panel's default mode,
+  so the shipped default `Track Lineage = true` was wiped as the panel opened.
+  Choosing "All timepoints" re-enabled the toggle but left it unticked, and the
+  linking mode, distance and max-missing controls depend on it.
+- **A second fault in the same place:** the toggle had no listener, so ticking it
+  by hand did not enable those controls either; they changed only when some other
+  control triggered a refresh.
+- **Fix:** the panel keeps the wish separately (`lineageWanted`, initially true).
+  The toggle shows ticked only when tracking is possible *and* wanted; a click
+  updates the wish and refreshes the dependants; `setVariables()` also collects a
+  tick set in code. The stored value stays the effective one (`false` unless the
+  mode can track), so no tracking output is requested that cannot happen. A stored
+  `false` is read as a decision only in "All timepoints" mode
+  (`lineageWantedFor`); elsewhere it is what the panel forced, so the wish
+  survives leaving and re-entering the panel. **Behaviour change:** with the
+  shipped default, choosing "All timepoints" now switches tracking on.
+- **Found: `Max Missing Timepoints` blank again after loading an old file.** Both
+  3.14.13 outputs carry a blank (written before the 3.14.16 fix), and loading one
+  put it back over the default of 2: an empty field, the log line "Max frame gap
+  not a parsable integer - using default", and a blank saved again. The fallback
+  made the run itself harmless. Fix: `loadProperties` drops a blank
+  `Max Missing Timepoints` (also under its deprecated name `Max Frame Gap`) so the
+  default stands. Only that key; a blank elsewhere may be deliberate.
+- **Tests (14 new):** `TrackingPanelLineagePreferenceTest` (9) and
+  `BlankMaxMissingOnLoadTest` (5). Written first: 9 failed for the stated reasons
+  on the old logic (the other 5 pin behaviour that already held). Mutation check:
+  disabling the collect-in-code branch of `setVariables()` fails
+  `aTickSetInCodeIsCollectedToo`; reverted, `grep MUTATION src` empty. The
+  existing tracking tests (`Mapping` 19, `State` 5, `Navigation` 3) pass unchanged.
+- **Not done:** the missing panel titles (I3 Step 3b), still planned. The
+  per-channel ilastik default *values* still being the label text is unchanged and
+  pre-existing.
+- Docs: `docs/start/tracking.rst` (Track Lineage now follows "All timepoints";
+  what is greyed and why). `AGENTS.md` notes the wish/effective split and the blank
+  filter. `./mvnw clean test` — **152/152, 0 skipped**. Version `3.16.4` →
+  `3.16.5` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`,
+  and `AGENTS.md`.

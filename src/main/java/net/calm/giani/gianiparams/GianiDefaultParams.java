@@ -285,8 +285,26 @@ public class GianiDefaultParams extends Properties {
         PropertyWriter.loadProperties(loaded, title, file);
         updateDeprecatedProps(loaded);
         removeBarePerChannelKeys(loaded);
+        removeBlankMaxMissing(loaded);
         props.putAll(loaded);
         DeprecatedProps.mapControlChanges(props);
+    }
+
+    /**
+     * Drops a blank {@link #TRACK_MAX_FRAME_GAP}. The Tracking panel saved it
+     * as an empty string from 3.14.0 until 3.14.16, so every file written by
+     * those versions carries one; loading it over the default of 2 left an empty
+     * field, a "not a parsable integer" fallback in the log, and a blank saved
+     * again. A blank is not a value, so the default stands. Only this key is
+     * treated so: a blank elsewhere may be deliberate.
+     *
+     * @param props the parameters loaded from a file, in place
+     */
+    static void removeBlankMaxMissing(Properties props) {
+        String value = props.getProperty(TRACK_MAX_FRAME_GAP);
+        if (value != null && value.isBlank()) {
+            props.remove(TRACK_MAX_FRAME_GAP);
+        }
     }
 
     /**
