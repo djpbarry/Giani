@@ -1094,7 +1094,30 @@ change the constants, not the call sites; and check
 `FOCI_CENTROID_LOCALISATION_TITLE`, which appears in `DeprecatedProps` (may
 double as a key) before renaming it.
 
+**Step 3b — Titles for the four untitled panels (planned 2026-11-28, not
+started).** Spotted in the 3.15.0 live test: the Tracking panel has no title.
+Only the six pipeline-step panels (`FilteringPanel`, `MaximaFinderPanel`,
+`SegmentationPanel`, `TopHatFilterPanel`) show the bold `TITLE_FONT` heading;
+`TrackingPanel` (hand-written without one), `SelectInputPanel`,
+`MeasurementPanel` and `LocalisationPanel` have none. Proposed:
+
+| Panel | Title |
+|---|---|
+| `SelectInputPanel` | Select Input |
+| `TrackingPanel` | Timelapse and Tracking |
+| `MeasurementPanel` | Measure |
+| `LocalisationPanel` (the final "click Run" panel) | Ready to Run |
+
+Display-only and low risk, provided each title is a plain `JLabel` that does
+**not** call `setLabelFor` (otherwise `PropertyExtractor` would treat its text
+as a key). Add `*_TITLE` constants alongside the others in
+`GianiDefaultParams`, use `TITLE_FONT`, and check the layout in Fiji; the
+`MeasurementPanel` and `SelectInputPanel` grids will need a new top row.
+
 **Step 4 — Parameter renames (each needs a `DeprecatedProps` entry).**
+**Scope not yet decided** (2026-11-28): Dave confirmed several current names
+are confusing and should change, and asked for the candidates to be written up
+before choosing. Rows marked *(added 2026-11-28)* are new candidates.
 
 | Current key / label | Proposed |
 |---|---|
@@ -1106,12 +1129,30 @@ double as a key) before renaming it.
 | Nuclear / Cell Volume Marker + Membrane Marker (two mutually exclusive toggles) | One dropdown, **Separate Touching Nuclei/Cells By**: *Distance Only* / *Distance + Intensity Edges*; disable *Distance Weighting* for *Distance Only* |
 | Detection Method options: Simple Nuclear Centroid Detector / Advanced Nuclear Centroid Detector / Grey Level Thresholding | Simple (fixed size) / Advanced (variable size) / Intensity Threshold |
 | ilastik labels with inconsistent capitalisation: Location of ilastik installation; Select channel to use in ilastik output; Probability threshold for ilastik output; Filter radius to smooth ilastik output (and their per-channel `… for Channel N` forms) | Title Case, matching the other labels (moved from Step 3 on 2026-11-28: these labels are `MaximaFinderPanel` property keys, so this is a rename) |
+| Nuclear Channel (`BLOB_NUC_CHAN_SELECT_LABEL`, the channel used to *find* nuclear centres) vs Channel for Nuclear Segmentation (`NUC_SEG_CHAN_SELECT_LABEL`) — read as the same thing *(added 2026-11-28)* | Channel for Finding Nuclei / Channel for Segmenting Nuclei |
+| Select Channels to Measure *(added 2026-11-28)* | Channels to Measure |
+| Grey Level Thresholding for Blobs in Channel N — mixes "blobs" with "spots" used elsewhere *(added 2026-11-28)* | Intensity Threshold for Spots in Channel N (and review the other per-channel "Blob" labels, e.g. Threshold Method for Blob Detection for Channel N, for the same inconsistency) |
 
-The detection-method options are the riskiest: the option strings double as
-boolean keys (`NUC_MAXIMA_DETECT_BLOBS` etc., reconciled by
-`DeprecatedProps.mapControlChanges`), so do them last. Per-channel spot
-labels (`... in Channel N`) follow the same renames. Decide before release how
-far step 4 goes, since it touches every saved parameter file.
+**Suggested split (2026-11-28):**
+
+- **4a — plain renames:** every row above except the two control redesigns.
+  Each is a key rename plus a `DeprecatedProps` entry; the 3.14.3 migration
+  semantics (old key removed, current name wins) make these safe, and
+  `noCurrentKeyStartsWithADeprecatedName` must stay green, so no new name may
+  extend an old one. Update `GIANIParamInfos` tooltips, the user docs, and any
+  test that pins a label.
+- **4b — control redesigns, separately and last:** the volume/membrane-marker
+  toggles → one *Separate Touching Nuclei/Cells By* dropdown, and the
+  detection-method option strings. Both change control types or stored values,
+  not just names: the detection-method options double as boolean keys
+  (`NUC_MAXIMA_DETECT_BLOBS` etc., reconciled by
+  `DeprecatedProps.mapControlChanges`), and the marker toggles are two keys that
+  would become one. Consider the I3 Step 2 pattern (unbound controls mapping
+  onto unchanged stored keys) to avoid touching `properties.xml` at all.
+
+Per-channel spot labels (`... in Channel N`) follow the same renames. Decide
+before release how far Step 4 goes, since it touches every saved parameter
+file.
 
 **Output-format questions raised by the same run (decide, not yet planned):**
 
@@ -1540,6 +1581,8 @@ with no new features.
 Within M7: I1 is done bar the motion-model / `Track Spots` tunings; I2 is done
 bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
-leaving Step 4 (parameter renames — decide scope before release, since it
-touches every saved `properties.xml`). The deferred items under "Known
+leaving Step 3b (titles for the four untitled panels, display-only) and Step 4
+(parameter renames, split into 4a plain renames and 4b control redesigns —
+scope still to be decided before release, since it touches every saved
+`properties.xml`). The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.

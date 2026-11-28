@@ -2276,3 +2276,24 @@ Found while installing 3.15.0 for a live GUI test.
 - No Java change; the unit tests were not re-run. Version bumped `3.15.0` →
   `3.15.1` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`,
   `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-28 — 3.15.0 live GUI test; untitled panels and parameter renames planned (3.15.2)
+
+- **Live test (this machine's Fiji, 3.15.0):** Dave reports everything looks
+  right: the new panel titles, the "Browse…" and "Preview Measurements" buttons,
+  and the StarDist panel-disabling. Installed with the fixed
+  `install-to-fiji.cmd` (3.15.1); the wizard title reads `GIANI-3.15.0`, as the
+  jar was built before the version bump.
+- **Found: four panels have no title.** The Tracking panel has none, nor do
+  `SelectInputPanel`, `MeasurementPanel` and `LocalisationPanel`; only the six
+  pipeline-step panels show the bold heading. Planned as I3 **Step 3b**
+  (display-only; titles must be plain `JLabel`s with no `setLabelFor`).
+- **Confirmed: no parameter names have changed yet.** Step 3 touched only titles
+  and buttons; parameter labels are `properties.xml` keys and belong to Step 4.
+  Dave agreed several are confusing. Step 4 now lists three more candidates (the
+  two look-alike nuclear channel choices; "Select Channels to Measure"; the
+  "blob"/"spot" wording in per-channel labels) and a suggested split into
+  **4a** (plain renames with `DeprecatedProps` entries) and **4b** (the two
+  control redesigns, done separately and last). Scope left for Dave to decide.
+- Docs-only; no code change. Version bumped `3.15.1` → `3.15.2` (`docs`), kept in
+  sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
