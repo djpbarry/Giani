@@ -2383,3 +2383,25 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   as an option.
 - Docs-only; no code change. Version bumped `3.16.1` → `3.16.2` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-28 — `SessionStart` hook runs the sync check automatically (3.16.3)
+
+- At Dave's request, added a `SessionStart` hook to `.claude/settings.json`
+  (no `matcher`, so it fires on startup, resume, clear and compact). It runs
+  `git fetch -q`, then prints the branch line from `git status -sb`, the number
+  of uncommitted tracked changes, and the unpushed (`@{u}..`) and not-yet-pulled
+  (`..@{u}`) commits, which Claude Code passes to Claude as session context.
+  A failed fetch prints a warning rather than failing silently; a branch with no
+  upstream does not error. 30 s timeout.
+- **Checked:** the command was pipe-tested in Bash before being written, the
+  settings file parses as JSON after the edit, and the command *as stored* was
+  extracted and run: exit `0`, correctly reporting the branch in sync and one
+  uncommitted change (the settings file itself). **Not checked:** the hook
+  firing at a real session start, which cannot be triggered within a session; it
+  takes effect next session (or after opening `/hooks`).
+- It complements rather than replaces the written rule: it does not fire when a
+  session resumes after a break without a restart, so `WORKING_AGREEMENT.md` §5
+  still asks Claude to run the check by hand then. Both that file and
+  `AGENTS.md` now mention the hook.
+- No Java change. Version bumped `3.16.2` → `3.16.3` (`chore`), kept in sync
+  across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.

@@ -126,5 +126,19 @@
       "Edit(assets/**)",
       "Edit(test_data/**)"
     ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"${CLAUDE_PROJECT_DIR:-.}\" && { git fetch -q 2>/dev/null || echo \"WARNING: git fetch failed (offline?) - remote state may be stale\"; }; echo \"[session sync check - see WORKING_AGREEMENT.md section 5]\"; git status -sb | head -1; echo \"uncommitted tracked changes: $(git status --porcelain | grep -vc '^??')\"; echo \"unpushed commits: $(git log --oneline @{u}.. 2>/dev/null | wc -l)\"; git log --oneline @{u}.. 2>/dev/null; echo \"commits on remote not yet pulled: $(git log --oneline ..@{u} 2>/dev/null | wc -l)\"; git log --oneline ..@{u} 2>/dev/null; true",
+            "timeout": 30,
+            "statusMessage": "Checking git sync with origin..."
+          }
+        ]
+      }
+    ]
   }
 }
