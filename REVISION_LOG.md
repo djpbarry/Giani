@@ -2405,3 +2405,50 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   `AGENTS.md` now mention the hook.
 - No Java change. Version bumped `3.16.2` → `3.16.3` (`chore`), kept in sync
   across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-28 — `REVISION_LOG.md` encoding damage repaired; UTF-8 safeguards added (3.16.4)
+
+- **Found in a review of the recent commits:** the merge commit `e740973` (the
+  3.15.2 / 3.16.0 conflict) left 344 lines of `REVISION_LOG.md` as mojibake: an
+  em dash, arrow, `≥` or `µ` had been read as Windows-1252 and saved again as
+  UTF-8, so each became two or three accented characters. Neither merge parent
+  had the problem, and no other file was affected (`DEVELOPMENT_PLAN.md`,
+  `AGENTS.md`, `WORKING_AGREEMENT.md` and `README.md` were checked; the later
+  repo-wide scan found nothing else). The 3.16.1 entry written on the other
+  machine was among the damaged lines; the 3.16.2 and 3.16.3 entries, written
+  afterwards, were fine. The tool that re-saved the file was not identified; the
+  signature is that of Windows PowerShell 5.1 reading or writing without
+  `-Encoding`.
+- **Safeguards, in the order built:**
+  1. `RepositoryEncodingTest` (6 tests). Five exercise the detector on small
+     samples: it flags the garbling of an em dash, arrow, `≥`, `µ`, curly
+     apostrophe, `…`, `×` and `✔`, names the offending line, flags a byte-order
+     mark and bytes that are not UTF-8, and does *not* flag legitimate `—`, `→`,
+     `µ`, `Å`, `é`, `ï` or `Ü`. The sixth scans every tracked text file
+     (`.md`, `.rst`, `.java`, `.xml`, `.cff`, `.yml`, `.cmd`, `.py`, `.json`,
+     `.txt`, `.config`, `.properties`; not `target/`, `test_data/`, `assets/`).
+     Run against the damaged repo it failed with exactly the 344 lines, all in
+     `REVISION_LOG.md`, so it demonstrably catches the case that happened. It runs in CI, so a bad
+     merge turns the build red. The patterns in the test are `\u` escapes so the
+     file does not trip itself (my first draft quoted the garbled text in its
+     own Javadoc, which the test would have flagged).
+  2. The repair: only the lines matching the garbled pattern were converted
+     back (decode UTF-8, encode Windows-1252, decode UTF-8), by a throwaway
+     script. Checked by confirming every line of `REVISION_LOG.md` as it stood at
+     `2d896fd` and at `1c799a3` is present in the repaired file, that the diff
+     against the merge result is exactly the 344 lines, and that the test passes.
+  3. A rule in `AGENTS.md` (Gotchas) and a line in its "What to verify" list:
+     UTF-8 without a BOM; write repo files with the Edit/Write tools, or Python
+     with `encoding="utf-8"`, never through a PowerShell 5.1 pipeline; run the
+     test after resolving a merge conflict; how to repair.
+  4. `.editorconfig` with `charset = utf-8` only (no BOM). Line endings and
+     indentation are deliberately not set.
+- **Not done:** a `.gitattributes` line-ending policy. `pom.xml` flipped from CRLF
+  to LF inside `1c799a3` (376 changed lines, one real), and the working copy
+  still has CRLF; that is the same class of problem, but it is a separate
+  decision, since `* text=auto eol=lf` renormalises files on the next checkout.
+  The hook and the test cannot stop a *conflict-resolution* tool re-saving a
+  file; they only make it fail loudly.
+- Tests: `./mvnw clean test` — **138/138, 0 skipped** (132 + 6). Version
+  bumped `3.16.3` → `3.16.4` (`chore`), kept in sync across `pom.xml`,
+  `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
