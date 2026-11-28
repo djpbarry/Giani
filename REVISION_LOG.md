@@ -2276,3 +2276,46 @@ Found while installing 3.15.0 for a live GUI test.
 - No Java change; the unit tests were not re-run. Version bumped `3.15.0` →
   `3.15.1` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`,
   `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-28 — I3 Step 4, group 1: plain parameter renames (3.16.0)
+
+Dave chose to do only the plain label renames now and leave the rest of Step 4
+(separation dropdown, detection-method option strings, per-channel spot labels)
+for a later release. Each label doubles as a `properties.xml` key, so each rename
+has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
+
+| Was | Now |
+|---|---|
+| Nuclear Radius for Simple Centroid Detection | Approximate Nuclear Radius |
+| Quality of Simple Nuclear Centroid Detections | Simple Detection Threshold |
+| Quality of Advanced Nuclear Centroid Detections | Advanced Detection Threshold |
+| Minimum Nuclear Radius for Advanced Centroid Detection | Minimum Nuclear Radius |
+| Downsizing Factor for Top Hat Filter for Nuclear Channel | Downsampling Factor (speed-up) |
+| Localise Spots | Detect Spots |
+| ilastik: installation / channel / threshold / smoothing labels | Title Case (`ilastik` stays lower case); per-channel `… for Channel N` keys follow because they are built from the base label |
+
+- **Departure from the plan: two thresholds, not one.** The plan proposed
+  "Detection Threshold" for both the simple and advanced nuclear detectors. They
+  are separate controls with different meanings, and the label is the key, so one
+  shared name would make them overwrite each other (and a file holding both would
+  lose one). They stay distinct: *Simple Detection Threshold* and *Advanced
+  Detection Threshold*. The spot thresholds (per-channel) are untouched.
+- **Latent migration bug fixed.** `updateDeprecatedProps` took the first
+  deprecated name that was a prefix of a key, in `HashMap` order. A name and its
+  older `(µm)` form are prefixes of one another, so once the short form became
+  deprecated, `Nuclear Radius for Simple Centroid Detection (µm)` could have
+  become `Approximate Nuclear Radius (µm)`. It now takes the longest match.
+  Mutation check: taking the shortest instead fails
+  `migratesEarlierGenerationNamesStraightToTheCurrentOnes`; reverted.
+- `Detect Spots` is a prefix of the per-channel `Detect Spots in Channel N` keys;
+  migration only looks at deprecated prefixes so they do not interfere, and a test
+  pins that.
+- Not renamed: `Maximum Nuclear Radius…` has no current key (nothing labels it),
+  `Location of ilastik Project File` was already in the intended case. The
+  per-channel defaults still use the `ILASTIK_PROJECT_FILE`/`ILASTIK_DIRECTORY`
+  label text as a default *value* (`PipelineBuilder.setDefaultFociParams`); that
+  is pre-existing and now carries the new capitalisation.
+- Docs updated: `estimate_centroids.rst`, `background_subtraction.rst`,
+  `localising_spots.rst`, `specifying_channels.rst`. The screenshots still show the
+  old labels and were not recaptured.
+- Tests: `ParameterRenameMigrationTest` (7). Version `3.15.1` → `3.16.0`.

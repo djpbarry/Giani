@@ -1096,6 +1096,14 @@ double as a key) before renaming it.
 
 **Step 4 — Parameter renames (each needs a `DeprecatedProps` entry).**
 
+**Status (2026-11-28):** Dave scoped this release to the plain label renames
+(rows 1–5 and the ilastik row), ✔ done in 3.16.0. One departure: the simple and
+advanced nuclear thresholds became *Simple Detection Threshold* / *Advanced
+Detection Threshold*, not one shared "Detection Threshold", because the label is
+the key and the two controls would overwrite each other. The separation dropdown,
+the detection-method option strings and the per-channel spot labels are deferred
+to a later release.
+
 | Current key / label | Proposed |
 |---|---|
 | Nuclear Radius for Simple Centroid Detection | Approximate Nuclear Radius |
@@ -1540,6 +1548,7 @@ with no new features.
 Within M7: I1 is done bar the motion-model / `Track Spots` tunings; I2 is done
 bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
-leaving Step 4 (parameter renames — decide scope before release, since it
+leaving the rest of Step 4 (the plain renames landed in 3.16.0; separation
+dropdown, detection-method strings and per-channel spot labels are deferred; it
 touches every saved `properties.xml`). The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.

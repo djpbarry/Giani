@@ -26,4 +26,4 @@ Clicking *Preview Measurements* will display a results table containing all of t
 .. figure:: ../images/GIANI_Measurement_Preview.PNG
    :alt: GIANI Measurement Preview
 
-At this point, you have specified enough parameters to run a complete analysis on all images in your input directory. Alternatively, clicking *Localise Spots* makes available additional options to :doc:`localise spots <localising_spots>`.
+At this point, you have specified enough parameters to run a complete analysis on all images in your input directory. Alternatively, clicking *Detect Spots* makes available additional options to :doc:`localise spots <localising_spots>`.

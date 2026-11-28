@@ -46,9 +46,9 @@ public class GianiDefaultParams extends Properties {
     public static final String BLOB_CHAN_SELECT_LABEL = "Detect Spots in Channel ";
     public static final String NUC_FILT_RAD_LABEL = "Filter Radius for Nuclear Channel";
     public static final String NUC_TOP_HAT_FILT_RAD_LABEL = "Top Hat Filter Radius for Nuclear Channel";
-    public static final String NUC_TOP_HAT_DOWNSIZE_FACTOR_LABEL = "Downsizing Factor for Top Hat Filter for Nuclear Channel";
-    public static final String BLOB_NUC_NOISE_TOL_LABEL = "Quality of Simple Nuclear Centroid Detections";
-    public static final String BLOB_NUC_RAD_LABEL = "Nuclear Radius for Simple Centroid Detection";
+    public static final String NUC_TOP_HAT_DOWNSIZE_FACTOR_LABEL = "Downsampling Factor (speed-up)";
+    public static final String BLOB_NUC_NOISE_TOL_LABEL = "Simple Detection Threshold";
+    public static final String BLOB_NUC_RAD_LABEL = "Approximate Nuclear Radius";
     public static final String BLOB_CHAN_NOISE_TOL_LABEL = "Quality of Simple Spot Detections in Channel ";
     public static final String BLOB_CHAN_RAD_LABEL = "Radius for Simple Spot Detection in Channel ";
     public static final String NUC_SEG_THRESH_LABEL = "Threshold Method for Nuclear Segmentation";
@@ -64,11 +64,11 @@ public class GianiDefaultParams extends Properties {
     public static final String NUC_DIST_WEIGHTING = "Nuclear Distance Weighting";
     public static final String CELL_DIST_WEIGHTING = "Cell Distance Weighting";
     public static final String FOCI_DIST_WEIGHTING = "Distance Weighting for Channel ";
-    public static final String LOCALISE_SPOTS = "Localise Spots";
+    public static final String LOCALISE_SPOTS = "Detect Spots";
     public static final String NUC_MAXIMA_DETECT_BLOBS = "Simple Nuclear Centroid Detector";
-    public static final String NUC_MAXIMA_DETECT_HESSIAN_THRESH = "Quality of Advanced Nuclear Centroid Detections";
+    public static final String NUC_MAXIMA_DETECT_HESSIAN_THRESH = "Advanced Detection Threshold";
     public static final String NUC_MAXIMA_DETECT_HESSIAN = "Advanced Nuclear Centroid Detector";
-    public static final String NUC_MAXIMA_DETECT_HESSIAN_START_SCALE = "Minimum Nuclear Radius for Advanced Centroid Detection";
+    public static final String NUC_MAXIMA_DETECT_HESSIAN_START_SCALE = "Minimum Nuclear Radius";
     public static final String NUC_MAXIMA_DETECT_HESSIAN_ABS = "Absolute Nuclear Hessian Detection";
     public static final String FOCI_MAXIMA_DETECT_BLOBS = "Simple Spot Detector for Channel ";
     public static final String FOCI_MAXIMA_DETECT_HESSIAN_MAXIMA = "Advanced Spot Detector for Channel ";
@@ -118,10 +118,10 @@ public class GianiDefaultParams extends Properties {
     public static final String NUC_DETECT_MODE = "Detection Method";
     public static final String NUC_MAXIMA_DETECT_ILASTIK = "ilastik (beta)";
     public static final String ILASTIK_PROJECT_FILE = "Location of ilastik Project File";
-    public static final String ILASTIK_INPUT_CHANNEL = "Select channel to use in ilastik output";
-    public static final String ILASTIK_DIRECTORY = "Location of ilastik installation";
-    public static final String ILASTIK_THRESHOLD = "Probability threshold for ilastik output";
-    public static final String ILASTIK_SMOOTHING = "Filter radius to smooth ilastik output";
+    public static final String ILASTIK_INPUT_CHANNEL = "Select Channel to Use in ilastik Output";
+    public static final String ILASTIK_DIRECTORY = "Location of ilastik Installation";
+    public static final String ILASTIK_THRESHOLD = "Probability Threshold for ilastik Output";
+    public static final String ILASTIK_SMOOTHING = "Filter Radius to Smooth ilastik Output";
     public static final String BLOB_CHAN_MAXIMA_DETECT_STARDIST = "StarDist (beta) for Channel ";
     public static final String BLOB_CHAN_STARDIST_OVERLAP_THRESH = "StarDist Overlap Threshold for Channel ";
     public static final String BLOB_CHAN_STARDIST_PROB_THRESH = "StarDist Probability Threshold for Channel ";
@@ -338,16 +338,22 @@ public class GianiDefaultParams extends Properties {
     public static void updateDeprecatedProps(Properties props) {
         HashMap<String, String> map = DeprecatedProps.getDepMap();
         for (String propName : props.stringPropertyNames()) {
+            // Several deprecated names can be prefixes of one another (a name
+            // and its older "(µm)" form), so use the longest match; the first
+            // in HashMap order would give e.g. "Approximate Nuclear Radius (µm)".
+            Map.Entry<String, String> best = null;
             for (Map.Entry<String, String> entry : map.entrySet()) {
-                String deprecatedName = entry.getKey();
-                if (propName.startsWith(deprecatedName)) {
-                    String updatedPropName = propName.replace(deprecatedName, entry.getValue());
-                    if (!props.containsKey(updatedPropName)) {
-                        props.setProperty(updatedPropName, props.getProperty(propName));
-                    }
-                    props.remove(propName);
-                    break;
+                if (propName.startsWith(entry.getKey())
+                        && (best == null || entry.getKey().length() > best.getKey().length())) {
+                    best = entry;
                 }
+            }
+            if (best != null) {
+                String updatedPropName = propName.replace(best.getKey(), best.getValue());
+                if (!props.containsKey(updatedPropName)) {
+                    props.setProperty(updatedPropName, props.getProperty(propName));
+                }
+                props.remove(propName);
             }
         }
     }
