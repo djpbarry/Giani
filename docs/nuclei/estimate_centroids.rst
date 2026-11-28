@@ -29,9 +29,9 @@ fast and pretty universally applicable.
 Parameters
 ----------
 
--  **Nuclear Radius for Simple Centroid Detection:** this is the
+-  **Approximate Nuclear Radius:** this is the
    approximate radius of the nuclei in microns.
--  **Quality of Simple Nuclear Centroid Detections:** effectively a
+-  **Simple Detection Threshold:** effectively a
    noise threshold - blobs detected with a strength below this tolerance
    value will be removed. Increasing this value will result in fewer
    blobs detected. An appropriate value for this threshold depends
@@ -72,9 +72,9 @@ calculate them, it may fail to detect small objects.
 Parameters
 ----------
 
--  **Minimum Nuclear Radius for Advanced Centroid Detection:** this is
+-  **Minimum Nuclear Radius:** this is
    the approximate minimum radius of nuclei in microns.
--  **Quality of Advanced Nuclear Centroid Detections:** similar to the
+-  **Advanced Detection Threshold:** similar to the
    threshold for the simple detector, this is effectively a noise
    threshold. In theory, it can be set to zero, but in practice, a small
    non-zero value (0.001 - 0.01) is needed to remove spurious background
@@ -130,18 +130,18 @@ new feature and is still not quite optimised!
 Parameters
 ----------
 
--  **Location of ilastik installation:** The path to your ilastik
+-  **Location of ilastik Installation:** The path to your ilastik
    installation
 -  **Location of ilastik project file:** The path to your ilastik
    project file (.ilp) that defines a trained pixel classifier workflow
--  **Select channel to use in ilastik output:** The ilastik pixel
+-  **Select Channel to Use in ilastik Output:** The ilastik pixel
    classifier will produce a multi-channel output image, with each
    channel corresponding to a particular class in the classifier. Select
    the channel that corresponds to the nuclear detections.
--  **Filter radius to smooth ilastik output:** It may be desirable to
+-  **Filter Radius to Smooth ilastik Output:** It may be desirable to
    smooth the output from the pixel classifier - specify a filter radius
    here to do so. A radius of 0 corresponds to no smoothing.
--  **Probability threshold for ilastik output:** The pixel values in the
+-  **Probability Threshold for ilastik Output:** The pixel values in the
    ilastik output range between 0 and 1, indicating the probability that
    a pixel corresponds to a nucleus. Specify a minimum probabilty value
    here which must be met in order for a pixel to be considered part of

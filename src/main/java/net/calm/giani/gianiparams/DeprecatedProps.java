@@ -55,6 +55,17 @@ public class DeprecatedProps {
     public static final String FOCI_MAXIMA_DETECT_FILTER_RAD = String.format("Filter Radius (%cm) for EDM Detector for Channel ", IJ.micronSymbol);
     public static final String TRACK_TIMELAPSE = "Track Timelapse";
     public static final String TRACK_MAX_FRAME_GAP = "Max Frame Gap";
+    // Names used up to 3.15.1, renamed in 3.16.0 (I3 Step 4, group 1).
+    public static final String BLOB_NUC_RAD_LABEL_3_15 = "Nuclear Radius for Simple Centroid Detection";
+    public static final String BLOB_NUC_NOISE_TOL_LABEL_3_15 = "Quality of Simple Nuclear Centroid Detections";
+    public static final String NUC_MAXIMA_DETECT_HESSIAN_THRESH_3_15 = "Quality of Advanced Nuclear Centroid Detections";
+    public static final String NUC_MAXIMA_DETECT_HESSIAN_START_SCALE_3_15 = "Minimum Nuclear Radius for Advanced Centroid Detection";
+    public static final String NUC_TOP_HAT_DOWNSIZE_FACTOR_LABEL_3_15 = "Downsizing Factor for Top Hat Filter for Nuclear Channel";
+    public static final String LOCALISE_SPOTS_3_15 = "Localise Spots";
+    public static final String ILASTIK_INPUT_CHANNEL_3_15 = "Select channel to use in ilastik output";
+    public static final String ILASTIK_DIRECTORY_3_15 = "Location of ilastik installation";
+    public static final String ILASTIK_THRESHOLD_3_15 = "Probability threshold for ilastik output";
+    public static final String ILASTIK_SMOOTHING_3_15 = "Filter radius to smooth ilastik output";
 
     protected static HashMap<String, String> getDepMap() {
         HashMap<String, String> map = new HashMap<>();
@@ -79,6 +90,16 @@ public class DeprecatedProps {
         map.put(DeprecatedProps.NUC_MAXIMA_DETECT_HESSIAN_START_SCALE, GianiDefaultParams.NUC_MAXIMA_DETECT_HESSIAN_START_SCALE);
         map.put(DeprecatedProps.TRACK_TIMELAPSE, GianiDefaultParams.PROCESS_ALL_TIMEPOINTS);
         map.put(DeprecatedProps.TRACK_MAX_FRAME_GAP, GianiDefaultParams.TRACK_MAX_FRAME_GAP);
+        map.put(DeprecatedProps.BLOB_NUC_RAD_LABEL_3_15, GianiDefaultParams.BLOB_NUC_RAD_LABEL);
+        map.put(DeprecatedProps.BLOB_NUC_NOISE_TOL_LABEL_3_15, GianiDefaultParams.BLOB_NUC_NOISE_TOL_LABEL);
+        map.put(DeprecatedProps.NUC_MAXIMA_DETECT_HESSIAN_THRESH_3_15, GianiDefaultParams.NUC_MAXIMA_DETECT_HESSIAN_THRESH);
+        map.put(DeprecatedProps.NUC_MAXIMA_DETECT_HESSIAN_START_SCALE_3_15, GianiDefaultParams.NUC_MAXIMA_DETECT_HESSIAN_START_SCALE);
+        map.put(DeprecatedProps.NUC_TOP_HAT_DOWNSIZE_FACTOR_LABEL_3_15, GianiDefaultParams.NUC_TOP_HAT_DOWNSIZE_FACTOR_LABEL);
+        map.put(DeprecatedProps.LOCALISE_SPOTS_3_15, GianiDefaultParams.LOCALISE_SPOTS);
+        map.put(DeprecatedProps.ILASTIK_INPUT_CHANNEL_3_15, GianiDefaultParams.ILASTIK_INPUT_CHANNEL);
+        map.put(DeprecatedProps.ILASTIK_DIRECTORY_3_15, GianiDefaultParams.ILASTIK_DIRECTORY);
+        map.put(DeprecatedProps.ILASTIK_THRESHOLD_3_15, GianiDefaultParams.ILASTIK_THRESHOLD);
+        map.put(DeprecatedProps.ILASTIK_SMOOTHING_3_15, GianiDefaultParams.ILASTIK_SMOOTHING);
         return map;
     }
 

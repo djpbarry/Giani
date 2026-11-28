@@ -1115,9 +1115,21 @@ as a key). Add `*_TITLE` constants alongside the others in
 `MeasurementPanel` and `SelectInputPanel` grids will need a new top row.
 
 **Step 4 — Parameter renames (each needs a `DeprecatedProps` entry).**
-**Scope not yet decided** (2026-11-28): Dave confirmed several current names
-are confusing and should change, and asked for the candidates to be written up
-before choosing. Rows marked *(added 2026-11-28)* are new candidates.
+
+**Status (2026-11-28):** Dave scoped this release to the plain label renames
+(rows 1–5 and the ilastik row), ✔ done in 3.16.0. One departure: the simple and
+advanced nuclear thresholds became *Simple Detection Threshold* / *Advanced
+Detection Threshold*, not one shared "Detection Threshold", because the label is
+the key and the two controls would overwrite each other. The separation dropdown,
+the detection-method option strings and the per-channel spot labels are deferred
+to a later release.
+
+The three rows marked *(added 2026-11-28)* — the two look-alike nuclear channel
+choices, "Select Channels to Measure", and the "blob"/"spot" wording — were
+written up on one machine (3.15.2) while 3.16.0 was being implemented on another;
+the two met in a merge (3.16.1). They are **not in 3.16.0 and not yet scoped**:
+Dave confirmed the current names are confusing, so decide whether they join the
+next group of plain renames.
 
 | Current key / label | Proposed |
 |---|---|
@@ -1135,8 +1147,10 @@ before choosing. Rows marked *(added 2026-11-28)* are new candidates.
 
 **Suggested split (2026-11-28):**
 
-- **4a — plain renames:** every row above except the two control redesigns.
-  Each is a key rename plus a `DeprecatedProps` entry; the 3.14.3 migration
+- **4a — plain renames:** every row above except the two control redesigns
+  (the first group is done in 3.16.0; what remains is the three *added* rows and
+  the per-channel spot labels). Each is a key rename plus a `DeprecatedProps`
+  entry; the 3.14.3 migration
   semantics (old key removed, current name wins) make these safe, and
   `noCurrentKeyStartsWithADeprecatedName` must stay green, so no new name may
   extend an old one. Update `GIANIParamInfos` tooltips, the user docs, and any
@@ -1581,8 +1595,9 @@ with no new features.
 Within M7: I1 is done bar the motion-model / `Track Spots` tunings; I2 is done
 bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
-leaving Step 3b (titles for the four untitled panels, display-only) and Step 4
-(parameter renames, split into 4a plain renames and 4b control redesigns —
-scope still to be decided before release, since it touches every saved
-`properties.xml`). The deferred items under "Known
+and the first group of Step 4 renames landed in 3.16.0. Left: Step 3b (titles
+for the four untitled panels, display-only) and the rest of Step 4 — the three
+rename candidates added on 2026-11-28 (not yet scoped), the separation dropdown,
+the detection-method strings and the per-channel spot labels (deferred). Step 4
+touches every saved `properties.xml`. The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.

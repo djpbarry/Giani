@@ -23,8 +23,7 @@ next step, the aim of which is complete segmentation of the nuclei.
 
 However, for large radii, this process can take a long time to run. It
 is therefore advisable to scale down the image prior to background
-subtraction, specified using the parameter *Downsizing Factor for Top Hat
-Filter for Nuclear Channel* - a value of 1 equates to no downsizing. There
+subtraction, specified using the parameter *Downsampling Factor (speed-up)* - a value of 1 equates to no downsizing. There
 will be a trade off in terms of accuracy, but this slight reduction in
 output quality comes with the benefit of a substantial reduction in
 execution time.
