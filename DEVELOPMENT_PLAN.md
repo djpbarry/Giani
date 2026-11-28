@@ -1094,8 +1094,16 @@ change the constants, not the call sites; and check
 `FOCI_CENTROID_LOCALISATION_TITLE`, which appears in `DeprecatedProps` (may
 double as a key) before renaming it.
 
-**Step 3b — Titles for the four untitled panels (planned 2026-11-28, not
-started).** Spotted in the 3.15.0 live test: the Tracking panel has no title.
+**Step 3b — Titles for the four untitled panels. ✔ Done (2026-11-28, 3.17.0)**
+with the four titles below, plus three rewordings agreed the same day so the
+wizard reads consistently: *Find Nuclei* → **Detect Nuclear Centres** (it places
+one seed per nucleus, which *Segment Nuclei* then outlines), *Remove Background
+(Nuclear Channel)* → **Remove Background in Nuclear Channel** (parallel with the
+other channel titles, no parentheses), and *Find Spots in Channel N* → **Detect
+Spots in Channel N** (matching the "Detect" wording of the labels inside the
+panels, which cannot change without key renames). The headings are added by
+`PanelTitle.addTo`, which shifts the existing rows down. Not yet seen in Fiji.
+Original plan, spotted in the 3.15.0 live test: the Tracking panel has no title.
 Only the six pipeline-step panels (`FilteringPanel`, `MaximaFinderPanel`,
 `SegmentationPanel`, `TopHatFilterPanel`) show the bold `TITLE_FONT` heading;
 `TrackingPanel` (hand-written without one), `SelectInputPanel`,
@@ -1595,9 +1603,10 @@ with no new features.
 Within M7: I1 is done bar the motion-model / `Track Spots` tunings; I2 is done
 bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
-and the first group of Step 4 renames landed in 3.16.0. Left: Step 3b (titles
-for the four untitled panels, display-only) and the rest of Step 4 — the three
-rename candidates added on 2026-11-28 (not yet scoped), the separation dropdown,
-the detection-method strings and the per-channel spot labels (deferred). Step 4
+the first group of Step 4 renames landed in 3.16.0, and Step 3b (titles for the
+four untitled panels, plus three rewordings) in 3.17.0. Left: the rest of Step 4 —
+the three rename candidates added on 2026-11-28 (not yet scoped), the separation
+dropdown, the detection-method strings and the per-channel spot labels
+(deferred). Step 4
 touches every saved `properties.xml`. The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.

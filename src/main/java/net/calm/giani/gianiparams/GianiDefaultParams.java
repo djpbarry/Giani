@@ -97,12 +97,21 @@ public class GianiDefaultParams extends Properties {
     public static final String APP_TITLE = "GIANI";
     public static final String TITLE = getTitleWithVersion();
     public static final String NUC_GAUSS_FILTER_TITLE = "Smooth Nuclear Channel";
-    public static final String NUC_CENTROID_LOCALISATION_TITLE = "Find Nuclei";
-    public static final String NUC_TOP_HAT_TITLE = "Remove Background (Nuclear Channel)";
+    public static final String NUC_CENTROID_LOCALISATION_TITLE = "Detect Nuclear Centres";
+    public static final String NUC_TOP_HAT_TITLE = "Remove Background in Nuclear Channel";
     public static final String NUC_SEG_TITLE = "Segment Nuclei";
     public static final String CELL_GAUSS_FILTER_TITLE = "Smooth Cell Channel";
     public static final String CELL_SEG_TITLE = "Segment Cells";
-    public static final String FOCI_CENTROID_LOCALISATION_TITLE = "Find Spots in Channel ";
+    public static final String FOCI_CENTROID_LOCALISATION_TITLE = "Detect Spots in Channel ";
+    /*
+     * Headings of the panels that had none (I3 Step 3b). Like the other *_TITLE
+     * constants these are display text only: each is shown by a JLabel that does
+     * not setLabelFor a control, so PropertyExtractor never reads it as a key.
+     */
+    public static final String SELECT_INPUT_TITLE = "Select Input";
+    public static final String TRACKING_TITLE = "Timelapse and Tracking";
+    public static final String MEASURE_TITLE = "Measure";
+    public static final String RUN_TITLE = "Ready to Run";
     public static final String LOAD_PARAMETERS = "Load Parameters";
     public static final Font TITLE_FONT = new java.awt.Font("Segoe UI Semibold", 1, 14);
     public static final String UNITS = "Units";

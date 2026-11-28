@@ -156,6 +156,8 @@ public class TrackingPanel extends LayerPanel implements Updateable {
         timepointsModeCombo.addActionListener(e -> syncEnabledState());
         linkingModeCombo.addActionListener(e -> syncEnabledState());
 
+        PanelTitle.addTo(this, GianiDefaultParams.TRACKING_TITLE);
+
         readFromProps();
     }
 

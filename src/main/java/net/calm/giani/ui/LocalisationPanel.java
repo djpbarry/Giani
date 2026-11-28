@@ -81,6 +81,8 @@ public class LocalisationPanel extends LayerPanel {
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.weighty = 1.0;
         add(jLabel1, gridBagConstraints);
+
+        PanelTitle.addTo(this, net.calm.giani.gianiparams.GianiDefaultParams.RUN_TITLE);
     }
 
     protected void setToolTips() {}

@@ -270,6 +270,8 @@ public class SelectInputPanel extends LayerPanel {
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
         add(helpButton, gridBagConstraints);
+
+        PanelTitle.addTo(this, net.calm.giani.gianiparams.GianiDefaultParams.SELECT_INPUT_TITLE);
     }
 
     protected void setToolTips() {

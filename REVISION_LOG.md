@@ -2503,3 +2503,49 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   filter. `./mvnw clean test` — **152/152, 0 skipped**. Version `3.16.4` →
   `3.16.5` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`,
   and `AGENTS.md`.
+
+## 2026-11-28 — I3 Step 3b: headings for the four untitled panels, three titles reworded (3.17.0)
+
+- **Headings added** to `SelectInputPanel` (*Select Input*), `TrackingPanel`
+  (*Timelapse and Tracking*), `MeasurementPanel` (*Measure*) and `LocalisationPanel`
+  (*Ready to Run*; this is the colocalisation step, whose only content is "All
+  parameters set - click Run!"). Each is a centred `TITLE_FONT` label in a new
+  `*_TITLE` constant, like the other panels' headings.
+- **Layout:** those panels use explicit `gridy` values throughout, so rather than
+  renumber dozens of constraints by hand, a small helper, `PanelTitle.addTo`,
+  moves every existing row down one and adds the heading as row 0, spanning all
+  columns, with the same insets and weights as the existing headings.
+- **Three titles reworded**, after Dave asked whether other titles should change
+  too: *Find Nuclei* → **Detect Nuclear Centres** (it places one seed per
+  nucleus, which *Segment Nuclei* outlines; the two read as the same step),
+  *Remove Background (Nuclear Channel)* → **Remove Background in Nuclear
+  Channel** (parallel with *Smooth Nuclear Channel*, no parentheses), and *Find
+  Spots in Channel N* → **Detect Spots in Channel N**. "Detect" matches the labels
+  inside those panels (*Detect Spots*, *Detection Method*, *Choose a Method to
+  Detect Nuclei*), which cannot change without key renames, so the titles moved
+  rather than the labels.
+- **Checked before changing:** none of the title strings are keys in a saved
+  `properties.xml` (the 3.16.4 output's matches were other labels), the tests
+  reference the constants rather than the text, and no user doc or README names a
+  panel title. The new spot title equals the real key `Detect Spots in Channel N`;
+  harmless, since the title labels nothing, and it makes the old inert
+  `DeprecatedProps` mapping for the 2021 spot title point at that key instead
+  (guarded by `containsKey`; no such old key is in the 3.16.4 output, the only
+  saved file checked).
+- **Tests (6 new):** `PanelTitlesTest` pins the agreed wording, that every title
+  is distinct, that each panel shows its heading in the shared style, that the
+  heading is the top row and alone in it, that existing rows keep their order below
+  it (measurement panel: label, list, toggle, preview at rows 1-4), and that no
+  title is collected as a parameter. Written first: red for the missing
+  constants/headings. Two mutations, both caught and reverted (`grep MUTATION src`
+  empty): skipping the row shift fails the top-row and row-order tests; making the
+  heading label a text field fails the key test with `the title became a parameter
+  key ... <Select Input>`, which is the failure the design guards against.
+- **Not checked:** how the headings look in the wizard (fit, spacing): the panels
+  were built headless only. The screenshots in the user docs still show older
+  panels.
+- Docs: no user-doc change needed. `AGENTS.md` records the rule (titles are never
+  keys, `PanelTitle`, the matching-text caveat) and `DEVELOPMENT_PLAN.md` marks
+  Step 3b done. `./mvnw clean test` — **158/158, 0 skipped**. Version `3.16.5` →
+  `3.17.0` (`feat`: user-visible), kept in sync across `pom.xml`, `CITATION.cff`,
+  `docs/conf.py`, and `AGENTS.md`.

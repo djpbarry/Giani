@@ -164,6 +164,8 @@ public class MeasurementPanel extends LayerPanel implements Updateable {
         gridBagConstraints.weighty = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(10, 10, 10, 10);
         add(helpButton, gridBagConstraints);
+
+        PanelTitle.addTo(this, GianiDefaultParams.MEASURE_TITLE);
     }
 
     protected void setToolTips() {
