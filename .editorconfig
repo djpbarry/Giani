@@ -1,0 +1,10 @@
+# EditorConfig: https://editorconfig.org
+#
+# Only the character encoding is set here. Every text file in this repository
+# is UTF-8 without a byte-order mark ("utf-8" below means no BOM; the BOM
+# variant is "utf-8-bom"). RepositoryEncodingTest enforces it. Line endings and
+# indentation are deliberately left alone.
+root = true
+
+[*]
+charset = utf-8
