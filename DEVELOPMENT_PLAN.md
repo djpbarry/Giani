@@ -466,8 +466,8 @@ Steps:
    Grey Level Thresholding preview); (b) ~~verify how the macro extension is
    activated~~ — answered 2026-11-29: it could not be; fixed in 3.19.0 with the
    `GIANI Macro Extensions` command, and `docs/cluster/index.rst` now gives the
-   real activation line and `Ext.<function>` names (a narrower TODO remains to
-   run the example in Fiji).
+   real activation line and `Ext.<function>` names; the example was run in Fiji
+   on 2026-11-29 and its output-folder behaviour is now documented (3.19.1).
 4. **Repoint ReadTheDocs** from `djpbarry/giani-docs` to `djpbarry/Giani`
    (one-time RTD dashboard action). Done 2026-10-16; the `development` build
    succeeds at https://giani-docs.readthedocs.io/en/development/.
@@ -1465,7 +1465,9 @@ Found during the docs content review (2026-11-03):
   own disabling. Probe: toggle off → radius field disabled; after `update()` →
   enabled. The stored value is unaffected and the filter still does not run, so
   only the display is misleading.
-- **✔ Fixed 2026-11-29 (3.19.0), pending a live macro run in Fiji.** Confirmed
+- **✔ Fixed 2026-11-29 (3.19.0); live-tested in Fiji the same day** (activation,
+  `Ext.getPropertyList`, `Ext.setProperty` with a renamed key; a full `Ext.run()`
+  exposed the missing-output-folder bug fixed in 3.19.1). Confirmed
   broken by reading CALM's `GIANI_Macro_Extensions`, the `PlugIn` that used to
   register the extension: ported as `GIANIMacroExtensions`
   (`Plugins > GIANI > GIANI Macro Extensions`), with `PluginsConfigTest`

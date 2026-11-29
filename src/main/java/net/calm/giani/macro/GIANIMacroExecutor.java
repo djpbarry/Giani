@@ -24,6 +24,10 @@ import net.calm.giani.gianiparams.GianiDefaultParams;
 import net.calm.iaclasslibrary.UtilClasses.GenUtils;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
 import java.util.Properties;
 
 /**
@@ -86,7 +90,59 @@ public class GIANIMacroExecutor implements MacroExtension {
     }
 
     void run() {
+        if (!prepareOutputDirectory(props)) {
+            return;
+        }
         (new GIANI()).run(props);
+    }
+
+    /**
+     * Makes sure the run has somewhere to write. The wizard and the command line
+     * choose and create the output folder via
+     * {@link GianiDefaultParams#setOutputDirectory}; {@code Ext.run()} used the
+     * "Output Directory" value as given, so a folder that did not exist made every
+     * output fail to save (found in the 3.19.0 live test), and a blank value wrote
+     * into Fiji's working directory.
+     * <ul>
+     * <li>Blank: use the wizard's default, a new {@code <TITLE>_Output} folder
+     * beside the input (numbered if one exists already).</li>
+     * <li>Set but missing: create it, including parent folders.</li>
+     * </ul>
+     * Each case is logged.
+     *
+     * @return {@code false} if no usable output folder could be set up (the
+     * reason is logged), in which case the run should not start
+     */
+    static boolean prepareOutputDirectory(Properties props) {
+        String output = props.getProperty(GianiDefaultParams.OUTPUT_DIR_LABEL);
+        if (output == null || output.isBlank()) {
+            if (!GianiDefaultParams.setOutputDirectory(props, null, props.getProperty(GianiDefaultParams.INPUT_DIR_LABEL))) {
+                IJ.log("ERROR: GIANI could not create a default output directory beside the input; set one with "
+                        + "Ext.setProperty(\"" + GianiDefaultParams.OUTPUT_DIR_LABEL + "\", path).");
+                return false;
+            }
+            IJ.log(String.format("GIANI: no \"%s\" was set; writing results to %s",
+                    GianiDefaultParams.OUTPUT_DIR_LABEL, props.getProperty(GianiDefaultParams.OUTPUT_DIR_LABEL)));
+            return true;
+        }
+        Path dir;
+        try {
+            dir = Path.of(output);
+        } catch (InvalidPathException e) {
+            IJ.log(String.format("ERROR: GIANI output directory \"%s\" is not a valid path: %s", output, e.getMessage()));
+            return false;
+        }
+        if (Files.isDirectory(dir)) {
+            return true;
+        }
+        try {
+            Files.createDirectories(dir);
+        } catch (IOException e) {
+            IJ.log(String.format("ERROR: GIANI could not create output directory %s: %s", dir.toAbsolutePath(), e));
+            return false;
+        }
+        IJ.log(String.format("GIANI: created output directory %s", dir.toAbsolutePath()));
+        return true;
     }
 
     /**

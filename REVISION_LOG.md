@@ -2803,3 +2803,55 @@ right. Output `test_data/single_timepoint/GIANI-3.18.1_Output`, checked:
 - `./mvnw clean test` → **178/178, 0 skipped** (175 + 3). Version bumped `3.18.1`
   → `3.19.0` (`feat`: new user-visible command), kept in sync across `pom.xml`,
   `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-29 — 3.19.0 macro live test; `Ext.run()` now creates its output folder (3.19.1)
+
+**Live test** (this machine's Fiji, 3.19.0 installed with `bin\install-to-fiji.cmd`;
+the installed jar was checked to contain `GIANIMacroExtensions` and the new
+`plugins.config`):
+
+- `Plugins > GIANI` showed both commands, and Dave reported everything looked right.
+- A macro starting with `run("GIANI Macro Extensions");` worked:
+  `Ext.getPropertyList()` returned every current parameter name, including the
+  3.18.0 renames, and `Ext.setProperty("Localise Spots", "true")` logged
+  `GIANI: parameter "Localise Spots" has been renamed "Detect Spots"; setting
+  "Detect Spots". Please update your macro.` The extension is usable for the first
+  time since CALM was retired.
+- A second macro without the `run(...)` line failed with "Unrecognized Ext
+  function": ImageJ registers an extension only for the running macro. Not a bug;
+  the docs now say every macro must start with that line.
+- The full docs example (`Ext.loadPropertiesFile`, input and output set, `Ext.run()`)
+  ran the whole pipeline, then failed to save every output with
+  `FileNotFoundException`, because the output folder it named did not exist. The
+  run correctly ended `FAILED … one or more results CSV files could not be saved`
+  (3.14.11). No spots CSV was attempted because the colocalise stage writes
+  `spot_summary_data.csv` (`MultiThreadedColocalise.saveData`, line 234) before
+  measuring individual spots, and that save threw first (stack trace supplied by
+  Dave; the log had no "Measuring geometry of …Spot…" lines).
+
+**Fix.** The wizard and the command line create their output folder through
+`GianiDefaultParams.setOutputDirectory`; `Ext.run()` called `GIANI.run(props)`
+directly and used "Output Directory" as given. New
+`GIANIMacroExecutor.prepareOutputDirectory`, run before the pipeline (agreed with
+Dave):
+
+- set but missing → created, with parents, and logged;
+- blank → the wizard's default (`setOutputDirectory`: a new `<TITLE>_Output` folder
+  beside the input, numbered if one exists), logged; previously a blank value would
+  have written into Fiji's working directory;
+- not a valid path, or not creatable (e.g. a file in the way) → `ERROR:` logged and
+  the run does not start.
+
+- **Tests:** `GIANIMacroOutputDirectoryTest` (4): missing folder created with
+  parents and used as given; existing folder used untouched; a file in the way
+  refused; blank gets a created default folder beside the input, named after the
+  title.
+- **Docs:** `docs/cluster/index.rst` now says every macro must start with the
+  `run(...)` line and how the output folder is handled (the TODO is gone);
+  `AGENTS.md` notes the per-macro registration and the output-folder rule for any
+  entry point that calls `GIANI.run` directly; `DEVELOPMENT_PLAN.md` marks the
+  macro-extension issue live-tested.
+- **Not re-checked in Fiji:** the fixed `Ext.run()` (needs 3.19.1 installed).
+- `./mvnw clean test` → **182/182, 0 skipped** (178 + 4). Version bumped `3.19.0` →
+  `3.19.1` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`,
+  and `AGENTS.md`.

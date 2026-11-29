@@ -38,7 +38,7 @@ lineage-tracking).
 GIANI (General Image Analysis of Nuclei-containing Images) is a [FIJI/ImageJ](https://imagej.net/software/fiji/) plugin for batch analysis of 3D (and 4D) microscopy images: it reads proprietary image formats, segments nuclei and cells, measures morphology/fluorescence intensity, and optionally tracks lineages across time.
 
 - **Language/toolchain:** Java 21, Maven, Swing (hand-maintained; originally NetBeans-designed), built as an ImageJ/Fiji plugin.
-- **Group/artifact:** `net.calm:giani`, version `3.19.0`.
+- **Group/artifact:** `net.calm:giani`, version `3.19.1`.
 - **Parent POM:** `org.scijava:pom-scijava:45.1.0` (SciJava build conventions).
 - **Core library dependency:** `com.github.djpbarry:IAClassLibrary:v2.5.0` (JitPack) provides the actual image-processing primitives (`MultiThreaded*` process classes, `BioFormatsImg`, `ProcessPipeline`, `PropertyWriter`, etc.). GIANI is mostly glue that wires these primitives into a pipeline and exposes UI/CLI/macro entry points.
 - **Transitive dependency:** `mcib3d-core` (via `IAClassLibrary`) provides `mcib3d.geom.Objects3DPopulation`/`Object3D`, the segmentation-result container threaded through the pipeline.
@@ -200,8 +200,9 @@ src/main/resources/plugins.config     Fiji plugin config (registers the GUI + ma
   `PluginsConfigTest` checks this, and that the two labels stay as they are, since
   macros use them in `run("…")`.
 - **Macro extension.** An ImageJ macro extension must be registered from inside the
-  running macro by a `PlugIn` that calls `Functions.registerExtensions(...)`. So a
-  macro starts with `run("GIANI Macro Extensions");`, which makes
+  running macro by a `PlugIn` that calls `Functions.registerExtensions(...)`, and the
+  registration lasts only for that macro. So *every* macro starts with
+  `run("GIANI Macro Extensions");`, which makes
   `GIANIMacroExtensions` register a `GIANIMacroExecutor`; the macro can then call
   `Ext.loadPropertiesFile(path)`, `Ext.setProperty(name, value)`,
   `Ext.getPropertyList()` and `Ext.run()` (ImageJ extension functions are `Ext.<name>`;
@@ -211,6 +212,14 @@ src/main/resources/plugins.config     Fiji plugin config (registers the GUI + ma
   could never be registered and the docs gave the wrong `Ext.GIANI.<function>`
   names; the registering class was CALM's `GIANI_Macro_Extensions`, lost when CALM
   was retired.
+- **Output folder on the macro path.** The wizard and the command line choose and
+  create their output folder with `GianiDefaultParams.setOutputDirectory`; `Ext.run()`
+  calls `GIANI.run(props)` directly, so `GIANIMacroExecutor.prepareOutputDirectory`
+  does the equivalent first (3.19.1): it creates a missing "Output Directory"
+  (with parents), uses the wizard's default folder beside the input when it is
+  blank, and refuses to run (logged) if neither works. Before that, a missing folder
+  made every output fail to save at the very end of the run. Any new entry point
+  that calls `GIANI.run` directly needs the same.
 - The Swing GUI (`GIANIUI`) is launched from `GIANI.main()` (run the JAR with no
   arguments).
 

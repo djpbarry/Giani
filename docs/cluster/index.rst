@@ -65,7 +65,7 @@ and so on. The first column specifies the job number, which can be specified by 
 Running GIANI from an ImageJ macro
 ==================================
 
-GIANI can also be driven from the `ImageJ Macro Language <https://imagej.net/ij/developer/macro/macros.html>`__ via a macro extension. To enable it, start your macro with:
+GIANI can also be driven from the `ImageJ Macro Language <https://imagej.net/ij/developer/macro/macros.html>`__ via a macro extension. To enable it, start **every** macro that uses it with the following line (ImageJ enables an extension only for the macro that is running, so it is not enough to have run it once before):
 
 .. code-block:: javascript
 
@@ -88,5 +88,8 @@ For example, to apply a saved set of parameters to a different directory:
    Ext.setProperty("Output Directory", "/path/to/output");
    Ext.run();
 
-.. TODO(verify): run this example in FIJI (needs 3.19.0 or later) and check
-   whether the output directory must already exist.
+If the *Output Directory* you set does not exist yet, ``Ext.run()`` creates it
+(along with any missing parent folders). If you do not set an *Output
+Directory* at all, the results go to a new ``GIANI-X.Y.Z_Output`` folder beside
+the input, as when running from the wizard. The Log window says which folder was
+used.
