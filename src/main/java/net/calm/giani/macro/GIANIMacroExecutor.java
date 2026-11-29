@@ -89,12 +89,31 @@ public class GIANIMacroExecutor implements MacroExtension {
         (new GIANI()).run(props);
     }
 
+    /**
+     * Sets one parameter. A deprecated parameter name is translated to its
+     * current name (the same rule file loading uses), so a macro written
+     * before a rename still sets the parameter the pipeline reads, rather than
+     * a key nothing reads; a notice in the log names the new name.
+     */
     void setProperty(Object[] args) {
         if (!(args[0] instanceof String && args[1] instanceof String)) {
             invalidArguments();
             return;
         }
-        props.setProperty((String) args[0], (String) args[1]);
+        String requested = (String) args[0];
+        String name = GianiDefaultParams.currentName(requested);
+        if (!name.equals(requested)) {
+            IJ.log(String.format("GIANI: parameter \"%s\" has been renamed \"%s\"; setting \"%s\". Please update your macro.",
+                    requested, name, name));
+        }
+        props.setProperty(name, (String) args[1]);
+    }
+
+    /**
+     * The parameters this extension will run with. Package-private, for tests.
+     */
+    Properties getProperties() {
+        return props;
     }
 
     void invalidArguments() {

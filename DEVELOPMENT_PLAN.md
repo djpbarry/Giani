@@ -1159,7 +1159,9 @@ while scoping; confirm it when implementing. This reverses the 3.16.0 deferral
 of the per-channel spot labels; the two control redesigns (4b) stay deferred.
 
 **Also decided 2026-11-29: `Ext.GIANI.setProperty` must migrate deprecated
-names.** Today it stores whatever name it is given, so a macro written before a
+names. ✔ Done 2026-11-29 (3.17.3)** via the shared
+`GianiDefaultParams.currentName`; `GIANIMacroExecutorTest`. Original
+description: it stored whatever name it was given, so a macro written before a
 rename (e.g. `setProperty("Localise Spots", "true")`, renamed in 3.16.0) silently
 sets a key nothing reads: the setting is lost with no warning. Files loaded with
 `loadPropertiesFile` are migrated; single `setProperty` calls are not. Fix: map
@@ -1649,8 +1651,8 @@ bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 the first group of Step 4 renames landed in 3.16.0, and Step 3b (titles for the
 four untitled panels, plus three rewordings) in 3.17.0. Left for this release
 (scoped 2026-11-29): Step 4 group 2 (the channel and per-channel spot-label
-renames), the `Ext.GIANI.setProperty` migration fix, and splitting spot rows
-into their own CSV. Deferred to a later release: the separation dropdown and the
+renames) and splitting spot rows into their own CSV (the
+`Ext.GIANI.setProperty` migration fix landed in 3.17.3). Deferred to a later release: the separation dropdown and the
 detection-method strings (4b), and the Cell `Label` fix (IAClassLibrary). Step 4
 touches every saved `properties.xml`. The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.

@@ -2606,3 +2606,35 @@ output-format questions); **none implemented yet**.
   release; GIANI only documents that rows are identified by `Label` + `Time`.
 - Docs-only; no code change. Version bumped `3.17.1` → `3.17.2` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-29 — `Ext.GIANI.setProperty` accepts renamed parameters (3.17.3)
+
+- **Bug.** `GIANIMacroExecutor.setProperty` stored whatever name it was given.
+  File loading migrates deprecated names, but a single `setProperty` call did not,
+  so since 3.16.0 a macro using a renamed key (e.g.
+  `Ext.GIANI.setProperty("Localise Spots", "true")`) set a key nothing reads and
+  the setting was silently lost — here, spot detection stayed off.
+- **Fix.** The old-to-current name lookup (longest-prefix match over
+  `DeprecatedProps.getDepMap()`) is extracted from `updateDeprecatedProps` into a
+  public `GianiDefaultParams.currentName(String)`, so file loading and the macro
+  call share one rule. `setProperty` stores the value under the current name and,
+  when the name changed, logs
+  `GIANI: parameter "<old>" has been renamed "<new>"; setting "<new>". Please update your macro.`
+  The deprecated name is not stored, so it is never saved back. A package-private
+  `getProperties()` was added for the test. Unused `HashMap` import removed.
+- **Tests.** `GIANIMacroExecutorTest` (5), driven through `handleExtension` as a
+  macro is: deprecated name stored under its current name (and not under the old
+  one); current name unchanged; per-channel suffix kept; longest deprecated name
+  wins (the "(µm)" radius form); unrelated names unchanged. With `setProperty`
+  temporarily reverted to the old behaviour, the three deprecated-name tests
+  failed and the two pass-through tests passed; with the fix all pass. The
+  existing file-migration tests in `GianiDefaultParamsTest` still pass, so the
+  refactor did not change loading behaviour.
+- **Docs.** `docs/cluster/index.rst` (macro section) says old names are still
+  accepted with a note in the Log; `AGENTS.md` (deprecated migration) says any
+  path that sets a parameter by a caller-supplied name should use `currentName`.
+- **Not checked:** a real macro run in Fiji (the macro extension's activation in
+  Fiji is itself still unverified; see Known issues).
+- `./mvnw clean test` → **163/163, 0 skipped** (158 + 5). Version bumped
+  `3.17.2` → `3.17.3` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`,
+  `docs/conf.py`, and `AGENTS.md`.

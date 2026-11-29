@@ -66,7 +66,7 @@ Running GIANI from an ImageJ macro
 GIANI can also be driven from the `ImageJ Macro Language <https://imagej.net/ij/developer/macro/macros.html>`__ via a macro extension. The following functions are available:
 
 * ``Ext.GIANI.loadPropertiesFile(path)`` - load parameters from a ``properties.xml`` file.
-* ``Ext.GIANI.setProperty(name, value)`` - set a single parameter. ``name`` is the parameter's name as it appears in ``properties.xml`` (e.g. ``"Input Directory"``); ``value`` is always given as a string.
+* ``Ext.GIANI.setProperty(name, value)`` - set a single parameter. ``name`` is the parameter's name as it appears in ``properties.xml`` (e.g. ``"Input Directory"``); ``value`` is always given as a string. If a parameter has been renamed in a newer version of GIANI, its old name is still accepted: the value is stored under the new name and a note in the Log window gives the new name, so you can update your macro.
 * ``Ext.GIANI.getPropertyList()`` - returns a comma-separated list of all parameter names.
 * ``Ext.GIANI.run()`` - run the analysis with the current parameters.
 

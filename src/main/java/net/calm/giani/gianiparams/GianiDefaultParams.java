@@ -22,7 +22,6 @@ import net.calm.iaclasslibrary.UtilClasses.GenUtils;
 
 import java.awt.*;
 import java.io.File;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
 
@@ -363,25 +362,39 @@ public class GianiDefaultParams extends Properties {
      * @param props the parameters to update
      */
     public static void updateDeprecatedProps(Properties props) {
-        HashMap<String, String> map = DeprecatedProps.getDepMap();
         for (String propName : props.stringPropertyNames()) {
-            // Several deprecated names can be prefixes of one another (a name
-            // and its older "(µm)" form), so use the longest match; the first
-            // in HashMap order would give e.g. "Approximate Nuclear Radius (µm)".
-            Map.Entry<String, String> best = null;
-            for (Map.Entry<String, String> entry : map.entrySet()) {
-                if (propName.startsWith(entry.getKey())
-                        && (best == null || entry.getKey().length() > best.getKey().length())) {
-                    best = entry;
-                }
-            }
-            if (best != null) {
-                String updatedPropName = propName.replace(best.getKey(), best.getValue());
+            String updatedPropName = currentName(propName);
+            if (!updatedPropName.equals(propName)) {
                 if (!props.containsKey(updatedPropName)) {
                     props.setProperty(updatedPropName, props.getProperty(propName));
                 }
                 props.remove(propName);
             }
         }
+    }
+
+    /**
+     * Returns the current name for a parameter name, translating it if it is a
+     * deprecated name (or a per-channel name built on one), or returning it
+     * unchanged otherwise. This is the single rule shared by file loading
+     * ({@link #updateDeprecatedProps}) and the macro API
+     * ({@code Ext.GIANI.setProperty}), so a renamed parameter is accepted under
+     * its old name everywhere.
+     *
+     * @param propName a parameter name, possibly deprecated
+     * @return the current name for {@code propName}
+     */
+    public static String currentName(String propName) {
+        // Several deprecated names can be prefixes of one another (a name
+        // and its older "(µm)" form), so use the longest match; the first
+        // in HashMap order would give e.g. "Approximate Nuclear Radius (µm)".
+        Map.Entry<String, String> best = null;
+        for (Map.Entry<String, String> entry : DeprecatedProps.getDepMap().entrySet()) {
+            if (propName.startsWith(entry.getKey())
+                    && (best == null || entry.getKey().length() > best.getKey().length())) {
+                best = entry;
+            }
+        }
+        return best == null ? propName : propName.replace(best.getKey(), best.getValue());
     }
 }
