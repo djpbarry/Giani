@@ -1137,7 +1137,9 @@ choices, "Select Channels to Measure", and the "blob"/"spot" wording — were
 written up on one machine (3.15.2) while 3.16.0 was being implemented on another;
 the two met in a merge (3.16.1). They are not in 3.16.0.
 
-**Group 2 — scoped 2026-11-29 (Dave), not yet implemented.** All of the following
+**Group 2 — scoped 2026-11-29 (Dave). ✔ Done 2026-11-29 (3.18.0)**, exactly as
+tabled below (Dave confirmed the per-channel wording), with `DeprecatedProps`
+entries (`*_3_17`) and tests in `ParameterRenameMigrationTest`. All of the following
 go into this release as plain renames, each with a `DeprecatedProps` entry
 (names checked against current source on 2026-11-29; none collides with the
 migration prefix rule, but `noCurrentKeyStartsWithADeprecatedName` must stay
@@ -1650,9 +1652,9 @@ bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
 the first group of Step 4 renames landed in 3.16.0, and Step 3b (titles for the
 four untitled panels, plus three rewordings) in 3.17.0. Left for this release
-(scoped 2026-11-29): Step 4 group 2 (the channel and per-channel spot-label
-renames) and splitting spot rows into their own CSV (the
-`Ext.GIANI.setProperty` migration fix landed in 3.17.3). Deferred to a later release: the separation dropdown and the
+(scoped 2026-11-29): splitting spot rows into their own CSV (the
+`Ext.GIANI.setProperty` migration fix landed in 3.17.3 and the Step 4 group 2
+renames in 3.18.0). Deferred to a later release: the separation dropdown and the
 detection-method strings (4b), and the Cell `Label` fix (IAClassLibrary). Step 4
 touches every saved `properties.xml`. The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.

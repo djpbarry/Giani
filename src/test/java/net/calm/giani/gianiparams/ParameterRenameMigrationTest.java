@@ -23,9 +23,9 @@ import java.util.Properties;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * The 3.16.0 renames (I3 Step 4, group 1): every name a saved
- * {@code properties.xml} could hold must still land on the current name with
- * its value, and the old key must be gone.
+ * The 3.16.0 and 3.18.0 renames (I3 Step 4, groups 1 and 2): every name a
+ * saved {@code properties.xml} could hold must still land on the current name
+ * with its value, and the old key must be gone.
  */
 class ParameterRenameMigrationTest {
 
@@ -131,6 +131,58 @@ class ParameterRenameMigrationTest {
         GianiDefaultParams.updateDeprecatedProps(saved);
         assertEquals("true", saved.getProperty(GianiDefaultParams.LOCALISE_SPOTS));
         assertFalse(saved.containsKey("Localise Spots"));
+    }
+
+    // ---- 3.18.0 renames (I3 Step 4, group 2) ----
+
+    @Test
+    void group2CurrentLabelsAreThoseOnScreen() {
+        assertEquals("Channel for Finding Nuclei", GianiDefaultParams.BLOB_NUC_CHAN_SELECT_LABEL);
+        assertEquals("Channel for Segmenting Nuclei", GianiDefaultParams.NUC_SEG_CHAN_SELECT_LABEL);
+        assertEquals("Channel for Segmenting Cells", GianiDefaultParams.CELL_SEG_CHAN_SELECT_LABEL);
+        assertEquals("Channels to Measure", GianiDefaultParams.CHAN_FOR_MEASURE);
+        assertEquals("Choose a Method to Detect Spots in Channel ",
+                GianiDefaultParams.BLOB_CHAN_CENTROID_LOCALISATION_METHOD);
+        assertEquals("Grey Level Thresholding for Spots in Channel ", GianiDefaultParams.BLOB_CHAN_DETECT_THRESHOLD);
+        assertEquals("Threshold Method for Spot Detection for Channel ", GianiDefaultParams.BLOB_CHAN_SEG_THRESH_METHOD);
+    }
+
+    @Test
+    void migratesNamesUsedBy317() {
+        assertMoved("Nuclear Channel", GianiDefaultParams.BLOB_NUC_CHAN_SELECT_LABEL);
+        assertMoved("Channel for Nuclear Segmentation", GianiDefaultParams.NUC_SEG_CHAN_SELECT_LABEL);
+        assertMoved("Channel for Cell Segmentation", GianiDefaultParams.CELL_SEG_CHAN_SELECT_LABEL);
+        assertMoved("Select Channels to Measure", GianiDefaultParams.CHAN_FOR_MEASURE);
+    }
+
+    @Test
+    void migratesPerChannelSpotNamesUsedBy317() {
+        assertMoved("Choose a Method to Detect Blobs in Channel 0",
+                GianiDefaultParams.BLOB_CHAN_CENTROID_LOCALISATION_METHOD + "0");
+        assertMoved("Grey Level Thresholding for Blobs in Channel 4",
+                GianiDefaultParams.BLOB_CHAN_DETECT_THRESHOLD + "4");
+        assertMoved("Threshold Method for Blob Detection for Channel 9",
+                GianiDefaultParams.BLOB_CHAN_SEG_THRESH_METHOD + "9");
+    }
+
+    /**
+     * The old key {@code "Nuclear Channel"} also appears inside current keys
+     * such as {@code "Filter Radius for Nuclear Channel"}. Migration matches
+     * deprecated names only at the start of a key, so those must be left
+     * alone.
+     */
+    @Test
+    void oldNuclearChannelKeyDoesNotTouchKeysThatMerelyContainIt() {
+        Properties saved = new Properties();
+        saved.setProperty("Nuclear Channel", "1");
+        saved.setProperty(GianiDefaultParams.NUC_FILT_RAD_LABEL, "2.0");
+        saved.setProperty(GianiDefaultParams.NUC_TOP_HAT_FILT_RAD_LABEL, "10.0");
+        GianiDefaultParams.updateDeprecatedProps(saved);
+
+        assertEquals("1", saved.getProperty(GianiDefaultParams.BLOB_NUC_CHAN_SELECT_LABEL));
+        assertEquals("2.0", saved.getProperty("Filter Radius for Nuclear Channel"));
+        assertEquals("10.0", saved.getProperty("Top Hat Filter Radius for Nuclear Channel"));
+        assertEquals(3, saved.size());
     }
 
     /**

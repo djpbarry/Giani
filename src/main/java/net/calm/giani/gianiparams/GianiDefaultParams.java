@@ -41,7 +41,7 @@ public class GianiDefaultParams extends Properties {
     public static final String SERIES_SELECT_LABEL = "Preview Series";
     public static final String INPUT_FILE_LABEL = "Preview File";
     public static final String PREVIEW_CHAN_SELECT_LABEL = "Preview Channel";
-    public static final String BLOB_NUC_CHAN_SELECT_LABEL = "Nuclear Channel";
+    public static final String BLOB_NUC_CHAN_SELECT_LABEL = "Channel for Finding Nuclei";
     public static final String BLOB_CHAN_SELECT_LABEL = "Detect Spots in Channel ";
     public static final String NUC_FILT_RAD_LABEL = "Filter Radius for Nuclear Channel";
     public static final String NUC_TOP_HAT_FILT_RAD_LABEL = "Top Hat Filter Radius for Nuclear Channel";
@@ -51,11 +51,11 @@ public class GianiDefaultParams extends Properties {
     public static final String BLOB_CHAN_NOISE_TOL_LABEL = "Quality of Simple Spot Detections in Channel ";
     public static final String BLOB_CHAN_RAD_LABEL = "Radius for Simple Spot Detection in Channel ";
     public static final String NUC_SEG_THRESH_LABEL = "Threshold Method for Nuclear Segmentation";
-    public static final String NUC_SEG_CHAN_SELECT_LABEL = "Channel for Nuclear Segmentation";
+    public static final String NUC_SEG_CHAN_SELECT_LABEL = "Channel for Segmenting Nuclei";
     public static final String CELL_FILT_RAD_LABEL = "Filter Radius for Cell Channel";
     public static final String CELL_SEG_THRESH_LABEL = "Threshold Method for Cell Segmentation";
-    public static final String CELL_SEG_CHAN_SELECT_LABEL = "Channel for Cell Segmentation";
-    public static final String CHAN_FOR_MEASURE = "Select Channels to Measure";
+    public static final String CELL_SEG_CHAN_SELECT_LABEL = "Channel for Segmenting Cells";
+    public static final String CHAN_FOR_MEASURE = "Channels to Measure";
     public static final String NUC_VOL_MARKER = "Nuclear Volume Marker";
     public static final String NUC_MEM_MARKER = "Nuclear Membrane Marker";
     public static final String CELL_VOL_MARKER = "Cell Volume Marker";
@@ -143,11 +143,11 @@ public class GianiDefaultParams extends Properties {
     public static final String BLOB_CHAN_NUC_MAXIMA_DETECT_ILASTIK = GianiDefaultParams.NUC_MAXIMA_DETECT_ILASTIK + " for Channel ";
     public static final String BLOB_CHAN_ILASTIK_THRESHOLD = GianiDefaultParams.ILASTIK_THRESHOLD + " for Channel ";
     public static final String BLOB_CHAN_ILASTIK_SMOOTHING = GianiDefaultParams.ILASTIK_SMOOTHING + " for Channel ";
-    public static final String BLOB_CHAN_CENTROID_LOCALISATION_METHOD = "Choose a Method to Detect Blobs in Channel ";
+    public static final String BLOB_CHAN_CENTROID_LOCALISATION_METHOD = "Choose a Method to Detect Spots in Channel ";
     public static final String NUC_MAXIMA_DETECT_THRESHOLD = "Grey Level Thresholding";
     public static final String NUC_MAXIMA_SEG_THRESH_METHOD = "Threshold Method for Nuclear Centroid Detection";
-    public static final String BLOB_CHAN_DETECT_THRESHOLD = "Grey Level Thresholding for Blobs in Channel ";
-    public static final String BLOB_CHAN_SEG_THRESH_METHOD = "Threshold Method for Blob Detection for Channel ";
+    public static final String BLOB_CHAN_DETECT_THRESHOLD = "Grey Level Thresholding for Spots in Channel ";
+    public static final String BLOB_CHAN_SEG_THRESH_METHOD = "Threshold Method for Spot Detection for Channel ";
     public static final int MAX_CHANNELS = 10;
 
     /**

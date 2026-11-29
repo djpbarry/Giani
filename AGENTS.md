@@ -38,7 +38,7 @@ lineage-tracking).
 GIANI (General Image Analysis of Nuclei-containing Images) is a [FIJI/ImageJ](https://imagej.net/software/fiji/) plugin for batch analysis of 3D (and 4D) microscopy images: it reads proprietary image formats, segments nuclei and cells, measures morphology/fluorescence intensity, and optionally tracks lineages across time.
 
 - **Language/toolchain:** Java 21, Maven, Swing (hand-maintained; originally NetBeans-designed), built as an ImageJ/Fiji plugin.
-- **Group/artifact:** `net.calm:giani`, version `3.17.4`.
+- **Group/artifact:** `net.calm:giani`, version `3.18.0`.
 - **Parent POM:** `org.scijava:pom-scijava:45.1.0` (SciJava build conventions).
 - **Core library dependency:** `com.github.djpbarry:IAClassLibrary:v2.5.0` (JitPack) provides the actual image-processing primitives (`MultiThreaded*` process classes, `BioFormatsImg`, `ProcessPipeline`, `PropertyWriter`, etc.). GIANI is mostly glue that wires these primitives into a pipeline and exposes UI/CLI/macro entry points.
 - **Transitive dependency:** `mcib3d-core` (via `IAClassLibrary`) provides `mcib3d.geom.Objects3DPopulation`/`Object3D`, the segmentation-result container threaded through the pipeline.
@@ -207,8 +207,8 @@ src/main/resources/plugins.config     Fiji plugin config (registers the GUI + ma
 There is no typed config object. All parameters live in a `java.util.Properties` instance. The keys are user-facing English strings defined as `public static final String` constants in `GianiDefaultParams` (which extends `Properties`). Examples:
 
 - `GianiDefaultParams.INPUT_DIR_LABEL` → `"Input Directory"`
-- `GianiDefaultParams.BLOB_NUC_CHAN_SELECT_LABEL` → `"Nuclear Channel"`
-- `GianiDefaultParams.CHAN_FOR_MEASURE` → `"Select Channels to Measure"`
+- `GianiDefaultParams.BLOB_NUC_CHAN_SELECT_LABEL` → `"Channel for Finding Nuclei"` (was `"Nuclear Channel"` until 3.18.0)
+- `GianiDefaultParams.CHAN_FOR_MEASURE` → `"Channels to Measure"` (was `"Select Channels to Measure"` until 3.18.0)
 
 Values are always strings (`"true"`, `"0.0"`, `"0"`, etc.), parsed on use via `Integer.parseInt` / `Boolean.parseBoolean` / `Double.parseDouble`.
 

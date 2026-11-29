@@ -2663,3 +2663,41 @@ output-format questions); **none implemented yet**.
   `settings.local.json` if its default `JAVA_HOME` is not JDK 21.
 - Docs-only; no code change. Version bumped `3.17.3` → `3.17.4` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-29 — I3 Step 4, group 2: channel and spot-label renames (3.18.0)
+
+Scoped with Dave on 2026-11-29 (3.17.2); Dave confirmed the per-channel wording
+before implementation.
+
+- **Renamed** (constant value changed; old name added to `DeprecatedProps` as
+  `*_3_17` and mapped to the current one):
+
+  | Constant | Was | Now |
+  |---|---|---|
+  | `BLOB_NUC_CHAN_SELECT_LABEL` | Nuclear Channel | Channel for Finding Nuclei |
+  | `NUC_SEG_CHAN_SELECT_LABEL` | Channel for Nuclear Segmentation | Channel for Segmenting Nuclei |
+  | `CELL_SEG_CHAN_SELECT_LABEL` | Channel for Cell Segmentation | Channel for Segmenting Cells |
+  | `CHAN_FOR_MEASURE` | Select Channels to Measure | Channels to Measure |
+  | `BLOB_CHAN_CENTROID_LOCALISATION_METHOD` | Choose a Method to Detect Blobs in Channel N | Choose a Method to Detect Spots in Channel N |
+  | `BLOB_CHAN_DETECT_THRESHOLD` | Grey Level Thresholding for Blobs in Channel N | Grey Level Thresholding for Spots in Channel N |
+  | `BLOB_CHAN_SEG_THRESH_METHOD` | Threshold Method for Blob Detection for Channel N | Threshold Method for Spot Detection for Channel N |
+
+  Old saved files migrate on load, and since 3.17.3 so do old names passed to
+  `Ext.GIANI.setProperty`. Panels and tooltips refer to the constants, so they
+  follow automatically; no test pinned the old names as literals.
+- **Tests** (`ParameterRenameMigrationTest`, +4, now 11): the new labels; the four
+  single names migrate; the three per-channel names migrate with their suffix;
+  and the old `Nuclear Channel` key does not disturb keys that merely *contain*
+  it (`Filter Radius for Nuclear Channel`, `Top Hat Filter Radius for Nuclear
+  Channel`), since migration matches only at the start of a key. The guard
+  `noCurrentKeyStartsWithADeprecatedName` still passes.
+- **Docs:** `docs/nuclei/filter_nuclei.rst` (now also names *Channel for Finding
+  Nuclei* where it contrasts the two nuclear channel choices) and
+  `docs/cells/filter_cells.rst`; the two example keys in `AGENTS.md`. The
+  "Simple/Advanced Nuclear Blob Detector" headings in `estimate_centroids.rst` are
+  detection-method names (deferred 4b) and were left. Screenshots still show old
+  labels.
+- **Not checked in the wizard:** the longer channel labels' fit in their panels.
+- `./mvnw clean test` → **167/167, 0 skipped** (163 + 4). Version bumped
+  `3.17.4` → `3.18.0` (`feat`: user-visible renames), kept in sync across
+  `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.

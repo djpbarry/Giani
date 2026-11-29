@@ -66,6 +66,14 @@ public class DeprecatedProps {
     public static final String ILASTIK_DIRECTORY_3_15 = "Location of ilastik installation";
     public static final String ILASTIK_THRESHOLD_3_15 = "Probability threshold for ilastik output";
     public static final String ILASTIK_SMOOTHING_3_15 = "Filter radius to smooth ilastik output";
+    // Names used up to 3.17.x, renamed in 3.18.0 (I3 Step 4, group 2).
+    public static final String BLOB_NUC_CHAN_SELECT_LABEL_3_17 = "Nuclear Channel";
+    public static final String NUC_SEG_CHAN_SELECT_LABEL_3_17 = "Channel for Nuclear Segmentation";
+    public static final String CELL_SEG_CHAN_SELECT_LABEL_3_17 = "Channel for Cell Segmentation";
+    public static final String CHAN_FOR_MEASURE_3_17 = "Select Channels to Measure";
+    public static final String BLOB_CHAN_CENTROID_LOCALISATION_METHOD_3_17 = "Choose a Method to Detect Blobs in Channel ";
+    public static final String BLOB_CHAN_DETECT_THRESHOLD_3_17 = "Grey Level Thresholding for Blobs in Channel ";
+    public static final String BLOB_CHAN_SEG_THRESH_METHOD_3_17 = "Threshold Method for Blob Detection for Channel ";
 
     protected static HashMap<String, String> getDepMap() {
         HashMap<String, String> map = new HashMap<>();
@@ -100,6 +108,13 @@ public class DeprecatedProps {
         map.put(DeprecatedProps.ILASTIK_DIRECTORY_3_15, GianiDefaultParams.ILASTIK_DIRECTORY);
         map.put(DeprecatedProps.ILASTIK_THRESHOLD_3_15, GianiDefaultParams.ILASTIK_THRESHOLD);
         map.put(DeprecatedProps.ILASTIK_SMOOTHING_3_15, GianiDefaultParams.ILASTIK_SMOOTHING);
+        map.put(DeprecatedProps.BLOB_NUC_CHAN_SELECT_LABEL_3_17, GianiDefaultParams.BLOB_NUC_CHAN_SELECT_LABEL);
+        map.put(DeprecatedProps.NUC_SEG_CHAN_SELECT_LABEL_3_17, GianiDefaultParams.NUC_SEG_CHAN_SELECT_LABEL);
+        map.put(DeprecatedProps.CELL_SEG_CHAN_SELECT_LABEL_3_17, GianiDefaultParams.CELL_SEG_CHAN_SELECT_LABEL);
+        map.put(DeprecatedProps.CHAN_FOR_MEASURE_3_17, GianiDefaultParams.CHAN_FOR_MEASURE);
+        map.put(DeprecatedProps.BLOB_CHAN_CENTROID_LOCALISATION_METHOD_3_17, GianiDefaultParams.BLOB_CHAN_CENTROID_LOCALISATION_METHOD);
+        map.put(DeprecatedProps.BLOB_CHAN_DETECT_THRESHOLD_3_17, GianiDefaultParams.BLOB_CHAN_DETECT_THRESHOLD);
+        map.put(DeprecatedProps.BLOB_CHAN_SEG_THRESH_METHOD_3_17, GianiDefaultParams.BLOB_CHAN_SEG_THRESH_METHOD);
         return map;
     }
 
