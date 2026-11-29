@@ -2701,3 +2701,45 @@ before implementation.
 - `./mvnw clean test` → **167/167, 0 skipped** (163 + 4). Version bumped
   `3.17.4` → `3.18.0` (`feat`: user-visible renames), kept in sync across
   `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-29 — Spot rows split into their own CSV (3.18.1)
+
+Decided with Dave on 2026-11-29 (3.17.2).
+
+- **Problem.** IAClassLibrary adds one row per detected spot to the same
+  `ResultsTable` as the nucleus, cell and cytoplasm rows, so in a spot run the
+  main CSV was mostly spots (3,455 of 3,686 rows in the CHO run) and every row
+  carried the spot-only `Nuclear` / `Channel` columns.
+- **Change.** `PipelineExecutor.saveCsvOutputs` now calls a new
+  `splitSpotRows(ResultsTable)`, which copies the table twice (`clone()`) and
+  deletes rows from each copy, so row order and every value (including the
+  `Track ID` added earlier) are preserved and the input is untouched. Spot rows
+  are recognised by the `-S<n>_Spot_` segment of their `Label` (`SPOT_LABEL`), not
+  a bare `_Spot_`, so a file name containing that word is not misread. The main
+  CSV drops `Nuclear` / `Channel` (`SPOT_ONLY_COLUMNS`) only when there were spot
+  rows. Spot rows go to `<TITLE>_Spots.csv`, written only when there are any.
+- **Failure rule (Claude's call, flagged to Dave):** an unsaved spots CSV fails the
+  run (exit `1` headless), like the results CSV. That keeps existing behaviour:
+  those rows used to be inside the results CSV, whose failure already failed the
+  run (3.14.11).
+- **Tests.** `PipelineExecutorSpotSplitTest` (8): rows split in order; spot-only
+  columns removed from the main table and kept in the spots table, with
+  `Track ID` preserved; input not modified; a table without spots is left whole;
+  a file name containing `_Spot_` is not mistaken for a spot row; both CSVs written
+  with the right rows and columns; no spots CSV without spots; an unwritable spots
+  CSV fails the run but the results CSV is still written. The existing
+  `PipelineExecutorCsvOutputTest` (5) still passes unchanged.
+- **Docs.** `docs/complete/index.rst` describes the spots CSV (and, per the
+  2026-11-29 decision, that a timelapse row is identified by `Label` + `Time`);
+  `localising_spots.rst` and `tracking.rst` mention it; `AGENTS.md` describes the
+  split, its two constants (revisit if the IAClassLibrary pin changes), and adds
+  the spots CSV to the exit-code rule.
+- **Not checked:** a real spot run. The label pattern and the `Nuclear`/`Channel`
+  column names come from the 3.13.6 CHO output, not from IAClassLibrary's source,
+  and neither integration test enables spots, so the next live Fiji run with spot
+  detection on should confirm the split.
+- `./mvnw clean test` → **175/175, 0 skipped** (167 + 8). Version bumped `3.18.0`
+  → `3.18.1` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`,
+  `docs/conf.py`, and `AGENTS.md`. Whether this counts as a breaking output change
+  (scripts that read spot rows from the main CSV will need the new file) is noted
+  for the release version decision.

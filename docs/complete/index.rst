@@ -24,9 +24,17 @@ never overwritten. It contains:
   cell and cytoplasm (see :doc:`../measure/specifying_channels` for the
   measurements). Rows belonging to the same cell share a ``Cell_Index``, and
   the ``Series`` and ``Time`` columns identify which image series and
-  timepoint each row came from. This file can be opened directly in
-  Microsoft Excel, or imported into MATLAB, R, Python, Prism, or any other
-  data analysis software.
+  timepoint each row came from. To identify a row uniquely in a timelapse,
+  use its ``Label`` together with ``Time``: cell labels do not include the
+  timepoint, so the same cell label appears once per timepoint. This file can
+  be opened directly in Microsoft Excel, or imported into MATLAB, R, Python,
+  Prism, or any other data analysis software.
+* **GIANI-X.Y.Z_Spots.csv** - one row per detected spot, if
+  :doc:`spot localisation <../measure/localising_spots>` was enabled. Each row
+  carries the ``Cell_Index`` of the cell containing the spot, its ``Time`` and
+  ``Series``, and (when lineage tracking was on) its cell's ``Track ID``, so it
+  can be joined to the main CSV. Before version 3.18.1 these rows were part of
+  ``GIANI-X.Y.Z_Output.csv``.
 * **Mask folders** - one folder per object type for each data set analysed
   (e.g. ``<image>-S0_Nucleus_masks``, ``<image>-S0_Cell_masks``,
   ``<image>-S0_Cytoplasm_masks``, and per-channel ``Spot_masks`` if

@@ -47,6 +47,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.regex.Pattern;
 
 /**
  * Runs a GIANI {@link ProcessPipeline}
@@ -228,7 +229,8 @@ public class PipelineExecutor extends Thread {
     }
 
     /**
-     * @return {@code false} if the results CSV, or the tracks CSV when tracking
+     * @return {@code false} if the results CSV, the spots CSV when spot
+     * localisation produced spot rows, or the tracks CSV when tracking
      * produced any tracks, could not be saved. Those are the run's primary
      * outputs, so the headless CLI exits non-zero when this is {@code false}
      * (otherwise a job that wrote no CSV, e.g. on a full disk or exceeded
@@ -242,19 +244,38 @@ public class PipelineExecutor extends Thread {
     }
 
     /**
-     * Saves the results CSV and, when there are lineage tracks, the tracks CSV.
-     * Both are attempted even if the first fails.
+     * Saves the results CSV, the spots CSV when spot localisation produced any
+     * spot rows, and the tracks CSV when there are lineage tracks. All are
+     * attempted even if an earlier one fails.
+     * <p>
+     * Spot rows are split out of the results table into their own CSV (3.18.1):
+     * in a spot run they are most of the rows, and they carry spot-only columns
+     * that are meaningless for nucleus, cell and cytoplasm rows. The spots CSV
+     * counts as a primary output like the results CSV, because those rows used
+     * to be part of it.
      *
      * @return {@code true} only if every CSV that should be written was written
      */
     static boolean saveCsvOutputs(File outputDir, ResultsTable results, List<CellLineageTracker.CellTrack> tracks) {
         boolean saved = true;
+        ResultsTable[] split = splitSpotRows(results);
+        ResultsTable objects = split[0];
+        ResultsTable spots = split[1];
         File resultsCsv = new File(outputDir, String.format("%s_Output.csv", GianiDefaultParams.TITLE));
         try {
-            DataWriter.saveResultsTable(results, resultsCsv, false, true);
+            DataWriter.saveResultsTable(objects, resultsCsv, false, true);
         } catch (IOException e) {
             GenUtils.logError(e, String.format("Results could NOT be saved to %s.", resultsCsv.getAbsolutePath()));
             saved = false;
+        }
+        if (spots.getCounter() > 0) {
+            File spotsCsv = new File(outputDir, String.format("%s_Spots.csv", GianiDefaultParams.TITLE));
+            try {
+                DataWriter.saveResultsTable(spots, spotsCsv, false, true);
+            } catch (IOException e) {
+                GenUtils.logError(e, String.format("Spot results could NOT be saved to %s.", spotsCsv.getAbsolutePath()));
+                saved = false;
+            }
         }
         try {
             UltrackCsvWriter.write(outputDir, tracks);
@@ -264,6 +285,58 @@ public class PipelineExecutor extends Thread {
             saved = false;
         }
         return saved;
+    }
+
+    /**
+     * Object type in a results-table label, e.g.
+     * {@code image.ome.tiff-S0_Spot_T4_Channel_0_12}: the series index then the
+     * type. Matched on the {@code -S<n>_Spot_} segment rather than a bare
+     * {@code "_Spot_"} so a file name containing that word is not misread.
+     */
+    static final Pattern SPOT_LABEL = Pattern.compile("-S\\d+_Spot_");
+
+    /**
+     * Columns IAClassLibrary adds only for spot rows (zero on every other row).
+     * Removed from the nucleus/cell/cytoplasm table when spots are split out.
+     */
+    static final List<String> SPOT_ONLY_COLUMNS = List.of("Nuclear", "Channel");
+
+    static boolean isSpotRow(ResultsTable rt, int row) {
+        String label = rt.getLabel(row);
+        if (label == null && rt.columnExists("Label")) {
+            label = rt.getStringValue("Label", row);
+        }
+        return label != null && SPOT_LABEL.matcher(label).find();
+    }
+
+    /**
+     * Splits a results table into its nucleus/cell/cytoplasm rows and its spot
+     * rows, preserving row order and every value (including any
+     * {@code Track ID}). The input is not modified.
+     *
+     * @return {@code [objects, spots]}; {@code spots} is empty when there are no
+     * spot rows, in which case {@code objects} is an unchanged copy
+     */
+    static ResultsTable[] splitSpotRows(ResultsTable results) {
+        ResultsTable objects = (ResultsTable) results.clone();
+        ResultsTable spots = (ResultsTable) results.clone();
+        boolean anySpots = false;
+        for (int row = results.getCounter() - 1; row >= 0; row--) {
+            if (isSpotRow(results, row)) {
+                objects.deleteRow(row);
+                anySpots = true;
+            } else {
+                spots.deleteRow(row);
+            }
+        }
+        if (anySpots) {
+            for (String column : SPOT_ONLY_COLUMNS) {
+                if (objects.columnExists(column)) {
+                    objects.deleteColumn(column);
+                }
+            }
+        }
+        return new ResultsTable[]{objects, spots};
     }
 
     private void updateFileList(BioFormatsImg img, ArrayList<String> files) {

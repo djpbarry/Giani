@@ -65,8 +65,9 @@ Tracking output
 When tracking is enabled, the following are added to the
 :doc:`output folder <../complete/index>`:
 
-* A ``Track ID`` column in the main results CSV and in
-  ``spot_summary_data.csv``, giving the lineage each cell belongs to. ``0``
+* A ``Track ID`` column in the main results CSV, in the spots CSV (each spot
+  carries its cell's track) and in ``spot_summary_data.csv``, giving the
+  lineage each cell belongs to. ``0``
   means the cell was not assigned to a track.
 * ``GIANI_tracks.csv``, which lists every tracked cell at every timepoint
   (``track_id, t, z, y, x, parent_track_id, radius``). When a cell divides,

@@ -4,7 +4,7 @@ Localising Spots
 .. figure:: ../images/GIANI_Measurement_Panel_Localise_Spots.PNG
    :alt: GIANI Measurement Panel Spot Localisation
 
-If you selected *Detect Spots* when :doc:`specifying channels to measure <specifying_channels>`, GIANI will also detect spots in each of the selected channels and relate them to the cells that contain them. A per-cell summary of the spots is saved to ``spot_summary_data.csv`` in the :doc:`output folder <../complete/index>`.
+If you selected *Detect Spots* when :doc:`specifying channels to measure <specifying_channels>`, GIANI will also detect spots in each of the selected channels and relate them to the cells that contain them. Each spot is saved as a row of ``GIANI-X.Y.Z_Spots.csv``, and a per-cell summary of the spots to ``spot_summary_data.csv``, both in the :doc:`output folder <../complete/index>`.
 
 After clicking *Next*, you will be presented with options dictating how those spots should be detected. These panels are always shown when *Detect Spots* is selected, whether or not *Show Advanced Options* is on (see :doc:`../start/index`), because the right settings depend on your images and you should check them before running:
 

@@ -1216,7 +1216,12 @@ implemented):**
   CHO test run), adding `Nuclear`/`Channel` columns that are blank for
   nucleus/cell/cytoplasm rows, and each spot row inherits its cell's
   `Track ID`. Spots already have `spot_summary_data.csv`; consider a separate
-  per-spot CSV. **Decision (Dave): split them out in this release.** Just before
+  per-spot CSV. **Decision (Dave): split them out in this release. ✔ Done
+  2026-11-29 (3.18.1)**: `PipelineExecutor.splitSpotRows` (label pattern
+  `-S<n>_Spot_`), `<TITLE>_Spots.csv`, and an unsaved spots CSV fails the run
+  like the results CSV (its rows used to be part of it);
+  `PipelineExecutorSpotSplitTest`. Not yet seen on a live table. Original plan:
+  Just before
   `PipelineExecutor` saves the results table, move the spot rows (identifiable by
   `Label` `…_Spot_T<t>_Channel_<n>…`; confirm against a live table when
   implementing) into a separate CSV, e.g. `<TITLE>_Spots.csv`, keeping
@@ -1651,10 +1656,10 @@ Within M7: I1 is done bar the motion-model / `Track Spots` tunings; I2 is done
 bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
 the first group of Step 4 renames landed in 3.16.0, and Step 3b (titles for the
-four untitled panels, plus three rewordings) in 3.17.0. Left for this release
-(scoped 2026-11-29): splitting spot rows into their own CSV (the
-`Ext.GIANI.setProperty` migration fix landed in 3.17.3 and the Step 4 group 2
-renames in 3.18.0). Deferred to a later release: the separation dropdown and the
+four untitled panels, plus three rewordings) in 3.17.0. Everything scoped for
+this release on 2026-11-29 is now done: the `Ext.GIANI.setProperty` migration
+fix (3.17.3), the Step 4 group 2 renames (3.18.0) and the spots CSV split
+(3.18.1), pending a live check in Fiji. Deferred to a later release: the separation dropdown and the
 detection-method strings (4b), and the Cell `Label` fix (IAClassLibrary). Step 4
 touches every saved `properties.xml`. The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.
