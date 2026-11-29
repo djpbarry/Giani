@@ -2418,7 +2418,10 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   machine was among the damaged lines; the 3.16.2 and 3.16.3 entries, written
   afterwards, were fine. The tool that re-saved the file was not identified; the
   signature is that of Windows PowerShell 5.1 reading or writing without
-  `-Encoding`.
+  `-Encoding`. *(Corrected 2026-11-29: the cause was Claude's
+  `perl -0pi` substitution during the merge resolution, not PowerShell, and the
+  3.16.1 entry was written on this machine, not the other one. See the 3.17.1
+  entry.)*
 - **Safeguards, in the order built:**
   1. `RepositoryEncodingTest` (6 tests). Five exercise the detector on small
      samples: it flags the garbling of an em dash, arrow, `≥`, `µ`, curly
@@ -2549,3 +2552,33 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   Step 3b done. `./mvnw clean test` — **158/158, 0 skipped**. Version `3.16.5` →
   `3.17.0` (`feat`: user-visible), kept in sync across `pom.xml`, `CITATION.cff`,
   `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-29 — Cause of the `REVISION_LOG.md` mojibake identified: Claude's Perl edit (3.17.1)
+
+- **Correction to the 3.16.4 entry.** That entry said the tool which damaged 344
+  lines in merge commit `e740973` "was not identified" and that the signature
+  pointed to Windows PowerShell 5.1. It was Claude. While resolving the merge,
+  Claude updated the new 3.16.1 entry with `perl -0pi -e '…'` whose replacement
+  contained `→` (written as `\x{2192}`). Perl had read the file as raw bytes, so
+  adding one wide character upgraded the whole string: every existing byte was
+  reinterpreted as Latin-1 and the result written out as UTF-8. Perl printed
+  `Wide character in print at -e line 1`, which Claude saw and did not act on.
+- **Evidence (from the bytes, not inferred):** in `git show e740973:REVISION_LOG.md`
+  all 154 em dashes have the Latin-1 form `C3 A2 C2 80 C2 94` and none the
+  Windows-1252 form `C3 A2 E2 82 AC E2 80 9D` that PowerShell 5.1 produces; no
+  intact em dash remains, i.e. the whole file was re-encoded in one go. This also
+  explains the timing the 3.16.4 entry recorded: the 3.16.1 entry (written in that
+  merge, on this machine — the 3.16.4 entry said the other machine) was damaged,
+  and the 3.16.2 / 3.16.3 entries written afterwards were not.
+- **Docs.** The 3.16.4 entry carries a short correction note pointing here.
+  `AGENTS.md`'s encoding gotcha now names the real cause, adds a rule never to run
+  `perl -pi`/`-0pi` on non-ASCII text without `-CSD -Mutf8`, says to treat a
+  `Wide character in print` warning as proof of damage and restore from git, and
+  says which encoding to use when repairing (Latin-1 if the garbling contains C1
+  control characters, Windows-1252 if it contains `€`, `”`, `™`). The existing
+  safeguards (`RepositoryEncodingTest`, `.editorconfig`, the PowerShell advice)
+  stand; the test caught this damage and would catch a repeat.
+- This entry and the version bumps were made with the Edit tool rather than
+  `perl`, per the new rule.
+- Docs-only; no code change. Version bumped `3.17.0` → `3.17.1` (`docs`), kept in
+  sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
