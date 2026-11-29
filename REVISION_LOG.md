@@ -2638,3 +2638,28 @@ output-format questions); **none implemented yet**.
 - `./mvnw clean test` → **163/163, 0 skipped** (158 + 5). Version bumped
   `3.17.2` → `3.17.3` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`,
   `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-29 — Per-machine `JAVA_HOME` for Claude sessions; why prompts kept appearing (3.17.4)
+
+- **Problem (raised by Dave):** he kept being asked to approve actions that
+  `WORKING_AGREEMENT.md` §5 and `.claude/settings.json` already allow, such as
+  editing Java. Two causes on Claude's side: (1) `cd` into subdirectories in Bash
+  moved the session's working directory, so relative allow rules such as
+  `Edit(src/**/*.java)` and `Edit(*.md)` stopped matching; (2) test runs were
+  wrapped in compound commands (reading `JAVA_HOME` from `bin\local-env.cmd`,
+  then `cd`, then `mvnw`), which never match exact rules like
+  `PowerShell(.\mvnw.cmd clean test)`. The prefix was needed because this
+  machine's system `JAVA_HOME` is a JDK 11. Cause (1) is the most likely
+  explanation for the Java-edit prompts but how Claude Code resolves relative
+  patterns was not separately confirmed.
+- **Fix:** a gitignored `.claude/settings.local.json` on this machine sets
+  `"env": { "JAVA_HOME": "<JDK 21>" }` (the path from `bin\local-env.cmd`).
+  Verified: `.\mvnw.cmd test -Dtest=RepositoryEncodingTest`, run exactly as
+  written, used JDK 21 (enforcer `RequireJavaVersion` passed) and passed. Claude
+  also stops using `cd` in shell commands (saved to its memory on this machine).
+- **Docs:** the `AGENTS.md` `JAVA_HOME` bullet now says to set it per machine in
+  `.claude/settings.local.json` for Claude sessions, why a per-command prefix
+  causes prompts, and not to `cd`. The other machine needs its own
+  `settings.local.json` if its default `JAVA_HOME` is not JDK 21.
+- Docs-only; no code change. Version bumped `3.17.3` → `3.17.4` (`docs`), kept in
+  sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
