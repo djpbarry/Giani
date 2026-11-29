@@ -2582,3 +2582,27 @@ has a `DeprecatedProps` entry (`*_3_15` constants) and a migration test.
   `perl`, per the new rule.
 - Docs-only; no code change. Version bumped `3.17.0` → `3.17.1` (`docs`), kept in
   sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.
+
+## 2026-11-29 — Pre-release decisions: remaining renames, macro migration, spots CSV (3.17.2)
+
+Decisions taken with Dave, stepping through the "decisions that change what users
+see" group before release. Recorded in `DEVELOPMENT_PLAN.md` (I3 Step 4 and the
+output-format questions); **none implemented yet**.
+
+- **Step 4 group 2 renames, all in this release:** Nuclear Channel → Channel for
+  Finding Nuclei; Channel for Nuclear / Cell Segmentation → Channel for
+  Segmenting Nuclei / Cells; Select Channels to Measure → Channels to Measure;
+  and the three per-channel "…Blob…" labels → "…Spot…" (reversing the 3.16.0
+  deferral of per-channel labels). The control redesigns (4b) stay deferred.
+  Names checked against current source; no clash with the migration prefix rule.
+- **Found while checking, and decided to fix:** `Ext.GIANI.setProperty` does not
+  migrate deprecated names, so since 3.16.0 a macro calling e.g.
+  `setProperty("Localise Spots", "true")` silently sets an unused key and spot
+  detection stays off. Only `loadPropertiesFile` is migrated. Fix planned: map
+  the name through `DeprecatedProps` and log a deprecation notice.
+- **Spot rows move out of the main results CSV** into their own file (e.g.
+  `<TITLE>_Spots.csv`), split by GIANI just before saving; no library change.
+- **Cell `Label` lacking `_T<t>`:** to be fixed in IAClassLibrary in a later
+  release; GIANI only documents that rows are identified by `Label` + `Time`.
+- Docs-only; no code change. Version bumped `3.17.1` → `3.17.2` (`docs`), kept in
+  sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.

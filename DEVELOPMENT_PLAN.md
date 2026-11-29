@@ -1135,9 +1135,38 @@ to a later release.
 The three rows marked *(added 2026-11-28)* — the two look-alike nuclear channel
 choices, "Select Channels to Measure", and the "blob"/"spot" wording — were
 written up on one machine (3.15.2) while 3.16.0 was being implemented on another;
-the two met in a merge (3.16.1). They are **not in 3.16.0 and not yet scoped**:
-Dave confirmed the current names are confusing, so decide whether they join the
-next group of plain renames.
+the two met in a merge (3.16.1). They are not in 3.16.0.
+
+**Group 2 — scoped 2026-11-29 (Dave), not yet implemented.** All of the following
+go into this release as plain renames, each with a `DeprecatedProps` entry
+(names checked against current source on 2026-11-29; none collides with the
+migration prefix rule, but `noCurrentKeyStartsWithADeprecatedName` must stay
+green):
+
+| Constant | Current key | New key |
+|---|---|---|
+| `BLOB_NUC_CHAN_SELECT_LABEL` | Nuclear Channel | Channel for Finding Nuclei |
+| `NUC_SEG_CHAN_SELECT_LABEL` | Channel for Nuclear Segmentation | Channel for Segmenting Nuclei |
+| `CELL_SEG_CHAN_SELECT_LABEL` | Channel for Cell Segmentation | Channel for Segmenting Cells |
+| `CHAN_FOR_MEASURE` | Select Channels to Measure | Channels to Measure |
+| `BLOB_CHAN_DETECT_THRESHOLD` | Grey Level Thresholding for Blobs in Channel N | Grey Level Thresholding for Spots in Channel N |
+| `BLOB_CHAN_SEG_THRESH_METHOD` | Threshold Method for Blob Detection for Channel N | Threshold Method for Spot Detection for Channel N |
+| `BLOB_CHAN_CENTROID_LOCALISATION_METHOD` | Choose a Method to Detect Blobs in Channel N | Choose a Method to Detect Spots in Channel N |
+
+The per-channel names keep the existing "… Channel " prefix form (see
+`isBarePerChannelKey`). The exact per-channel wording above is a proposal made
+while scoping; confirm it when implementing. This reverses the 3.16.0 deferral
+of the per-channel spot labels; the two control redesigns (4b) stay deferred.
+
+**Also decided 2026-11-29: `Ext.GIANI.setProperty` must migrate deprecated
+names.** Today it stores whatever name it is given, so a macro written before a
+rename (e.g. `setProperty("Localise Spots", "true")`, renamed in 3.16.0) silently
+sets a key nothing reads: the setting is lost with no warning. Files loaded with
+`loadPropertiesFile` are migrated; single `setProperty` calls are not. Fix: map
+the name through `DeprecatedProps` (same longest-prefix rule as
+`updateDeprecatedProps`), store it under the current name, and `IJ.log` a
+deprecation notice naming both; add a unit test. Do this with or before the
+group 2 renames, since each rename widens the gap.
 
 | Current key / label | Proposed |
 |---|---|
@@ -1176,16 +1205,30 @@ Per-channel spot labels (`... in Channel N`) follow the same renames. Decide
 before release how far Step 4 goes, since it touches every saved parameter
 file.
 
-**Output-format questions raised by the same run (decide, not yet planned):**
+**Output-format questions raised by the same run (decided 2026-11-29, not yet
+implemented):**
 
 - Spot rows go into the main results CSV (3,455 of 3,686 rows in the
   CHO test run), adding `Nuclear`/`Channel` columns that are blank for
   nucleus/cell/cytoplasm rows, and each spot row inherits its cell's
   `Track ID`. Spots already have `spot_summary_data.csv`; consider a separate
-  per-spot CSV.
+  per-spot CSV. **Decision (Dave): split them out in this release.** Just before
+  `PipelineExecutor` saves the results table, move the spot rows (identifiable by
+  `Label` `…_Spot_T<t>_Channel_<n>…`; confirm against a live table when
+  implementing) into a separate CSV, e.g. `<TITLE>_Spots.csv`, keeping
+  `Cell_Index`, `Time`, `Series` and `Track ID`; the main CSV keeps only nucleus,
+  cell and cytoplasm rows and loses the spot-only `Nuclear`/`Channel` columns.
+  No IAClassLibrary change needed. Decide when implementing whether a spots CSV
+  that cannot be saved fails the run like the results CSV
+  (`PipelineExecutor.csvOutputsSaved()`). Update `docs/complete/index.rst` and
+  the integration tests that read the main CSV.
 - `Label` values are inconsistent: Nucleus/Cytoplasm/Spot labels include
   `_T<t>` but Cell labels do not (from IAClassLibrary), so Cell labels are not
-  unique without the `Time` column.
+  unique without the `Time` column. **Decision (Dave): fix in IAClassLibrary in
+  a later library release; no GIANI change.** Meanwhile document in
+  `docs/complete/index.rst` that a row is identified by `Label` together with
+  `Time`. Raise it with the IAClassLibrary repo (outward-facing, so Dave's call
+  when and how).
 
 ### Known issues (deferred, logged 2026-11-03)
 
@@ -1604,9 +1647,10 @@ Within M7: I1 is done bar the motion-model / `Track Spots` tunings; I2 is done
 bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
 the first group of Step 4 renames landed in 3.16.0, and Step 3b (titles for the
-four untitled panels, plus three rewordings) in 3.17.0. Left: the rest of Step 4 —
-the three rename candidates added on 2026-11-28 (not yet scoped), the separation
-dropdown, the detection-method strings and the per-channel spot labels
-(deferred). Step 4
+four untitled panels, plus three rewordings) in 3.17.0. Left for this release
+(scoped 2026-11-29): Step 4 group 2 (the channel and per-channel spot-label
+renames), the `Ext.GIANI.setProperty` migration fix, and splitting spot rows
+into their own CSV. Deferred to a later release: the separation dropdown and the
+detection-method strings (4b), and the Cell `Label` fix (IAClassLibrary). Step 4
 touches every saved `properties.xml`. The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.
