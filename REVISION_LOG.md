@@ -2855,3 +2855,50 @@ Dave):
 - `./mvnw clean test` → **182/182, 0 skipped** (178 + 4). Version bumped `3.19.0` →
   `3.19.1` (`fix`), kept in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`,
   and `AGENTS.md`.
+
+## 2026-11-29 — Reinstalled 3.19.1; wizard-panel screenshots recaptured (3.19.2)
+
+- **Install (this machine's Fiji):** `bin\install-to-fiji.cmd` replaced
+  `giani-3.16.4.jar` with `giani-3.19.1.jar` (157,853 bytes); `bin\smoke-test-fiji.cmd`
+  loaded all three entry classes. This Fiji had missed the 3.17-3.19.0 builds, so the
+  3.19.1 macro output-folder fix is installed but not yet re-run in Fiji.
+- **Screenshots (Dave captured them from the 3.19.1 wizard; Claude checked each one
+  against its page and wired up the docs):** the 11 wizard-panel images (Select Input,
+  Detect Nuclear Centres, Smooth Nuclear Channel, Remove Background in Nuclear
+  Channel, Segment Nuclei, Smooth Cell Channel, Segment Cells, Measure with and
+  without Detect Spots, Detect Spots in Channel N, Ready to Run), `GIANI_Select_Input_Dialog.PNG`
+  and `GIANI_Plugins_Menu.png` (now the `Plugins > GIANI` submenu with both commands),
+  plus two new ones: `docs/images/GIANI_Tracking_Panel.PNG` (All timepoints selected)
+  and `docs/images/GIANI_Advanced_Options.PNG` (the button bar).
+- **Docs:** five `TODO(screenshot)` comments removed (`start/index.rst` Plugins menu,
+  `start/input.rst`, `complete/index.rst`, `nuclei/background_subtraction.rst`, and the
+  Tracking panel one, which is now a figure in `start/tracking.rst`); a captioned
+  figure for the Advanced Options button added to `start/index.rst`. New files are
+  referenced with their actual upper-case `.PNG` extension (the TODOs had suggested
+  lower case; Read the Docs is case-sensitive). Every `figure`/`image` path in `docs/`
+  was checked to exist with exactly that case. Two TODOs remain, for images not
+  touched: the Grey Level Thresholding preview and `Add_Sites.png`.
+- **Still stale (Dave's observation, not yet recaptured):** the `…_Preview*.PNG`
+  images show panels as well as image windows; `GIANI_Tool_Tip.PNG`, `GIANI_FIJI_Menu.png`
+  and `GIANIPhilosophy.PNG` are 2021-era and were not checked. `docs/images/` also holds
+  older duplicates of some `start/images/` files that no page references; left alone.
+- **Seen in the new screenshots, recorded, not changed:**
+  - *Detect Spots in Channel N* shows its title and then, directly under it, a label
+    with the same text. That label is the channel selector's, which is hidden for
+    per-channel spot panels (`allowChannelSelect` is false) while its label stays
+    visible (`MaximaFinderPanel`, `channelSelectLabel`). It was already there under the
+    old title, where it read as a sub-heading; the 3.17.0 retitling made it look like a
+    duplicate. Candidate fix: hide the label with its combo, with a test that the
+    parameter is still collected.
+  - That spot panel's method list offers "Advanced Nuclear Centroid Detector"; the
+    detection-method strings are the deferred Step 4b. "Quality of Advanced Spot
+    Detections in Channel N" is also still the old wording.
+  - The nuclear-centres figure now shows the Advanced method (Minimum Nuclear Radius,
+    Advanced Detection Threshold), whereas the page's first parameter list describes
+    the Simple method; worth a second look when the previews are redone.
+  - The captures show the Windows user name (`C:\Users\davej`), and the folder dialog
+    shows a lab folder name and a network drive. Earlier screenshots did the same
+    (`barryd`); whether to crop is Dave's call.
+- Docs and screenshots only; no code change. Version bumped `3.19.1` → `3.19.2`
+  (`docs`), kept in sync across `pom.xml`, `CITATION.cff`, `docs/conf.py`, and
+  `AGENTS.md`.

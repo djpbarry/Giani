@@ -13,10 +13,6 @@ Then, start it from FIJI's *Plugins > GIANI > GIANI* menu command:
 The same submenu holds *GIANI Macro Extensions*, used to
 :ref:`drive GIANI from a macro <macro-extensions>`.
 
-.. TODO(screenshot): recapture GIANI_Plugins_Menu.png - since 3.19.0 GIANI is
-   a Plugins > GIANI submenu holding "GIANI" and "GIANI Macro Extensions"
-   (no CALM submenu, no Results Browser).
-
 GIANI is a step-by-step wizard. Use *Next* and *Previous* to move between
 steps, and *Run* to analyse all of the images in your input directory.
 
@@ -52,8 +48,11 @@ parameters on the preview data set before running the full analysis. Click
 *Hide Advanced Options* to return to the default path; your settings are
 kept.
 
-.. TODO(screenshot): add a screenshot of the button bar showing the
-   Show/Hide Advanced Options button (suggested name GIANI_Advanced_Options.png).
+.. figure:: ../images/GIANI_Advanced_Options.PNG
+   :alt: The wizard's button bar with Advanced Options switched on
+
+   The wizard's button bar with Advanced Options switched on: the button now
+   reads *Hide Advanced Options*.
 
 Saving and loading parameters
 =============================

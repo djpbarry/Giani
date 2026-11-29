@@ -9,9 +9,6 @@ When you run GIANI, the first thing you’re presented with is a panel requestin
 
    GIANI Select Input Directory
 
-.. TODO(screenshot): recapture GIANI_Select_Input.PNG with the current wizard
-   (title bar shows the GIANI version; button bar includes Show Advanced Options).
-
 Clicking on *Select Input* will bring up a standard folder selection dialog - use this to specify the directory containing the images you wish to analyse. Every image in that directory will be analysed when you click *Run*.
 
 .. figure:: images/GIANI_Select_Input_Dialog.PNG

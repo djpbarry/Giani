@@ -5,8 +5,6 @@ Running the Complete Analysis
 .. figure:: ../images/GIANI_Run_Panel.PNG
    :alt: GIANI Run Panel
 
-.. TODO(screenshot): recapture GIANI_Run_Panel.PNG with the current wizard.
-
 When you are happy with your parameters, click *Run* to have GIANI analyse
 all of the images in the input directory you have specified. Progress is
 reported in the FIJI *Log* window.

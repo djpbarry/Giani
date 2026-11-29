@@ -12,8 +12,11 @@ These settings are on the *Tracking* panel, which appears straight after
 input selection when *Show Advanced Options* is enabled (see
 :doc:`index`).
 
-.. TODO(screenshot): add a screenshot of the Tracking panel (suggested name
-   images/GIANI_Tracking_Panel.png).
+.. figure:: ../images/GIANI_Tracking_Panel.PNG
+   :alt: GIANI Tracking panel
+
+   The Tracking panel with *All timepoints* selected. *Timepoint* applies only
+   to *A single timepoint* and is greyed out here.
 
 .. important:: By default, GIANI analyses only the **first** timepoint of each
    series, so no tracking output is produced. To track cells, set *Timepoints

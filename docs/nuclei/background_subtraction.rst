@@ -28,9 +28,6 @@ will be a trade off in terms of accuracy, but this slight reduction in
 output quality comes with the benefit of a substantial reduction in
 execution time.
 
-.. TODO(screenshot): recapture GIANI_Background_Subtraction_Nuclei.PNG so the
-   panel shows the Enable Top Hat Filtering toggle.
-
 When you are happy with the level of background subtraction applied,
 click next to proceed to the next step, :doc:`nuclear segmentation
 <segment_nuclei>`.

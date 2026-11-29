@@ -462,8 +462,13 @@ Steps:
    installation page (Fiji update-site screenshots) and any stale parameter/UI
    text once the code settles. **Text done (2026-11-03).** Outstanding, marked
    with `.. TODO(...)` comments in the `.rst` sources: (a) recapture the
-   v2.0-era screenshots and add new ones (Advanced Options, Tracking panel,
-   Grey Level Thresholding preview); (b) ~~verify how the macro extension is
+   v2.0-era screenshots and add new ones — **the 11 wizard-panel images, the
+   Select Input dialog, the Plugins menu and two new ones (Tracking panel,
+   Advanced Options button) were recaptured from 3.19.1 on 2026-11-29 (3.19.2)**;
+   still outstanding: the `…_Preview*.PNG` images (they show panels as well as
+   image windows, so they are likely stale too), a Grey Level Thresholding
+   preview, `Add_Sites.png`, and the 2021 `GIANI_Tool_Tip.PNG`, `GIANI_FIJI_Menu.png`
+   and `GIANIPhilosophy.PNG`, not yet checked; (b) ~~verify how the macro extension is
    activated~~ — answered 2026-11-29: it could not be; fixed in 3.19.0 with the
    `GIANI Macro Extensions` command, and `docs/cluster/index.rst` now gives the
    real activation line and `Ext.<function>` names; the example was run in Fiji
