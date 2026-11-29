@@ -3,15 +3,19 @@ Getting Started
 ***************
 
 To run GIANI, ensure you have :doc:`installed it <../overview/installation>`.
-Then, you should find GIANI directly on FIJI’s *Plugins* menu:
+Then, start it from FIJI's *Plugins > GIANI > GIANI* menu command:
 
 .. figure:: images/GIANI_Plugins_Menu.png
-   :alt: GIANI on FIJI’s Plugins menu
+   :alt: GIANI in FIJI's Plugins menu
 
-   GIANI on FIJI’s Plugins menu
+   GIANI in FIJI's Plugins menu
 
-.. TODO(screenshot): recapture GIANI_Plugins_Menu.png - GIANI is now directly
-   on the Plugins menu (no CALM submenu, no Results Browser).
+The same submenu holds *GIANI Macro Extensions*, used to
+:ref:`drive GIANI from a macro <macro-extensions>`.
+
+.. TODO(screenshot): recapture GIANI_Plugins_Menu.png - since 3.19.0 GIANI is
+   a Plugins > GIANI submenu holding "GIANI" and "GIANI Macro Extensions"
+   (no CALM submenu, no Results Browser).
 
 GIANI is a step-by-step wizard. Use *Next* and *Previous* to move between
 steps, and *Run* to analyse all of the images in your input directory.

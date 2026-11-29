@@ -60,27 +60,33 @@ The full path to a text file containing a list of all the images you wish to ana
 
 and so on. The first column specifies the job number, which can be specified by the ``-n`` parameter when running GIANI. The second column lists the images to be analysed. The final column specifies the series within the specified file that is to be analysed.
 
+.. _macro-extensions:
+
 Running GIANI from an ImageJ macro
 ==================================
 
-GIANI can also be driven from the `ImageJ Macro Language <https://imagej.net/ij/developer/macro/macros.html>`__ via a macro extension. The following functions are available:
+GIANI can also be driven from the `ImageJ Macro Language <https://imagej.net/ij/developer/macro/macros.html>`__ via a macro extension. To enable it, start your macro with:
 
-* ``Ext.GIANI.loadPropertiesFile(path)`` - load parameters from a ``properties.xml`` file.
-* ``Ext.GIANI.setProperty(name, value)`` - set a single parameter. ``name`` is the parameter's name as it appears in ``properties.xml`` (e.g. ``"Input Directory"``); ``value`` is always given as a string. If a parameter has been renamed in a newer version of GIANI, its old name is still accepted: the value is stored under the new name and a note in the Log window gives the new name, so you can update your macro.
-* ``Ext.GIANI.getPropertyList()`` - returns a comma-separated list of all parameter names.
-* ``Ext.GIANI.run()`` - run the analysis with the current parameters.
+.. code-block:: javascript
+
+   run("GIANI Macro Extensions");
+
+This is the *Plugins > GIANI > GIANI Macro Extensions* command; choosing it from the menu instead writes these instructions, and the full list of parameter names, to the Log window. Once it has run, the following functions are available:
+
+* ``Ext.loadPropertiesFile(path)`` - load parameters from a ``properties.xml`` file.
+* ``Ext.setProperty(name, value)`` - set a single parameter. ``name`` is the parameter's name as it appears in ``properties.xml`` (e.g. ``"Input Directory"``); ``value`` is always given as a string. If a parameter has been renamed in a newer version of GIANI, its old name is still accepted: the value is stored under the new name and a note in the Log window gives the new name, so you can update your macro.
+* ``Ext.getPropertyList()`` - returns a comma-separated list of all parameter names.
+* ``Ext.run()`` - run the analysis with the current parameters.
 
 For example, to apply a saved set of parameters to a different directory:
 
 .. code-block:: javascript
 
-   Ext.GIANI.loadPropertiesFile("/path/to/properties.xml");
-   Ext.GIANI.setProperty("Input Directory", "/path/to/images");
-   Ext.GIANI.setProperty("Output Directory", "/path/to/output");
-   Ext.GIANI.run();
+   run("GIANI Macro Extensions");
+   Ext.loadPropertiesFile("/path/to/properties.xml");
+   Ext.setProperty("Input Directory", "/path/to/images");
+   Ext.setProperty("Output Directory", "/path/to/output");
+   Ext.run();
 
-.. TODO(verify): confirm in FIJI how the GIANI macro extension is activated
-   before the Ext.GIANI.* calls (GIANIMacroExecutor is registered under
-   "Extensions" in plugins.config but is not itself a PlugIn), add the
-   activation line to the example above, and check whether the output
-   directory must already exist.
+.. TODO(verify): run this example in FIJI (needs 3.19.0 or later) and check
+   whether the output directory must already exist.

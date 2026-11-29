@@ -2743,3 +2743,63 @@ Decided with Dave on 2026-11-29 (3.17.2).
   `docs/conf.py`, and `AGENTS.md`. Whether this counts as a breaking output change
   (scripts that read spot rows from the main CSV will need the new file) is noted
   for the release version decision.
+
+## 2026-11-29 — 3.18.1 live test: spots CSV split verified on real data
+
+Installed 3.18.1 into this machine's Fiji with `bin\install-to-fiji.cmd` (it
+removed `giani-3.15.0.jar`, so this Fiji had missed the 3.16.x/3.17.0 live tests,
+which ran on the other machine); `bin\smoke-test-fiji.cmd` loaded all three
+entry points. Dave ran `test_data/single_timepoint` with spot detection on
+channels 0–2 and reported the renamed labels, panel headings and run all looked
+right. Output `test_data/single_timepoint/GIANI-3.18.1_Output`, checked:
+
+- `GIANI-3.18.1_Output.csv`: 69 rows (23 nuclei, cells and cytoplasm each), no
+  spot rows, no `Nuclear`/`Channel` columns.
+- `GIANI-3.18.1_Spots.csv`: 21,834 rows, all spots, with `Cell_Index`, `Time`,
+  `Series`, `Nuclear` and `Channel`.
+- Spots per channel (1,901 / 14,289 / 5,644) equal the `Number_of_Spots_C*` totals
+  in the independently written `spot_summary_data.csv` over the same 23 cells, and
+  every row's `Channel` value matches the channel in its label.
+- Single-timepoint spot labels have no `_T<t>` (`…-S0_Spot_Channel_0_1`); the
+  `-S<n>_Spot_` pattern matched them. The log's blob counts (1,910 / 15,794 /
+  5,936) exceed the CSV's because spots outside any cell are not assigned.
+- Not covered: tracking (single timepoint, so no `Track ID` column) and the macro
+  extension, which turned out not to be testable at all (next entry).
+
+## 2026-11-29 — Macro extensions restored: `Plugins > GIANI > GIANI Macro Extensions` (3.19.0)
+
+- **Found:** the macro extension could never be used. An ImageJ macro extension
+  must be registered from inside the running macro by a `PlugIn` that calls
+  `Functions.registerExtensions(...)`. In CALM that was
+  `net.calm.calm.GIANI_.GIANI_Macro_Extensions` (Dave pointed to it), which a
+  macro invoked with `run("GIANI Macro Extensions");`. It was lost when CALM was
+  retired, and GIANI's `plugins.config` instead named `GIANIMacroExecutor`
+  directly, which is not a `PlugIn` (and gave it the same "GIANI" label as the
+  wizard). The docs and `AGENTS.md` also gave the functions as
+  `Ext.GIANI.<function>`; ImageJ extension functions are `Ext.<function>`.
+- **Port:** new `net.calm.giani.macro.GIANIMacroExtensions` (`PlugIn`). Run from a
+  macro, it registers a `GIANIMacroExecutor`; run from the menu, it shows an error
+  and writes usage instructions plus every parameter name (sorted, from
+  `GianiDefaultParams`) to the Log, as CALM's did. Wording updated for the current
+  API (old names accepted by `Ext.setProperty`).
+- **Menus (Dave's choice):** a `Plugins > GIANI` submenu holding "GIANI" (the
+  wizard; was directly on `Plugins`) and "GIANI Macro Extensions". The labels keep
+  `run("GIANI")` and CALM-era `run("GIANI Macro Extensions");` macros working.
+- **Guard:** `PluginsConfigTest` (3) parses the real `plugins.config` and checks
+  that every class exists and implements `PlugIn`, that the two labels map to the
+  right classes, and that the Log instructions name the activation line, all four
+  `Ext.` functions, no `Ext.GIANI.` and current parameter names. Run against the
+  old `plugins.config` it failed (`'GIANI' names …GIANIMacroExecutor, which is not
+  an ij.plugin.PlugIn`); with the new file it passes.
+- **Docs:** `docs/cluster/index.rst` macro section rewritten (activation line,
+  `Ext.<function>` names, the example with `run(...)` first; the `TODO(verify)`
+  narrowed to running the example in Fiji and the output-directory question);
+  `docs/start/index.rst` and `docs/overview/installation.rst` describe the
+  submenu (screenshot TODO updated); `docs/start/tracking.rst`, three Javadoc
+  comments and `AGENTS.md` (plugin discovery, deprecated migration) no longer say
+  `Ext.GIANI.`. `DEVELOPMENT_PLAN.md`: known issue marked fixed pending a live
+  macro run; the E1 TODO (b) answered.
+- **Not checked:** a macro run in Fiji (needs this build installed).
+- `./mvnw clean test` → **178/178, 0 skipped** (175 + 3). Version bumped `3.18.1`
+  → `3.19.0` (`feat`: new user-visible command), kept in sync across `pom.xml`,
+  `CITATION.cff`, `docs/conf.py`, and `AGENTS.md`.

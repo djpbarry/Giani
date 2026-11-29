@@ -57,8 +57,8 @@ Step 5 - Restart FIJI
 ~~~~~~~~~~~~~~~~~~~~~
 
 If all has gone well, you will be prompted to restart FIJI to complete
-the installation process. GIANI will then appear directly on FIJI's
-*Plugins* menu.
+the installation process. GIANI will then appear in FIJI's *Plugins* menu,
+as a *GIANI* submenu.
 
 |image5|
 

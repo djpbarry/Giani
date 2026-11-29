@@ -378,7 +378,7 @@ public class GianiDefaultParams extends Properties {
      * deprecated name (or a per-channel name built on one), or returning it
      * unchanged otherwise. This is the single rule shared by file loading
      * ({@link #updateDeprecatedProps}) and the macro API
-     * ({@code Ext.GIANI.setProperty}), so a renamed parameter is accepted under
+     * ({@code Ext.setProperty}), so a renamed parameter is accepted under
      * its old name everywhere.
      *
      * @param propName a parameter name, possibly deprecated

@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
 /**
- * {@code Ext.GIANI.setProperty} must accept a parameter under a deprecated name
+ * The macro function {@code Ext.setProperty} must accept a parameter under a deprecated name
  * and store it under the current one. Before 3.17.3 it stored whatever name it
  * was given, so a macro written before a rename (e.g. "Localise Spots", renamed
  * "Detect Spots" in 3.16.0) set a key nothing reads and the setting was lost

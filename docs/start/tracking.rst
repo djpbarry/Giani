@@ -53,7 +53,7 @@ Parameters
    (which remains 0-based, with ``-1`` meaning unset), and *Linking Distance* /
    *Max Linking Distance* map onto ``Linking Distance`` (``-1`` meaning
    automatic). Existing parameter files, the :doc:`command line
-   <../cluster/index>` and ``Ext.GIANI.setProperty`` are unaffected.
+   <../cluster/index>` and the macro function ``Ext.setProperty`` are unaffected.
    ``Max Frame Gap`` was renamed to ``Max Missing Timepoints``; old files are
    migrated automatically.
 

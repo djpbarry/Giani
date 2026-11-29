@@ -38,7 +38,7 @@ lineage-tracking).
 GIANI (General Image Analysis of Nuclei-containing Images) is a [FIJI/ImageJ](https://imagej.net/software/fiji/) plugin for batch analysis of 3D (and 4D) microscopy images: it reads proprietary image formats, segments nuclei and cells, measures morphology/fluorescence intensity, and optionally tracks lineages across time.
 
 - **Language/toolchain:** Java 21, Maven, Swing (hand-maintained; originally NetBeans-designed), built as an ImageJ/Fiji plugin.
-- **Group/artifact:** `net.calm:giani`, version `3.18.1`.
+- **Group/artifact:** `net.calm:giani`, version `3.19.0`.
 - **Parent POM:** `org.scijava:pom-scijava:45.1.0` (SciJava build conventions).
 - **Core library dependency:** `com.github.djpbarry:IAClassLibrary:v2.5.0` (JitPack) provides the actual image-processing primitives (`MultiThreaded*` process classes, `BioFormatsImg`, `ProcessPipeline`, `PropertyWriter`, etc.). GIANI is mostly glue that wires these primitives into a pipeline and exposes UI/CLI/macro entry points.
 - **Transitive dependency:** `mcib3d-core` (via `IAClassLibrary`) provides `mcib3d.geom.Objects3DPopulation`/`Object3D`, the segmentation-result container threaded through the pipeline.
@@ -193,10 +193,24 @@ src/main/resources/plugins.config     Fiji plugin config (registers the GUI + ma
 
 ### Plugin discovery in Fiji
 
-- `src/main/resources/plugins.config` registers the GUI directly on the
-  `Plugins` menu (`exec.GIANI`, which implements `ij.plugin.PlugIn`) and the macro extension
-  (`GIANIMacroExecutor`), exposing `loadPropertiesFile` / `setProperty` /
-  `getPropertyList` / `run` to ImageJ macros as `Ext.GIANI.<function>`.
+- `src/main/resources/plugins.config` registers two commands in a `Plugins > GIANI`
+  submenu (3.19.0): **GIANI** (`exec.GIANI`, the wizard) and **GIANI Macro Extensions**
+  (`macro.GIANIMacroExtensions`). Every class named in `plugins.config` must implement
+  `ij.plugin.PlugIn`, because Fiji instantiates it to run the command;
+  `PluginsConfigTest` checks this, and that the two labels stay as they are, since
+  macros use them in `run("…")`.
+- **Macro extension.** An ImageJ macro extension must be registered from inside the
+  running macro by a `PlugIn` that calls `Functions.registerExtensions(...)`. So a
+  macro starts with `run("GIANI Macro Extensions");`, which makes
+  `GIANIMacroExtensions` register a `GIANIMacroExecutor`; the macro can then call
+  `Ext.loadPropertiesFile(path)`, `Ext.setProperty(name, value)`,
+  `Ext.getPropertyList()` and `Ext.run()` (ImageJ extension functions are `Ext.<name>`;
+  there is no `Ext.GIANI.` prefix). Run from the menu, the command writes these
+  instructions and every parameter name to the Log. Before 3.19.0 `plugins.config`
+  pointed straight at `GIANIMacroExecutor`, which is not a `PlugIn`, so the extension
+  could never be registered and the docs gave the wrong `Ext.GIANI.<function>`
+  names; the registering class was CALM's `GIANI_Macro_Extensions`, lost when CALM
+  was retired.
 - The Swing GUI (`GIANIUI`) is launched from `GIANI.main()` (run the JAR with no
   arguments).
 
@@ -240,7 +254,7 @@ Panels extend `net.calm.iaclasslibrary.UIClasses.LayerPanel` and implement `Upda
 
 ### Deprecated parameter migration
 
-`GianiDefaultParams.updateDeprecatedProps` rewrites old parameter names to current ones using `DeprecatedProps.getDepMap()`, matched by `String.startsWith` (so per-channel suffixed names still match). All three loading paths (GUI `GIANIUI.loadParameters`, headless `GIANI.init`, macro `GIANIMacroExecutor.loadPropertiesFile`) load via `GianiDefaultParams.loadProperties(props, title, file)` — never call `PropertyWriter.loadProperties` directly, or that path will silently skip migration. Single parameters set by name go through the same rule: `Ext.GIANI.setProperty` (`GIANIMacroExecutor.setProperty`) translates the name with `GianiDefaultParams.currentName(name)` and logs a deprecation notice (since 3.17.3; before that a macro using a renamed key silently set an unused one). Any new path that sets a parameter by a caller-supplied name should do the same. When renaming a parameter, add the old→new mapping here rather than silently breaking old saved property files.
+`GianiDefaultParams.updateDeprecatedProps` rewrites old parameter names to current ones using `DeprecatedProps.getDepMap()`, matched by `String.startsWith` (so per-channel suffixed names still match). All three loading paths (GUI `GIANIUI.loadParameters`, headless `GIANI.init`, macro `GIANIMacroExecutor.loadPropertiesFile`) load via `GianiDefaultParams.loadProperties(props, title, file)` — never call `PropertyWriter.loadProperties` directly, or that path will silently skip migration. Single parameters set by name go through the same rule: the macro function `Ext.setProperty` (`GIANIMacroExecutor.setProperty`) translates the name with `GianiDefaultParams.currentName(name)` and logs a deprecation notice (since 3.17.3; before that a macro using a renamed key silently set an unused one). Any new path that sets a parameter by a caller-supplied name should do the same. When renaming a parameter, add the old→new mapping here rather than silently breaking old saved property files.
 
 Migration semantics (since 3.14.3): `loadProperties` loads the file into an **empty** `Properties`, migrates that, and only then merges it over `props`. This ordering matters because `props` is normally pre-populated with defaults, so migrating after the merge cannot tell a user's explicit current-name value from a default. Within the file, a deprecated-only key moves to its current name; if the file holds **both**, the current name wins; and the deprecated key is **always removed**, so it is never saved back. Because migration deletes every key starting with a deprecated name, no current key may start with one — `GianiDefaultParamsTest.noCurrentKeyStartsWithADeprecatedName` enforces this, so pick a new name that is not an extension of an old one. Where several deprecated names are prefixes of one another (a name and its older `(µm)` form), migration takes the **longest** match (3.16.0). Loading also ignores a blank `Max Missing Timepoints` (`removeBlankMaxMissing`, 3.16.5), which 3.14.0-3.14.15 wrote into every saved file; no other key is second-guessed.
 

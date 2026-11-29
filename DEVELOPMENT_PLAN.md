@@ -463,9 +463,11 @@ Steps:
    text once the code settles. **Text done (2026-11-03).** Outstanding, marked
    with `.. TODO(...)` comments in the `.rst` sources: (a) recapture the
    v2.0-era screenshots and add new ones (Advanced Options, Tracking panel,
-   Grey Level Thresholding preview); (b) verify how the `Ext.GIANI` macro
-   extension is activated (`GIANIMacroExecutor` is registered under
-   `Extensions` in `plugins.config` but is not a `PlugIn`).
+   Grey Level Thresholding preview); (b) ~~verify how the macro extension is
+   activated~~ — answered 2026-11-29: it could not be; fixed in 3.19.0 with the
+   `GIANI Macro Extensions` command, and `docs/cluster/index.rst` now gives the
+   real activation line and `Ext.<function>` names (a narrower TODO remains to
+   run the example in Fiji).
 4. **Repoint ReadTheDocs** from `djpbarry/giani-docs` to `djpbarry/Giani`
    (one-time RTD dashboard action). Done 2026-10-16; the `development` build
    succeeds at https://giani-docs.readthedocs.io/en/development/.
@@ -1018,7 +1020,7 @@ listed under "Prerequisite" below.
 **Key constraint.** On-screen labels *are* the parameter keys:
 IAClassLibrary's `PropertyExtractor` pairs each `JLabel` (via `setLabelFor`)
 or `JToggleButton` text with its control, and that text is the key written to
-`properties.xml` and accepted by `Ext.GIANI.setProperty`. Likewise, dropdown
+`properties.xml` and accepted by the macro function `Ext.setProperty`. Likewise, dropdown
 options are the stored values. Therefore:
 
 - Panel *titles* are display-only and can change freely.
@@ -1220,7 +1222,8 @@ implemented):**
   2026-11-29 (3.18.1)**: `PipelineExecutor.splitSpotRows` (label pattern
   `-S<n>_Spot_`), `<TITLE>_Spots.csv`, and an unsaved spots CSV fails the run
   like the results CSV (its rows used to be part of it);
-  `PipelineExecutorSpotSplitTest`. Not yet seen on a live table. Original plan:
+  `PipelineExecutorSpotSplitTest`. Verified live 2026-11-29 on
+  `test_data/single_timepoint` (see the revision log). Original plan:
   Just before
   `PipelineExecutor` saves the results table, move the spot rows (identifiable by
   `Label` `…_Spot_T<t>_Channel_<n>…`; confirm against a live table when
@@ -1462,7 +1465,12 @@ Found during the docs content review (2026-11-03):
   own disabling. Probe: toggle off → radius field disabled; after `update()` →
   enabled. The stored value is unaffected and the filter still does not run, so
   only the display is misleading.
-- **Macro extension activation unverified.** `plugins.config` registers
+- **✔ Fixed 2026-11-29 (3.19.0), pending a live macro run in Fiji.** Confirmed
+  broken by reading CALM's `GIANI_Macro_Extensions`, the `PlugIn` that used to
+  register the extension: ported as `GIANIMacroExtensions`
+  (`Plugins > GIANI > GIANI Macro Extensions`), with `PluginsConfigTest`
+  guarding `plugins.config`. Functions are `Ext.<name>`, not `Ext.GIANI.<name>`.
+  Original report: **Macro extension activation unverified.** `plugins.config` registers
   `GIANIMacroExecutor` under `Extensions`, but the class implements only
   `MacroExtension` (not `PlugIn`) and never calls
   `Functions.registerExtensions`, so `Ext.GIANI.*` may not be reachable from a
@@ -1657,9 +1665,10 @@ bar "preview fidelity" (never given a concrete definition); in I3, Step 2
 (tracking panel redesign, 3.14.0) and Step 3 (panel titles, 3.15.0) are done,
 the first group of Step 4 renames landed in 3.16.0, and Step 3b (titles for the
 four untitled panels, plus three rewordings) in 3.17.0. Everything scoped for
-this release on 2026-11-29 is now done: the `Ext.GIANI.setProperty` migration
-fix (3.17.3), the Step 4 group 2 renames (3.18.0) and the spots CSV split
-(3.18.1), pending a live check in Fiji. Deferred to a later release: the separation dropdown and the
+this release on 2026-11-29 is now done: the `Ext.setProperty` migration fix
+(3.17.3), the Step 4 group 2 renames (3.18.0) and the spots CSV split (3.18.1,
+verified live), plus the macro-extension command (3.19.0, pending a live macro
+run). Deferred to a later release: the separation dropdown and the
 detection-method strings (4b), and the Cell `Label` fix (IAClassLibrary). Step 4
 touches every saved `properties.xml`. The deferred items under "Known
 issues" below are not part of any milestone and are prioritised separately.

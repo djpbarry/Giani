@@ -50,7 +50,7 @@ import java.util.Properties;
  * {@code PropertyExtractor}. This panel translates them to and from the existing
  * keys itself, in {@link #setVariables()} and {@link #update()}. The storage
  * format is therefore unchanged, so old parameter files, the headless CLI and
- * {@code Ext.GIANI.setProperty} all keep working untouched.
+ * the macro function {@code Ext.setProperty} all keep working untouched.
  *
  * <p>Binding them would also not work: {@code PropertyExtractor} recurses into a
  * panel <em>after</em> calling its {@code update()}, so a raw read of a bound

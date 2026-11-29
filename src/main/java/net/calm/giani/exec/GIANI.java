@@ -67,8 +67,8 @@ public class GIANI implements PlugIn {
             "Full documentation: https://giani-docs.readthedocs.io/en/development/cluster/index.html");
 
     /**
-     * Launches the interactive wizard. Invoked from the Fiji Plugins menu via
-     * {@code plugins.config}.
+     * Launches the interactive wizard. Invoked from the Fiji
+     * {@code Plugins > GIANI > GIANI} command via {@code plugins.config}.
      *
      * @param arg unused; GIANI always opens the GUI when launched interactively
      */
